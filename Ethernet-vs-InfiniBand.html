@@ -732,5 +732,31 @@ blockquote p[lang=en]{font:700 clamp(25px,2.4vw,34px)/1.25 var(--display);letter
 })();
 
 </script>
+
+<section id="english-version" lang="en" style="max-width:900px;margin:4rem auto;padding:2rem 1.5rem;background:var(--paper,#fff);color:var(--text,#222);font-family:Arial,sans-serif;line-height:1.85;border-top:4px solid #268e79"><p><a href="#top">↑ Back to top</a> · English edition</p>
+<h2>Ethernet vs. InfiniBand: From Traditional Highways to High-Speed Railways</h2>
+<p>With more than 20 years in network engineering, Ethernet is a familiar technology to me. As I began studying AI infrastructure more seriously, InfiniBand became another technology worth exploring. If Ethernet already supports very high speeds, why do we need InfiniBand, and why do AI data centers use both?</p>
+<h3>1. From Highways to Bullet Trains</h3>
+<p>Roads evolved from dirt paths to paved highways, yet their fundamental purpose remained transportation from A to B. Networks likewise move data from a source to a destination. As requirements increase, however, specialized transport can become useful. Ethernet resembles a flexible highway serving many kinds of traffic; InfiniBand resembles a purpose-built high-speed railway optimized for demanding journeys. The analogy explains design priorities, not an absolute speed ranking.</p>
+<h3>2. History and Purpose</h3>
+<p>Ethernet originated as a general-purpose local-area networking technology and evolved into the foundation of enterprise networks, clouds, and data centers. Its broad ecosystem, interoperability, and IP integration make it extremely versatile. InfiniBand was developed for high-performance computing, emphasizing efficient communication, low latency, and reliable data movement between tightly coupled systems. Both technologies continue to evolve, and either can be used in modern AI clusters.</p>
+<h3>3. Physical Connectivity</h3>
+<p>Both technologies use high-speed adapters, switches, and copper or optical cables, but their adapters, switching protocols, and management ecosystems are not automatically interchangeable. A server's Ethernet network interface card and InfiniBand host channel adapter serve related but distinct roles. Physical connector similarity does not guarantee protocol compatibility.</p>
+<h3>4. Bandwidth: Speed Is Not Everything</h3>
+<p>Bandwidth describes the maximum amount of data a link can carry per second. A 400 Gbps Ethernet link and a 400 Gbps InfiniBand link have the same nominal line rate, but application performance also depends on protocol overhead, congestion, network design, and workload behavior. High bandwidth alone does not guarantee that a distributed training job runs faster.</p>
+<h3>5. Latency: When GPUs Wait</h3>
+<p>Latency is the time required for data to travel between endpoints. During distributed training, GPUs frequently synchronize intermediate results. Even small communication delays can accumulate across repeated collective operations. Tail latency, congestion, and the number of communication steps matter as much as headline throughput.</p>
+<h3>6. TCP/IP vs. RDMA</h3>
+<p>Conventional TCP/IP networking is flexible and widely supported, but moving data through a traditional software networking stack can consume CPU cycles and introduce overhead. Remote Direct Memory Access (RDMA) enables efficient data movement between hosts with less CPU involvement and fewer memory copies. InfiniBand supports RDMA natively; Ethernet can support RDMA over Converged Ethernet (RoCE). Thus, RDMA is not exclusive to InfiniBand, and comparing Ethernet with InfiniBand is not the same as comparing TCP with RDMA.</p>
+<h3>7. Cost and Compatibility</h3>
+<p>Ethernet benefits from a broad vendor ecosystem, familiar operational tools, and integration with existing IP networks. InfiniBand offers a focused high-performance computing ecosystem but may introduce different equipment, skills, and operational requirements. Total cost of ownership includes switches, adapters, cabling, support, staffing, and the consequences of underutilized GPUs—not only the price of a port.</p>
+<h3>8. Reliability and Congestion</h3>
+<p>AI training can create bursty many-to-many communication patterns. Congestion management, topology, flow control, and monitoring are therefore critical. InfiniBand and properly engineered Ethernet/RoCE fabrics can both deliver strong performance. RoCE deployments require careful attention to loss management and congestion control; neither technology is immune to poor design.</p>
+<h3>9. Can Ethernet and InfiniBand Work Together?</h3>
+<p>Yes. A data center may use InfiniBand or RoCE Ethernet for GPU-to-GPU communication while using conventional Ethernet for management, storage access, and application services. The optimal division depends on the workload, scale, existing infrastructure, and operational capabilities. Different network fabrics can coexist within the same AI environment.</p>
+<h3>Additional Perspective: Modern Ethernet and RoCE</h3>
+<p>Modern high-speed Ethernet has evolved far beyond a basic office LAN. With suitable network interface cards, loss-management mechanisms, congestion control, and an appropriate leaf-spine design, Ethernet with RoCE can support demanding AI workloads. The meaningful comparison is between complete, well-designed systems rather than brand names or nominal speeds alone.</p>
+<h3>Conclusion</h3>
+<p>Ethernet is a versatile highway; InfiniBand is a specialized high-speed railway. Both can transport enormous amounts of data, and both have roles in AI infrastructure. The engineering question is not which technology wins universally, but which architecture best balances performance, scalability, cost, and operations for a particular workload.</p></section>
 </body>
 </html>
