@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-55 -12 530 324" fill="none"><rect x="-55" y="-12" width="530" height="324" fill="#eaf7ee"/>
+      <rect x="150" y="110" width="120" height="90" rx="14" fill="#fff" stroke="#13795b" stroke-width="3"/>
+      <text x="210" y="162" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#0b4d3a">GPU</text>
+      <g stroke-width="4" stroke-linecap="round">
+        <path d="M150 130 C100 130 90 70 60 60" stroke="#13795b"/>
+        <path d="M270 130 C320 130 330 70 360 60" stroke="#2a7de1"/>
+        <path d="M150 180 C100 180 90 240 60 250" stroke="#7b5cd6"/>
+        <path d="M270 180 C320 180 330 240 360 250" stroke="#d9822b"/>
+      </g>
+      <circle cx="60" cy="60" r="26" fill="#13795b"/><circle cx="360" cy="60" r="26" fill="#2a7de1"/>
+      <circle cx="60" cy="250" r="26" fill="#7b5cd6"/><circle cx="360" cy="250" r="26" fill="#d9822b"/>
+      <g font-family="Space Grotesk" font-weight="700" font-size="20" fill="#fff" text-anchor="middle">
+        <text x="60" y="67">1</text><text x="360" y="67">2</text><text x="60" y="257">3</text><text x="360" y="257">4</text>
+      </g>
+      <g font-family="DM Sans" font-size="13" fill="#4a5f55" text-anchor="middle">
+        <text x="60" y="104">Compute</text><text x="360" y="104">Storage</text>
+        <text x="60" y="296">In-Band</text><text x="360" y="296">Out-of-Band</text>
+      </g>
+    </svg>
