@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Do AI Data Centers Need Four Separate Network Fabrics? | Network to AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f2f24; --green:#13795b; --green-d:#0b4d3a; --mint:#eaf7ee; --mint2:#d9f0e0;
+  --line:#dfe8e2; --muted:#4a5f55; --accent:#7ddc3a; --warn:#d9822b; --blue:#2a7de1; --violet:#7b5cd6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans","Noto Sans Thai",sans-serif;color:var(--ink);background:#fff;line-height:1.75;font-size:17px}
+h1,h2,h3{font-family:"Space Grotesk","Noto Sans Thai",sans-serif;line-height:1.25;color:var(--ink)}
+a{color:var(--green);text-decoration:none}
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1080px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink)}
+.brand svg{width:34px;height:34px}
+.bar-right{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:#fff}
+.lang button{border:0;background:none;padding:6px 14px;border-radius:8px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;font-family:inherit}
+.lang button.on{background:var(--green-d);color:#fff}
+.gh{font-weight:700;font-size:15px;color:var(--ink)}
+/* progress */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),var(--accent));z-index:99}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--mint) 0%,#f6fbf7 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:auto;padding:56px 24px 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.tag{display:inline-block;background:var(--mint2);color:var(--green-d);font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.hero h1{font-size:clamp(30px,4.4vw,48px);font-weight:700;letter-spacing:-.5px}
+.hero h1 span{color:var(--green)}
+.meta{margin-top:20px;display:flex;align-items:center;gap:12px;font-size:15px;color:var(--muted)}
+.meta .dash{width:28px;height:2px;background:var(--green)}
+.meta b{color:var(--ink)}
+.meta .cc{color:var(--green);font-weight:700}
+.hero-art svg{width:100%;height:auto}
+/* layout */
+.wrap{max-width:1080px;margin:auto;padding:40px 24px 80px;display:grid;grid-template-columns:230px 1fr;gap:48px}
+.toc{position:sticky;top:84px;align-self:start;font-size:14px}
+.toc h4{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.toc a{display:block;padding:7px 12px;border-left:2px solid var(--line);color:var(--muted);transition:.2s}
+.toc a:hover,.toc a.on{border-color:var(--green);color:var(--green-d);background:var(--mint);font-weight:700}
+article{min-width:0}
+section{margin-bottom:56px;scroll-margin-top:90px}
+section h2{font-size:28px;margin-bottom:6px;display:flex;align-items:center;gap:12px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;color:#fff;font-size:18px;flex:none}
+.c1 .num{background:var(--green)} .c2 .num{background:var(--blue)} .c3 .num{background:var(--violet)} .c4 .num{background:var(--warn)}
+.sub{color:var(--muted);margin-bottom:18px}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:#fff;box-shadow:0 6px 24px -14px rgba(15,47,36,.25)}
+.c1 .card{border-top:4px solid var(--green)} .c2 .card{border-top:4px solid var(--blue)} .c3 .card{border-top:4px solid var(--violet)} .c4 .card{border-top:4px solid var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips span{background:var(--mint);border:1px solid var(--mint2);color:var(--green-d);font-size:14px;font-weight:500;padding:4px 12px;border-radius:99px}
+ul.ck{list-style:none;margin:12px 0}
+ul.ck li{padding-left:28px;position:relative;margin:7px 0}
+ul.ck li:before{content:"";position:absolute;left:0;top:9px;width:14px;height:14px;border-radius:50%;background:var(--mint2);border:2px solid var(--green)}
+.why{margin-top:18px;background:var(--mint);border-left:4px solid var(--green);border-radius:0 14px 14px 0;padding:14px 18px}
+.why b{color:var(--green-d)}
+.note{margin-top:14px;font-size:15px;color:var(--muted);font-style:italic}
+/* timeline */
+.tl{position:relative;margin:20px 0 10px;padding-left:28px;border-left:3px solid var(--mint2)}
+.tl .ev{position:relative;margin-bottom:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.tl .ev:before{content:"";position:absolute;left:-38px;top:16px;width:15px;height:15px;border-radius:50%;background:var(--green);border:3px solid #fff;box-shadow:0 0 0 2px var(--green)}
+.tl .ev.bad:before{background:#d94b3a;box-shadow:0 0 0 2px #d94b3a}
+.tl time{font-weight:700;color:var(--green-d);margin-right:8px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.cmp>div{border-radius:16px;padding:16px 18px;font-size:15.5px}
+.cmp .no{background:#fdf0ee;border:1px solid #f4cdc7}
+.cmp .yes{background:var(--mint);border:1px solid var(--mint2)}
+.cmp h5{font-size:15px;margin-bottom:6px}
+/* five reasons */
+.five{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.five .r{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff;transition:.2s}
+.five .r:hover{transform:translateY(-3px);box-shadow:0 12px 28px -16px rgba(15,47,36,.4);border-color:var(--green)}
+.five .r i{font-style:normal;font-weight:800;color:var(--accent);font-size:26px;font-family:"Space Grotesk"}
+.five .r b{display:block;margin:2px 0 4px;color:var(--green-d)}
+.five .r p{font-size:15px;color:var(--muted);line-height:1.6}
+/* table */
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--green-d);color:#fff;font-weight:700}
+tr:nth-child(even) td{background:#f7fbf8}
+.sw{overflow-x:auto}
+/* takeaway */
+.take{background:linear-gradient(135deg,var(--green-d),#0f6a4f);color:#fff;border-radius:22px;padding:30px 30px 26px}
+.take h2{color:#fff;margin-bottom:16px}
+.tk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tk div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px;font-size:15px}
+.tk b{display:block;color:var(--accent);margin-bottom:4px}
+blockquote{margin-top:22px;border-left:4px solid var(--accent);padding:6px 0 6px 18px;font-size:20px;font-weight:500;line-height:1.6}
+.sig{margin-top:18px;font-size:14px;opacity:.85}
+footer{border-top:1px solid var(--line);text-align:center;padding:26px;color:var(--muted);font-size:14px}
+[data-en]{display:none}
+body.en [data-th]{display:none}
+body.en [data-en]{display:revert}
+@media(max-width:860px){
+  .hero-in{grid-template-columns:1fr}
+  .wrap{grid-template-columns:1fr}
+  .toc{display:none}
+  .cmp{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 48 48" fill="none"><path d="M24 4 44 14 24 24 4 14Z" fill="#7ddc3a"/><path d="M4 22l20 10 20-10" stroke="#13795b" stroke-width="4" stroke-linejoin="round"/><path d="M4 31l20 10 20-10" stroke="#0b4d3a" stroke-width="4" stroke-linejoin="round"/></svg>
+    Network to AI
+  </a>
+  <div class="bar-right">
+    <div class="lang"><button class="on" data-l="th">TH</button><button data-l="en">EN</button></div>
+    <a class="gh" href="https://github.com/sanonccie/AI-Learning-Journey">GitHub</a>
+  </div>
+</div></header>
+
+<section class="hero" id="top"><div class="hero-in">
+  <div>
+    <span class="tag">AI Networking</span>
+    <h1><span data-th>ทำไม AI Data Center ต้องมี <span>4 Network Fabric</span> แยกกัน?</span><span data-en>Why Do AI Data Centers Need <span>Four Separate</span> Network Fabrics?</span></h1>
+    <div class="meta"><span class="dash"></span><b>Sanon Seetiensuk</b><span>|</span><span class="cc">CCIE #30052</span></div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 420 300" fill="none">
+      <rect x="150" y="110" width="120" height="90" rx="14" fill="#fff" stroke="#13795b" stroke-width="3"/>
+      <text x="210" y="162" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#0b4d3a">GPU</text>
+      <g stroke-width="4" stroke-linecap="round">
+        <path d="M150 130 C100 130 90 70 60 60" stroke="#13795b"/>
+        <path d="M270 130 C320 130 330 70 360 60" stroke="#2a7de1"/>
+        <path d="M150 180 C100 180 90 240 60 250" stroke="#7b5cd6"/>
+        <path d="M270 180 C320 180 330 240 360 250" stroke="#d9822b"/>
+      </g>
+      <circle cx="60" cy="60" r="26" fill="#13795b"/><circle cx="360" cy="60" r="26" fill="#2a7de1"/>
+      <circle cx="60" cy="250" r="26" fill="#7b5cd6"/><circle cx="360" cy="250" r="26" fill="#d9822b"/>
+      <g font-family="Space Grotesk" font-weight="700" font-size="20" fill="#fff" text-anchor="middle">
+        <text x="60" y="67">1</text><text x="360" y="67">2</text><text x="60" y="257">3</text><text x="360" y="257">4</text>
+      </g>
+      <g font-family="DM Sans" font-size="13" fill="#4a5f55" text-anchor="middle">
+        <text x="60" y="104">Compute</text><text x="360" y="104">Storage</text>
+        <text x="60" y="296">In-Band</text><text x="360" y="296">Out-of-Band</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<div class="wrap">
+<nav class="toc">
+  <h4 data-th>สารบัญ</h4><h4 data-en>Contents</h4>
+  <a href="#s1">1 &nbsp;Compute</a>
+  <a href="#s2">2 &nbsp;Storage</a>
+  <a href="#s3">3 &nbsp;In-Band</a>
+  <a href="#s4">4 &nbsp;Out-of-Band</a>
+  <a href="#s5"><span data-th>ตัวอย่างเหตุการณ์จริง</span><span data-en>A real scenario</span></a>
+  <a href="#s6"><span data-th>5 เหตุผลหลัก</span><span data-en>5 key reasons</span></a>
+  <a href="#s7"><span data-th>มุมมอง Architect</span><span data-en>Architect's view</span></a>
+  <a href="#s8">Key Takeaway</a>
+</nav>
+
+<article>
+
+<section class="c1" id="s1">
+  <h2><span class="num">1</span>Compute Network</h2>
+  <p class="sub" data-th>สำหรับการสื่อสารระหว่าง Compute Nodes</p>
+  <p class="sub" data-en>For communication between compute nodes</p>
+  <div class="card">
+    <p data-th>รองรับการรับส่งข้อมูลระหว่าง GPU Servers โดยเฉพาะ Distributed AI Training ซึ่งต้องแลกเปลี่ยนข้อมูลระหว่าง GPU จำนวนมากอย่างต่อเนื่อง</p>
+    <p data-en>Carries traffic between GPU servers, especially for distributed AI training, where a large number of GPUs must exchange data continuously.</p>
+    <ul class="ck">
+      <li data-th>ต้องการ Bandwidth สูงมาก</li><li data-en>Very high bandwidth</li>
+      <li data-th>ต้องการ Latency ต่ำและสม่ำเสมอ</li><li data-en>Low and consistent latency</li>
+      <li data-th>อ่อนไหวต่อ Network Congestion</li><li data-en>Sensitive to network congestion</li>
+    </ul>
+    <div class="chips"><span>InfiniBand</span><span>RoCE</span></div>
+    <div class="why"><b data-th>เหตุผลที่ต้องแยก:</b><b data-en>Why separate:</b>
+      <span data-th> หาก Storage Traffic หรือ Management Traffic เข้ามาแย่ง Bandwidth อาจทำให้ GPU ต้องรอข้อมูล ส่งผลให้ GPU Utilization ลดลงและ Training Time เพิ่มขึ้น</span>
+      <span data-en> If storage or management traffic competes for bandwidth, GPUs end up waiting for data. GPU utilization drops and training time grows.</span></div>
+  </div>
+</section>
+
+<section class="c2" id="s2">
+  <h2><span class="num">2</span>Storage Network</h2>
+  <p class="sub" data-th>สำหรับการรับส่งข้อมูลระหว่าง Compute Nodes และ Storage</p>
+  <p class="sub" data-en>For traffic between compute nodes and storage systems</p>
+  <div class="card">
+    <p data-th>รองรับการอ่าน Dataset ขนาดใหญ่ การเขียน Model Checkpoint และการจัดเก็บผลลัพธ์จากการ Training</p>
+    <p data-en>Supports reading very large datasets, writing model checkpoints, and storing training results.</p>
+    <div class="why"><b data-th>เหตุผลที่ต้องแยก:</b><b data-en>Why separate:</b>
+      <span data-th> Storage Traffic อาจเกิดการรับส่งข้อมูลปริมาณมหาศาลในช่วงเวลาสั้น ๆ เช่น GPU Servers หลายร้อยเครื่องเขียน Checkpoint พร้อมกัน หากใช้ Network ร่วมกับ Compute อาจเกิด Congestion และกระทบ AI Training ทั้ง Cluster</span>
+      <span data-en> Storage traffic can burst massively in a short time, for example hundreds of GPU servers writing checkpoints at once. On a shared network this causes congestion and hurts training across the whole cluster.</span></div>
+    <p class="note" data-th>นอกจากนี้ยังขยาย Storage Capacity และ Network Bandwidth ได้อย่างอิสระจาก Compute Network</p>
+    <p class="note" data-en>It also lets you scale storage capacity and bandwidth independently of the compute network.</p>
+  </div>
+</section>
+
+<section class="c3" id="s3">
+  <h2><span class="num">3</span>In-Band Management Network</h2>
+  <p class="sub" data-th>สำหรับบริหารจัดการระบบผ่าน Operating System</p>
+  <p class="sub" data-en>For managing systems through the operating system</p>
+  <div class="card">
+    <p data-th>ใช้สำหรับกิจกรรมประจำวันของทีม Infrastructure และ Operations เช่น</p>
+    <p data-en>Used for the daily work of infrastructure and operations teams, such as:</p>
+    <div class="chips"><span>SSH / RDP</span><span>OS Patching</span><span>Software Deployment</span><span>Configuration Management</span><span>Monitoring &amp; Log Collection</span><span>Cluster Management</span></div>
+    <div class="why"><b data-th>เหตุผลที่ต้องแยก:</b><b data-en>Why separate:</b>
+      <span data-th> เพื่อป้องกันไม่ให้ Management Traffic รบกวน Production Workload และเพื่อให้ทีม Operations เข้าบริหารจัดการ Server ได้แม้ Compute Network หรือ Storage Network จะเกิด Congestion หากเส้นทาง Management แยกเป็นอิสระเพียงพอ</span>
+      <span data-en> Management traffic must not disturb production workloads, and operations teams should still reach servers even when the compute or storage network is congested, as long as the management path is independent enough.</span></div>
+    <p class="note" data-th>อย่างไรก็ตาม In-Band Management ยังต้องพึ่งพาการทำงานของ Host OS และ Network Stack</p>
+    <p class="note" data-en>Even so, in-band management still depends on a working host OS and network stack.</p>
+  </div>
+</section>
+
+<section class="c4" id="s4">
+  <h2><span class="num">4</span>Out-of-Band Management Network (OOB)</h2>
+  <p class="sub" data-th>สำหรับบริหารจัดการ Hardware โดยไม่ต้องพึ่งพา Host OS</p>
+  <p class="sub" data-en>For managing hardware without depending on the host OS</p>
+  <div class="card">
+    <p data-th>เชื่อมต่อผ่าน BMC (Baseboard Management Controller) เช่น</p>
+    <p data-en>Connects through the BMC (Baseboard Management Controller), for example:</p>
+    <div class="chips"><span>Dell iDRAC</span><span>HPE iLO</span><span>NVIDIA DGX BMC</span><span>IPMI / Redfish</span></div>
+    <p data-th>ทำงานได้แม้ Server OS จะไม่ตอบสนอง</p>
+    <p data-en>Works even when the server OS is not responding:</p>
+    <div class="chips"><span>Remote Power On/Off</span><span>Hardware Reset</span><span>Remote Console</span><span>BIOS Configuration</span><span>Hardware Health Monitoring</span><span>Firmware Management</span></div>
+    <div class="why"><b data-th>เหตุผลที่ต้องแยก:</b><b data-en>Why separate:</b>
+      <span data-th> เมื่อ OS Crash, Kernel Panic, Network Driver มีปัญหา หรือ Configure IP ผิดจน SSH เข้าเครื่องไม่ได้ เรายังมีช่องทางสำรองเข้าถึง Hardware เพื่อกู้คืนระบบจากระยะไกล ตราบใดที่ BMC ยังได้รับไฟเลี้ยงและ OOB Network ยังทำงานอยู่</span>
+      <span data-en> When the OS crashes, the kernel panics, a network driver fails, or a wrong IP leaves you unable to SSH in, you still have a backup path to the hardware to recover remotely, as long as the BMC has power and the OOB network is up.</span></div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 data-th>ตัวอย่างสถานการณ์จริงที่ทำให้เห็นความจำเป็น</h2>
+  <h2 data-en>A real scenario that shows why</h2>
+  <p class="sub" data-th>สมมติว่าเรามี AI Cluster จำนวน 1,000 GPU Servers กำลัง Training โมเดลพร้อมกัน ระหว่างนั้นเกิดเหตุการณ์ดังนี้</p>
+  <p class="sub" data-en>Imagine an AI cluster of 1,000 GPU servers training a model together. During the run, this happens:</p>
+  <div class="tl">
+    <div class="ev"><time>01:00</time><span data-th>GPU ทั้งหมดกำลังแลกเปลี่ยนข้อมูลผ่าน Compute Network</span><span data-en>All GPUs are exchanging data over the compute network</span></div>
+    <div class="ev"><time>01:05</time><span data-th>ทุก Server เริ่มเขียน Model Checkpoint ไปยัง Storage</span><span data-en>Every server starts writing model checkpoints to storage</span></div>
+    <div class="ev"><time>01:10</time><span data-th>ทีม Operations เริ่มเก็บ Monitoring Data และ System Logs</span><span data-en>Operations starts collecting monitoring data and system logs</span></div>
+    <div class="ev bad"><time>01:15</time><span data-th>Server จำนวนหนึ่งเกิด Kernel Panic</span><span data-en>Some servers hit a kernel panic</span></div>
+  </div>
+  <div class="cmp">
+    <div class="no"><h5 data-th>✕ ทุกอย่างอยู่บน Network เดียวกัน</h5><h5 data-en>✕ Everything on one network</h5>
+      <span data-th>Storage Traffic อาจกระทบ Compute Traffic ทีม Operations เข้าถึงระบบได้ลำบาก และเมื่อ OS Crash ก็ SSH เข้าไปแก้ไขไม่ได้</span>
+      <span data-en>Storage traffic can hurt compute traffic, operations struggles to reach the systems, and once the OS crashes there is no SSH to fix it.</span></div>
+    <div class="yes"><h5 data-th>✓ แยกทั้ง 4 Fabrics</h5><h5 data-en>✓ Four separate fabrics</h5>
+      <span data-th>แต่ละระบบมีขอบเขตผลกระทบชัดเจนขึ้น และทีม Operations ยังมีช่องทางสำหรับกู้คืนระบบ</span>
+      <span data-en>Each system has a clearer blast radius, and operations still has a path to recover the machines.</span></div>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 data-th>5 เหตุผลหลักที่ต้องแยก Network Fabric</h2>
+  <h2 data-en>5 key reasons to separate network fabrics</h2>
+  <div class="five">
+    <div class="r"><i>01</i><b>Performance Isolation</b><p data-th>ป้องกัน Traffic แต่ละประเภทแย่งทรัพยากรกัน</p><p data-en>Stops each traffic type from fighting over resources.</p></div>
+    <div class="r"><i>02</i><b>Latency Sensitivity</b><p data-th>รักษา Latency และ Jitter ให้เหมาะสมกับ AI Workload</p><p data-en>Keeps latency and jitter suitable for AI workloads.</p></div>
+    <div class="r"><i>03</i><b>Failure Isolation</b><p data-th>จำกัดขอบเขตความเสียหายเมื่อ Network หรือระบบบางส่วนล่ม</p><p data-en>Limits the damage when part of the network or a system fails.</p></div>
+    <div class="r"><i>04</i><b>Security Isolation</b><p data-th>แยกสิทธิ์การเข้าถึง Production, Storage และ Management โดยเฉพาะ BMC ซึ่งมีสิทธิ์ควบคุม Hardware สูง</p><p data-en>Separates access to production, storage and management, especially the BMC, which has powerful control over hardware.</p></div>
+    <div class="r"><i>05</i><b>Independent Scalability</b><p data-th>ขยายแต่ละ Network ได้ตามความต้องการโดยไม่ต้องขยายทั้งระบบพร้อมกัน</p><p data-en>Scale each network as needed without scaling everything at once.</p></div>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 data-th>มุมมองเพิ่มเติมในฐานะ Network Architect</h2>
+  <h2 data-en>An extra view as a network architect</h2>
+  <div class="card">
+    <p data-th>การแยก Logical Network กับ Physical Network ให้ผลลัพธ์ด้าน Resilience ต่างกัน เราใช้ VLAN, VRF, ACL และ QoS แยก Traffic บน Physical Infrastructure เดียวกันได้ แต่หาก Switch หรือ Uplink ที่ใช้ร่วมกันเสียหาย ทุก Network ที่พึ่งพาอุปกรณ์นั้นก็ได้รับผลกระทบพร้อมกัน</p>
+    <p data-en>Separating logical networks and separating physical networks give different resilience. VLAN, VRF, ACL and QoS can isolate traffic on the same physical infrastructure, but if a shared switch or uplink fails, every network that depends on it is hit at the same time.</p>
+    <div class="sw"><table>
+      <tr><th></th><th data-th>แยกแบบ Logical</th><th data-en>Logical separation</th><th data-th>แยกแบบ Physical</th><th data-en>Physical separation</th></tr>
+      <tr><td><b data-th>เครื่องมือ</b><b data-en>Tools</b></td><td data-th>VLAN, VRF, ACL, QoS</td><td data-en>VLAN, VRF, ACL, QoS</td><td data-th>Switch, Port, Uplink แยกกัน</td><td data-en>Separate switches, ports, uplinks</td></tr>
+      <tr><td><b data-th>จุดแข็ง</b><b data-en>Strength</b></td><td data-th>ยืดหยุ่น ต้นทุนต่ำ</td><td data-en>Flexible, lower cost</td><td data-th>Failure domain เป็นอิสระจริง</td><td data-en>Truly independent failure domain</td></tr>
+      <tr><td><b data-th>ข้อจำกัด</b><b data-en>Limit</b></td><td data-th>อุปกรณ์ร่วมเสียแล้วกระทบทุก Network</td><td data-en>A shared device failure hits every network</td><td data-th>ต้นทุนและงานดูแลสูงกว่า</td><td data-en>Higher cost and upkeep</td></tr>
+    </table></div>
+    <p class="note" data-th>โดยเฉพาะ OOB Management สำหรับระบบที่สำคัญสูง ควรพิจารณาแยก Physical Switch, Management Port, Uplink และเส้นทางเข้าถึงให้เป็นอิสระจาก Production Network ตามระดับความพร้อมใช้งานที่ต้องการ ทั้งสี่ส่วนจึงไม่จำเป็นต้องแยก Physical ทั้งหมดเสมอไป ขึ้นอยู่กับ Performance, Failure Domain, Security และ Budget</p>
+    <p class="note" data-en>For OOB management in highly critical systems, consider separate physical switches, management ports, uplinks and access paths, independent from the production network, according to the availability you need. So not all four need fully separate physical networks every time. It depends on performance, failure domain, security and budget.</p>
+  </div>
+</section>
+
+<section id="s8" class="take">
+  <h2>Key Takeaway</h2>
+  <div class="tk">
+    <div><b>Compute Network</b><span data-th>ทำให้ GPU สื่อสารกันได้</span><span data-en>Keeps GPUs communicating</span></div>
+    <div><b>Storage Network</b><span data-th>ทำให้ GPU มีข้อมูลสำหรับประมวลผล</span><span data-en>Keeps GPUs supplied with data</span></div>
+    <div><b>In-Band Management</b><span data-th>ทำให้เราบริหารจัดการระบบได้</span><span data-en>Keeps systems operational</span></div>
+    <div><b>Out-of-Band Management</b><span data-th>ทำให้เรากู้คืนระบบได้เมื่อช่องทางปกติใช้งานไม่ได้</span><span data-en>Keeps systems recoverable</span></div>
+  </div>
+  <blockquote data-th>“อย่าออกแบบให้เครือข่ายที่ใช้กู้คืนระบบ ต้องพึ่งพา Infrastructure ที่เรากำลังพยายามกู้คืนอยู่”</blockquote>
+  <blockquote data-en>“Never design the network you use to recover a system so that it depends on the very infrastructure you are trying to recover.”</blockquote>
+  <p class="sig" data-th>หลักการสำคัญของทั้ง Enterprise Data Center และ AI Data Center &nbsp;·&nbsp; CCIE #30052</p>
+  <p class="sig" data-en>A core principle for both enterprise and AI data centers &nbsp;·&nbsp; CCIE #30052</p>
+</section>
+
+</article>
+</div>
+<footer>Sanon Seetiensuk · CCIE #30052 · AI Learning Journey</footer>
+
+<script>
+const btns=document.querySelectorAll('.lang button');
+function setLang(l){
+  document.body.classList.toggle('en',l==='en');
+  document.documentElement.lang=l;
+  btns.forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+try{const s=localStorage.getItem('lang');if(s)setLang(s)}catch(e){}
+const bar=document.getElementById('prog');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+});
+const links=[...document.querySelectorAll('.toc a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));
+    const i=secs.indexOf(e.target);if(i>-1)links[i].classList.add('on');}});
+},{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+</script>
+</body>
+</html>
