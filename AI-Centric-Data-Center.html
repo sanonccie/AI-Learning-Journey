@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI-Centric Data Center มีอะไรอยู่ข้างใน? และทำไมผมถึงเชื่อว่า Network Engineer ยังมีอนาคตในยุค AI</title><link rel="canonical" href="https://sanonccie.github.io/AI-Learning-Journey/AI-Centric-Data-Center.html"><meta property="og:image" content="https://sanonccie.github.io/AI-Learning-Journey/assets/ai-centric-dc-cover.webp"><style>@font-face{font-family:Space;src:url(assets/space-bold.woff);font-weight:700}@font-face{font-family:DM;src:url(assets/dm-regular.woff)}@font-face{font-family:DM;src:url(assets/dm-bold.woff);font-weight:700}@font-face{font-family:Thai;src:url(assets/thai-regular.woff)}@font-face{font-family:Thai;src:url(assets/thai-bold.woff);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#263b35;font:1.05rem/1.8 DM,Thai,system-ui,sans-serif}main,header,footer{max-width:46rem;margin:auto;padding:0 1.15rem}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:1rem}a{color:#13845b}h1,h2{font-family:Space,Thai,sans-serif;color:#0d352f;line-height:1.3}h1{font-size:clamp(1.7rem,6vw,2.6rem);margin:1.2rem 0 .3rem}h2{font-size:1.3rem;margin:0 0 .4rem}
+.meta{color:#5c7068;font-size:.92rem}section{border-top:1px solid #dbe6e0;padding:1.6rem 0}p{margin:.45rem 0}.label{font-weight:700;margin-top:.8rem}
+pre{background:#0d352f;color:#eef8f3;border-radius:.6rem;padding:.9rem 1rem;overflow-x:auto;font-size:.88rem;line-height:1.6}
+summary{cursor:pointer;font-weight:700;color:#13845b;padding:.6rem 0}
+button{font:700 .85rem DM,Thai,sans-serif;border:1px solid #b9cfc4;background:#fff;color:#0d352f;border-radius:.4rem;padding:.35rem .7rem;cursor:pointer}button[aria-pressed=true]{background:#0d352f;color:#fff}
+span.th,span.en{display:block}[data-lang=th] .en,[data-lang=en] .th{display:none}summary span.th,summary span.en{display:inline}[data-lang=both] summary .en{display:none}footer{border-top:1px solid #dbe6e0;padding-block:1.5rem 3rem}h2{margin:2.4rem 0 .6rem;border-top:1px solid #dbe6e0;padding-top:1.4rem}h3{color:#0d352f;margin:1.4rem 0 .3rem;font-size:1.08rem}main img{width:100%;height:auto;border-radius:.6rem;margin:.8rem 0}ol.toc{padding-left:1.2rem}p{overflow-wrap:anywhere}.eq{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:1rem 0;overflow-x:auto}.mx{border-collapse:collapse;border-left:2px solid #0d352f;border-right:2px solid #0d352f}.mx td{padding:.15rem .45rem;text-align:center;font-family:monospace;font-size:.95rem}.tw{overflow-x:auto}.info{border-collapse:collapse;width:100%}.info th,.info td{border:1px solid #dbe6e0;padding:.45rem .7rem;text-align:left}.info th{background:#eef5f1;color:#0d352f}.flow{font-weight:700;color:#0d352f;background:#eef5f1;border-radius:.5rem;padding:.8rem 1rem}main img{display:block;max-width:100%;width:100%;height:auto;margin:1rem auto}</style></head><body>
+<header><a href="./">← AI Learning Journey</a></header>
+<main><h1>AI-Centric Data Center มีอะไรอยู่ข้างใน? และทำไมผมถึงเชื่อว่า Network Engineer ยังมีอนาคตในยุค AI</h1><p class="meta">Sanon Seetiensuk · CCIE #30052</p>
+<img src="assets/ai-centric-dc-cover.webp" width="1672" height="932" alt="Inside an AI-Centric Data Center">
+<p>ช่วงนี้ผมกำลังศึกษาเรื่อง NVIDIA AI Infrastructure และ AI Networking อย่างต่อเนื่อง มีหลายเรื่องที่เรียนแล้วก็อยากกลับมาทบทวนอีกครั้ง เพื่อเชื่อมโยงกับสิ่งที่ตัวเองทำมาตลอดกว่า 20 ปีในสาย Network Engineering</p>
+<p>วันนี้เลยอยากชวนคุยเรื่องพื้นฐานที่ดูเหมือนง่าย แต่มีความสำคัญมาก</p>
+<p>จริง ๆ แล้วข้างใน AI-Centric Data Center มีอะไรบ้าง? และ Network สำคัญแค่ไหน?</p>
+<p>โดยเฉพาะเมื่อเราเริ่มได้ยินคำพูดว่า AI กำลังจะเข้ามาแทนที่คนทำงานด้าน IT และ Network Engineer อาจตกงานในอีกไม่กี่ปีข้างหน้า</p>
+<p>ผมคิดว่าคำพูดนี้มีทั้งส่วนที่น่ากังวลและส่วนที่ต้องทำความเข้าใจให้ลึกกว่านั้น</p>
+<p>เพราะถ้าเรามองเข้าไปใน AI Data Center จริง ๆ จะพบว่า Network ไม่ได้กำลังหายไป แต่ลักษณะงานและความรู้ที่ต้องใช้กำลังเปลี่ยนไปอย่างมาก</p>
+<h2>1. AI-Centric Data Center ต่างจาก Traditional Data Center อย่างไร?</h2>
+<p>ก่อนอื่นต้องเข้าใจว่า AI-Centric Data Center ไม่ได้หมายถึง Data Center ที่เปลี่ยนทุกอย่างใหม่ทั้งหมด</p>
+<p>โครงสร้างหลักยังประกอบด้วย 4 ส่วนสำคัญเหมือนเดิม</p>
+<p>Compute + Network + Storage + Support Infrastructure</p>
+<p>แต่สิ่งที่แตกต่างคือ Workload และความต้องการด้านประสิทธิภาพ</p>
+<p>Traditional Enterprise Data Center ส่วนใหญ่รองรับ Application Servers, Databases, Virtual Machines และ Business Applications</p>
+<p>Traffic มักประกอบด้วยการสื่อสารระหว่าง Client กับ Server หรือระหว่าง Application Tiers ซึ่งเราเรียกว่า North-South และ East-West Traffic</p>
+<p>แต่เมื่อเข้าสู่ AI Data Center โดยเฉพาะระบบ Distributed Training เราจะพบว่า GPU จำนวนมากต้องแลกเปลี่ยนข้อมูลกันอย่างต่อเนื่อง</p>
+<p>Network จึงกลายเป็นส่วนสำคัญของกระบวนการประมวลผล ไม่ใช่แค่ระบบเชื่อมต่อระหว่างเครื่อง</p>
+<h2>2. Compute: หัวใจของการประมวลผล AI</h2>
+<p>Compute เป็นส่วนที่ทำหน้าที่ประมวลผลข้อมูลและรัน AI Models</p>
+<p>ส่วนประกอบสำคัญ ได้แก่ CPU, GPU, System Memory และ GPU Memory</p>
+<p>CPU ยังคงมีบทบาทในงาน Operating System, Orchestration, Data Preparation และการควบคุมระบบ</p>
+<p>ขณะที่ GPU เหมาะกับงาน Parallel Processing โดยเฉพาะ Matrix Operations ที่ใช้ในการฝึก Deep Learning Models</p>
+<p>ลองนึกภาพว่าเราต้องฝึก Large Language Model ที่มี Parameters จำนวนมหาศาล</p>
+<p>GPU เพียงตัวเดียวอาจมี Memory หรือ Computing Capacity ไม่เพียงพอ</p>
+<p>เราจึงต้องกระจาย Workload ไปยัง GPU หลายตัว บางครั้งอยู่คนละ Server หรือคนละ Rack</p>
+<p>นี่เองที่ทำให้เกิดความต้องการระบบเชื่อมต่อ GPU ความเร็วสูง เช่น NVLink ภายใน GPU Domain ที่รองรับ และ High-Speed Network Fabric ระหว่าง Computing Nodes</p>
+<h2>3. Network: ทำไม AI จึงต้องการ Network ที่แตกต่างออกไป?</h2>
+<p>นี่คือส่วนที่ผมสนใจมากที่สุด</p>
+<p>สำหรับ Traditional Networking เราคุ้นเคยกับการออกแบบ Network ให้มี Availability สูง มี Redundancy และรองรับ Bandwidth ตามความต้องการของ Applications</p>
+<p>แต่ AI Networking โดยเฉพาะ Distributed Training มีความท้าทายเพิ่มขึ้นอีกหลายด้าน</p>
+<h3>3.1 GPU ต้องสื่อสารกันตลอดเวลา</h3>
+<p>ในการฝึก AI Model แบบ Distributed Training เราอาจแบ่งการคำนวณไปยัง GPU หลายตัว</p>
+<p>แต่ละ GPU ประมวลผลส่วนที่ได้รับมอบหมาย และต้องแลกเปลี่ยนข้อมูล เช่น Gradients หรือ Model Parameters ตามรูปแบบ Parallelism ที่ใช้</p>
+<p>กระบวนการสื่อสารนี้อาจเกี่ยวข้องกับ Collective Operations เช่น All-Reduce, All-Gather และ Reduce-Scatter</p>
+<p>หาก Network มีปัญหา GPU บางตัวอาจต้องรอการสื่อสารจาก GPU ตัวอื่น</p>
+<p>ผลที่ตามมาคือ GPU Utilization ลดลง และ Training Time เพิ่มขึ้น</p>
+<p>GPU ราคาแพงมาก แต่ถ้า Network ทำให้ GPU ต้องรอ เรากำลังเสียเงินไปกับ Computing Capacity ที่ไม่ได้ถูกใช้อย่างเต็มประสิทธิภาพ</p>
+<h3>3.2 Bandwidth อย่างเดียวไม่เพียงพอ</h3>
+<p>ในโลก Enterprise Networking เรามักพูดถึง Bandwidth เช่น 10G, 40G, 100G หรือ 400G</p>
+<p>แต่ใน AI Networking เราต้องให้ความสำคัญกับหลายปัจจัยพร้อมกัน ได้แก่</p>
+<p>High Throughput เพื่อรองรับการแลกเปลี่ยนข้อมูลจำนวนมาก</p>
+<p>Low Latency เพื่อลดเวลารอระหว่าง Computing Nodes</p>
+<p>Congestion Management เพื่อจัดการการแย่งใช้ทรัพยากรเครือข่าย</p>
+<p>Predictable Performance เพื่อให้ Distributed Training ทำงานได้อย่างสม่ำเสมอ</p>
+<p>Network Telemetry เพื่อวิเคราะห์ปัญหาที่กระทบ GPU Performance</p>
+<p>โดยเฉพาะ Tail Latency ซึ่งอาจส่งผลต่อขั้นตอนการคำนวณที่ต้องรอให้หลาย GPU ทำงานเสร็จพร้อมกัน</p>
+<h3>3.3 InfiniBand, Ethernet และ RDMA</h3>
+<p>AI Data Center สามารถใช้ Network Fabric ที่พัฒนาจาก InfiniBand หรือ High-Performance Ethernet ได้ ขึ้นอยู่กับการออกแบบระบบ</p>
+<p>InfiniBand เป็นเทคโนโลยีที่ได้รับความนิยมในงาน High-Performance Computing และ AI Clusters</p>
+<p>ส่วน Ethernet ก็มีการพัฒนาอย่างต่อเนื่องเพื่อรองรับ AI Workloads เช่นกัน</p>
+<p>อีกหนึ่งแนวคิดสำคัญคือ RDMA หรือ Remote Direct Memory Access ซึ่งช่วยให้ระบบสามารถแลกเปลี่ยนข้อมูลระหว่าง Memory ของเครื่องต่าง ๆ โดยลดการมีส่วนร่วมของ CPU ใน Data Path</p>
+<p>สำหรับ Ethernet เราจะพบ RoCE ซึ่งเป็นการนำ RDMA มาใช้งานบน Ethernet Network</p>
+<p>แต่การทำให้ RoCE ทำงานได้ดีต้องเข้าใจเรื่อง Congestion Control, Buffer Management และการออกแบบ Fabric อย่างเหมาะสม</p>
+<p>สำหรับ Network Engineer ที่คุ้นเคยกับ Routing, Switching และ QoS นี่คือความรู้ที่สามารถต่อยอดได้โดยตรง</p>
+<h3>3.4 AI Network ไม่ใช่แค่ Data Center LAN</h3>
+<p>AI Infrastructure อาจมี Network หลายส่วนที่ทำหน้าที่แตกต่างกัน เช่น</p>
+<p>Scale-Up Interconnect: เชื่อมต่อ GPU ภายในระบบหรือ GPU Domain ที่รองรับ</p>
+<p>Scale-Out Network: เชื่อมต่อ GPU Servers หรือ Computing Nodes หลายเครื่องเพื่อทำ Distributed Training</p>
+<p>Storage Network: รองรับการอ่าน Training Datasets และเขียน Model Checkpoints</p>
+<p>Management Network: ใช้บริหารจัดการ Provisioning, Monitoring และ Infrastructure Operations</p>
+<p>แต่ละส่วนมีข้อกำหนดด้าน Performance และ Availability แตกต่างกัน</p>
+<p>จึงไม่สามารถนำแนวคิด Enterprise LAN แบบเดิมมาใช้ทั้งหมดโดยไม่พิจารณา AI Workload</p>
+<h2>4. Storage: AI ต้องการข้อมูลจำนวนมหาศาล</h2>
+<p>AI Model ต้องอาศัยข้อมูลในการ Training, Validation และ Inference</p>
+<p>Storage จึงไม่ได้ทำหน้าที่เพียงเก็บไฟล์ แต่ต้องรองรับการอ่านข้อมูลอย่างต่อเนื่องและการเขียน Checkpoints ระหว่างการฝึกโมเดล</p>
+<p>เทคโนโลยีที่เกี่ยวข้องอาจประกอบด้วย NVMe Storage, Parallel File Systems, Distributed Storage และ Object Storage</p>
+<p>หาก Storage Throughput ต่ำ หรือ Network ระหว่าง Storage กับ Compute มีปัญหา GPU ก็อาจต้องรอข้อมูลเช่นเดียวกัน</p>
+<p>ดังนั้น Storage Performance และ Network Performance จึงต้องได้รับการออกแบบร่วมกัน</p>
+<h2>5. Support Infrastructure: สิ่งที่ขาดไม่ได้</h2>
+<p>จากบทเรียนที่ผมกำลังศึกษา มีข้อจำกัดสำคัญ 3 เรื่องสำหรับ High-Density GPU Deployments</p>
+<p>Power: GPU Servers ต้องการกำลังไฟสูง และ Data Center ต้องรองรับ Power Density ต่อ Rack ได้อย่างเหมาะสม</p>
+<p>Cooling: GPU Clusters สร้างความร้อนจำนวนมาก จึงอาจต้องใช้ Advanced Air Cooling หรือ Liquid Cooling ตามความหนาแน่นและรูปแบบระบบ</p>
+<p>Physical Space: ต้องคำนึงถึง Rack Space, Floor Loading, Cable Management และพื้นที่สำหรับการขยายระบบ</p>
+<p>นอกจากนี้ยังต้องมี Security, Monitoring, Physical Protection และ Operational Resilience</p>
+<p>ผมมองว่าการออกแบบ AI Data Center ต้องคิดเป็นระบบตั้งแต่ต้น เพราะการเพิ่ม GPU ไม่ได้หมายความว่าเราจะเพิ่ม Compute Capacity ได้โดยไม่มีข้อจำกัด</p>
+<h2>6. แล้ว Network Engineer จะตกงานเพราะ AI จริงหรือ?</h2>
+<p>มาถึงคำถามที่ผมอยากชวนคิดมากที่สุด</p>
+<p>ผมไม่คิดว่า Network Engineer ทุกคนจะปลอดภัยจากการเปลี่ยนแปลงครั้งนี้</p>
+<p>งานบางประเภทมีโอกาสถูก Automation และ AI เข้ามาทดแทนมากขึ้น เช่น การตั้งค่า Configuration ซ้ำ ๆ การตรวจสอบสถานะเบื้องต้น การสร้าง Reports และการ Troubleshooting ที่มีขั้นตอนชัดเจน</p>
+<p>แต่ผมก็ไม่เห็นด้วยกับแนวคิดที่ว่า AI จะทำให้ Network Engineer หมดความจำเป็น</p>
+<p>เหตุผลคือ AI ไม่ได้ทำให้ Network Infrastructure หายไป แต่กลับสร้าง Workload รูปแบบใหม่ที่ต้องการ Network Engineering ที่ซับซ้อนขึ้น</p>
+<p>ลองพิจารณาคำถามเหล่านี้</p>
+<p>ใครจะออกแบบ Network Fabric สำหรับ GPU Cluster?</p>
+<p>ใครจะวิเคราะห์ว่า Training Job ช้าลงเพราะ GPU, Storage หรือ Network?</p>
+<p>ใครจะออกแบบ Congestion Control ให้เหมาะกับ Collective Communications?</p>
+<p>ใครจะรับผิดชอบ Network Resiliency, Security และ Capacity Planning?</p>
+<p>และใครจะประเมินว่าการลงทุนเพิ่ม Network Capacity จะช่วยลด Training Time ได้คุ้มค่าหรือไม่?</p>
+<p>AI สามารถช่วยวิเคราะห์และทำ Automation ในงานเหล่านี้ได้มากขึ้น แต่การออกแบบระบบ การตัดสินใจเชิงสถาปัตยกรรม และความรับผิดชอบต่อ Production Infrastructure ยังต้องอาศัยความเชี่ยวชาญของมนุษย์ โดยบทบาทอาจเปลี่ยนไปตามระดับความสามารถของ AI ในอนาคต</p>
+<h2>7. Network Engineer ต้องปรับตัวอย่างไร?</h2>
+<p>ผมคิดว่าคนทำ Network ไม่จำเป็นต้องทิ้งความรู้เดิมทั้งหมดเพื่อเริ่มต้นใหม่</p>
+<p>พื้นฐานด้าน TCP/IP, Routing, Switching, BGP, ECMP, QoS, Network Security และ Troubleshooting ยังคงมีคุณค่า</p>
+<p>แต่เราควรต่อยอดไปสู่ความรู้ด้าน GPU Architecture, Distributed Computing, InfiniBand, RoCE, RDMA, Linux, Kubernetes และ AI Workload Characteristics</p>
+<p>สิ่งที่ต้องเปลี่ยนคือมุมมอง จากเดิมที่เราออกแบบ Network เพื่อเชื่อมต่อ Applications</p>
+<p>ไปสู่การออกแบบ Network เพื่อสนับสนุน Distributed Computing และประสิทธิภาพของ AI Workloads และต้องสามารถอธิบายได้ว่า Network Design ของเราส่งผลต่อ GPU Utilization, Job Completion Time, Reliability และต้นทุนขององค์กรอย่างไร</p>
+<h2>บทสรุป</h2>
+<p>หลังจากกลับมาทบทวนเรื่อง AI-Centric Data Center ผมยิ่งเห็นชัดว่า AI Infrastructure ไม่ใช่เรื่องของ GPU เพียงอย่างเดียว</p>
+<p>มันคือการทำงานร่วมกันของ Compute, Network, Storage และ Support Infrastructure</p>
+<p>สำหรับผม สิ่งที่น่ากังวลไม่ใช่การที่ AI กำลังเข้ามาเปลี่ยนโลก Network Engineering</p>
+<p>แต่คือการที่เรายังคงใช้ความรู้และวิธีคิดแบบเดิม โดยไม่พยายามเข้าใจว่า Workload กำลังเปลี่ยนไปอย่างไร</p>
+<p>ผมเชื่อว่า Network Engineer ที่สามารถพัฒนาตัวเองจาก Traditional Networking ไปสู่ AI Infrastructure และ High-Performance Networking ยังมีโอกาสเติบโตได้อีกมาก</p>
+<p>แน่นอนว่าไม่มีใครรับประกันได้ว่าทุกตำแหน่งงานจะยังคงอยู่เหมือนเดิม</p>
+<p>แต่ผมมองว่า อนาคตของ Network Engineer ไม่ได้ขึ้นอยู่กับว่า AI จะเก่งขึ้นแค่ไหนเพียงอย่างเดียว แต่อยู่ที่ว่าเราจะพัฒนาความสามารถให้ทันกับปัญหาใหม่ ๆ ได้มากเพียงใด</p>
+<p>เพราะท้ายที่สุดแล้ว</p>
+<p>The network is not disappearing. Its role is evolving.</p>
+</main>
+<footer><a href="./">AI Learning Journey</a> · <a href="About-Sanon.html">Sanon Seetiensuk</a></footer></body></html>
