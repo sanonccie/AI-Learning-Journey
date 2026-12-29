@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumPy – พื้นฐานการคำนวณสำหรับ AI และ Machine Learning</title><meta name="author" content="Sanon Seetiensuk, CCIE #30052"><meta name="description" content="จาก Array สู่ Matrix และการคำนวณภายใน Neural Network">
+<link rel="canonical" href="https://sanonccie.github.io/AI-Learning-Journey/NumPy-Basics-for-AI-ML.html"><meta property="og:image" content="https://sanonccie.github.io/AI-Learning-Journey/assets/numpy-basics-cover.webp">
+<style>@font-face{font-family:Space;src:url(assets/space-bold.woff);font-weight:700}@font-face{font-family:DM;src:url(assets/dm-regular.woff)}@font-face{font-family:DM;src:url(assets/dm-bold.woff);font-weight:700}@font-face{font-family:Thai;src:url(assets/thai-regular.woff)}@font-face{font-family:Thai;src:url(assets/thai-bold.woff);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#263b35;font:1.05rem/1.8 DM,Thai,system-ui,sans-serif}main,header,footer{max-width:46rem;margin:auto;padding:0 1.15rem}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:1rem}a{color:#13845b}h1,h2{font-family:Space,Thai,sans-serif;color:#0d352f;line-height:1.3}h1{font-size:clamp(1.7rem,6vw,2.6rem);margin:1.2rem 0 .3rem}h2{font-size:1.3rem;margin:0 0 .4rem}
+.meta{color:#5c7068;font-size:.92rem}section{border-top:1px solid #dbe6e0;padding:1.6rem 0}p{margin:.45rem 0}.label{font-weight:700;margin-top:.8rem}
+pre{background:#0d352f;color:#eef8f3;border-radius:.6rem;padding:.9rem 1rem;overflow-x:auto;font-size:.88rem;line-height:1.6}
+summary{cursor:pointer;font-weight:700;color:#13845b;padding:.6rem 0}
+button{font:700 .85rem DM,Thai,sans-serif;border:1px solid #b9cfc4;background:#fff;color:#0d352f;border-radius:.4rem;padding:.35rem .7rem;cursor:pointer}button[aria-pressed=true]{background:#0d352f;color:#fff}
+span.th,span.en{display:block}[data-lang=th] .en,[data-lang=en] .th{display:none}summary span.th,summary span.en{display:inline}[data-lang=both] summary .en{display:none}footer{border-top:1px solid #dbe6e0;padding-block:1.5rem 3rem}h2{margin:2.4rem 0 .6rem;border-top:1px solid #dbe6e0;padding-top:1.4rem}h3{color:#0d352f;margin:1.4rem 0 .3rem;font-size:1.08rem}main img{width:100%;height:auto;border-radius:.6rem;margin:.8rem 0}ol.toc{padding-left:1.2rem}p{overflow-wrap:anywhere}.eq{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:1rem 0;overflow-x:auto}.mx{border-collapse:collapse;border-left:2px solid #0d352f;border-right:2px solid #0d352f}.mx td{padding:.15rem .45rem;text-align:center;font-family:monospace;font-size:.95rem}.tw{overflow-x:auto}.info{border-collapse:collapse;width:100%}.info th,.info td{border:1px solid #dbe6e0;padding:.45rem .7rem;text-align:left}.info th{background:#eef5f1;color:#0d352f}.flow{font-weight:700;color:#0d352f;background:#eef5f1;border-radius:.5rem;padding:.8rem 1rem}</style></head><body>
+<header><a href="./">← AI Learning Journey</a></header>
+<main><h1>NumPy – พื้นฐานการคำนวณสำหรับ AI และ Machine Learning</h1><p class="meta">Sanon Seetiensuk · CCIE #30052 · December 26, 2026</p>
+<img src="assets/numpy-basics-cover.webp" width="1280" height="720" alt="NumPy พื้นฐานการคำนวณสำหรับ AI และ Machine Learning">
+<p>จาก Array สู่ Matrix และการคำนวณภายใน Neural Network</p>
+<p>NumPy เป็นสะพานเชื่อมระหว่าง Python กับคณิตศาสตร์ โดยเฉพาะ Linear Algebra ซึ่งเป็นพื้นฐานของ Machine Learning และ Deep Learning บทความนี้เรียบเรียงจากสไลด์ที่ศึกษา พร้อมตัวอย่างและแบบฝึกหัดเพิ่มเติม</p>
+<h3>สารบัญ</h3><ol class="toc"><li><a href="#s1">NumPy คืออะไร?</a></li><li><a href="#s2">การสร้าง Array</a></li><li><a href="#s3">Dimensions and Shapes</a></li><li><a href="#s4">Array Operations</a></li><li><a href="#s5">Dot Product and Matrix Multiplication</a></li><li><a href="#s6">Broadcasting</a></li><li><a href="#s7">Reshaping</a></li><li><a href="#s8">แบบฝึกหัดจากสไลด์</a></li><li><a href="#s9">NumPy เกี่ยวข้องกับ AI อย่างไร?</a></li></ol>
+<h2 id="s1">1. NumPy คืออะไร?</h2>
+<p>NumPy (Numerical Python) คือไลบรารีสำหรับจัดการข้อมูลเชิงตัวเลขและคำนวณด้วย Array หลายมิติ ช่วยให้เขียนโค้ดกระชับและใช้การคำนวณแบบเวกเตอร์ได้</p>
+<pre><code>import numpy as np</code></pre>
+<p>np คือชื่อย่อ (Alias) ของ numpy</p>
+<p class="flow">Python → NumPy → Linear Algebra / Statistics → Machine Learning &amp; Deep Learning</p>
+<h2 id="s2">2. การสร้าง Array</h2>
+<div class="tw"><table class="info"><tr><th>Function</th><th>หน้าที่</th></tr><tr><td>np.array()</td><td>สร้าง Array จากข้อมูล</td></tr><tr><td>np.arange()</td><td>สร้างตัวเลขตามช่วง</td></tr><tr><td>np.zeros()</td><td>สร้าง Array ที่มีค่า 0</td></tr><tr><td>np.ones()</td><td>สร้าง Array ที่มีค่า 1</td></tr><tr><td>np.identity()</td><td>สร้าง Identity Matrix</td></tr><tr><td>np.diag()</td><td>สร้าง Matrix แนวทแยงจากเวกเตอร์</td></tr></table></div>
+<pre><code>print(np.arange(1, 3, 0.5))  # [1.  1.5 2.  2.5]
+print(np.zeros([3, 3]))
+print(np.ones(4))
+print(np.identity(4))</code></pre>
+<p>arange ไม่รวมค่าปลายทางในตัวอย่างนี้</p>
+<div class="eq"><table class="mx"><tr><td>1</td><td>1.5</td><td>2</td><td>2.5</td></tr></table></div>
+<div class="eq"><table class="mx"><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td></tr></table><table class="mx"><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></table><table class="mx"><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></table></div>
+<h2 id="s3">3. Dimensions and Shapes</h2>
+<p>ndim บอกจำนวนมิติ, shape บอกขนาดแต่ละมิติ และ size บอกจำนวนสมาชิกทั้งหมด</p>
+<pre><code>a = np.array([1, 2, 3, 4])
+b = np.array([[2], [3], [5]])
+c = np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1]])
+print(a.ndim, a.shape)  # 1 (4,)
+print(b.ndim, b.shape)  # 2 (3, 1)
+print(c.ndim, c.shape)  # 2 (3, 3)</code></pre>
+<div class="eq"><table class="mx"><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr></table><table class="mx"><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>5</td></tr></table><table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr></table></div>
+<p>Array หนึ่งมิติเรียกว่า Vector สองมิติเรียกว่า Matrix และข้อมูลหลายมิติมักเรียกว่า Tensor ในบริบท AI</p>
+<h2 id="s4">4. Array Operations</h2>
+<h3>Array vs Scalar</h3>
+<p>Scalar คือค่าตัวเลขเดียว การคำนวณจะเกิดกับสมาชิกทุกตัว</p>
+<pre><code>a = np.arange(1, 11, 1)
+print(2*a)   # [ 2  4  6  8 10 12 14 16 18 20]
+print(a-2)   # [-1  0  1  2  3  4  5  6  7  8]
+print(a**2)  # [  1   4   9  16  25  36  49  64  81 100]</code></pre>
+<p>ตัวอย่างผลของ 3*a</p>
+<div class="eq"><table class="mx"><tr><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr></table></div>
+<h3>Array vs Array</h3>
+<p>Element-wise Operation คือการคำนวณสมาชิกตำแหน่งเดียวกัน ไม่ใช่ Matrix Multiplication</p>
+<pre><code>a = np.arange(1, 17).reshape(4, 4)
+b = np.identity(4)
+c = np.diag([1, 2, 3, 4])
+print(a+b)
+print(a*c)</code></pre>
+<div class="eq"><table class="mx"><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><td>13</td><td>14</td><td>15</td><td>16</td></tr></table><b>+</b><table class="mx"><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></table><b>=</b><table class="mx"><tr><td>2</td><td>2</td><td>3</td><td>4</td></tr><tr><td>5</td><td>7</td><td>7</td><td>8</td></tr><tr><td>9</td><td>10</td><td>12</td><td>12</td></tr><tr><td>13</td><td>14</td><td>15</td><td>17</td></tr></table></div>
+<div class="eq"><table class="mx"><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><td>13</td><td>14</td><td>15</td><td>16</td></tr></table><b>×</b><table class="mx"><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>2</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>3</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>4</td></tr></table><b>=</b><table class="mx"><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>12</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>33</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>64</td></tr></table></div>
+<p>เครื่องหมาย × ในภาพด้านบนคือการคูณทีละตำแหน่ง (element-wise)</p>
+<h2 id="s5">5. Dot Product and Matrix Multiplication</h2>
+<h3>Dot Product</h3>
+<p>นำสมาชิกตำแหน่งเดียวกันมาคูณ แล้วบวกผลทั้งหมด</p>
+<pre><code>a = np.array([1, 0, 1, 0, 1])
+b = np.array([1, 2, 3, 4, 5])
+print(np.dot(a, b))  # 9</code></pre>
+<p>1×1 + 0×2 + 1×3 + 0×4 + 1×5 = 9</p>
+<h3>Matrix Multiplication</h3>
+<p>นำแถวของ Matrix แรกมาคูณกับคอลัมน์ของ Matrix ที่สอง โดยจำนวนคอลัมน์ของตัวแรกต้องเท่ากับจำนวนแถวของตัวที่สอง</p>
+<pre><code>c = np.array([[1, 0], [2, 3]])
+d = np.array([[1, 2, 3], [4, 5, 6]])
+print(np.dot(c, d))
+print(np.matmul(c, d))
+print(c @ d)</code></pre>
+<div class="eq"><table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>3</td></tr></table><b>×</b><table class="mx"><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>5</td><td>6</td></tr></table><b>=</b><table class="mx"><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>14</td><td>19</td><td>24</td></tr></table></div>
+<p>ตัวอย่างช่องแถวที่ 2 คอลัมน์ที่ 1: 2×1 + 3×4 = 14</p>
+<h2 id="s6">6. Broadcasting</h2>
+<p>NumPy สามารถคำนวณ Array ที่มี Shape ต่างกันได้ เมื่อมิติจากด้านขวาเท่ากันหรือมีขนาด 1 โดยไม่จำเป็นต้องสร้างข้อมูลซ้ำจริง</p>
+<pre><code>a = np.arange(1, 17).reshape(4, 4)
+b = np.array([0, 1, 2, 3])
+print(a+b)</code></pre>
+<div class="eq"><table class="mx"><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><td>13</td><td>14</td><td>15</td><td>16</td></tr></table><b>+</b><table class="mx"><tr><td>0</td><td>1</td><td>2</td><td>3</td></tr></table><b>=</b><table class="mx"><tr><td>1</td><td>3</td><td>5</td><td>7</td></tr><tr><td>5</td><td>7</td><td>9</td><td>11</td></tr><tr><td>9</td><td>11</td><td>13</td><td>15</td></tr><tr><td>13</td><td>15</td><td>17</td><td>19</td></tr></table></div>
+<h2 id="s7">7. Reshaping</h2>
+<p>เปลี่ยนรูปร่าง Array โดยจำนวนสมาชิกต้องเท่าเดิม เหมือนจัดหนังสือ 10 เล่มเป็น 2 แถว แถวละ 5 เล่ม หรือ 5 แถว แถวละ 2 เล่ม</p>
+<pre><code>a = np.arange(1, 11, 1)
+b = np.reshape(a, (2, 5))
+c = np.reshape(a, (5, 2))
+d = np.reshape(a, (10, 1))</code></pre>
+<p>Shape (2, 5) และ (5, 2)</p>
+<div class="eq"><table class="mx"><tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr></table><table class="mx"><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr><tr><td>5</td><td>6</td></tr><tr><td>7</td><td>8</td></tr><tr><td>9</td><td>10</td></tr></table></div>
+<h2 id="s8">8. แบบฝึกหัดจากสไลด์</h2>
+<h3>Example 1: Border Matrix</h3>
+<p>สร้าง Matrix n × n ที่ขอบเป็น 1 ด้านในเป็น 0</p>
+<pre><code>n = int(input(&quot;Enter n: &quot;))
+a = np.ones((n, n), dtype=int)
+a[1:-1, 1:-1] = 0
+print(a)</code></pre>
+<p>ผลลัพธ์เมื่อ n = 4</p>
+<div class="eq"><table class="mx"><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></table></div>
+<h3>Example 2: Sieve of Eratosthenes</h3>
+<p>ค้นหาจำนวนเฉพาะโดยคัดพหุคูณของจำนวนเฉพาะออก</p>
+<pre><code>n = int(input(&quot;Enter n: &quot;))
+prime = np.ones(n + 1, dtype=bool)
+prime[:2] = False
+for p in range(2, int(n**0.5) + 1):
+    if prime[p]:
+        prime[p*p::p] = False
+print(np.where(prime)[0])</code></pre>
+<p>ผลลัพธ์เมื่อ n = 50</p>
+<p class="flow">2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47</p>
+<h2 id="s9">9. NumPy เกี่ยวข้องกับ AI อย่างไร?</h2>
+<p>ส่วนนี้เป็นการขยายความนอกเหนือจากสไลด์</p>
+<div class="tw"><table class="info"><tr><th>แนวคิด</th><th>การใช้งาน AI</th></tr><tr><td>Array / Vector</td><td>Features และ Embeddings</td></tr><tr><td>Matrix</td><td>Neural Network Weights</td></tr><tr><td>Tensor</td><td>รูปภาพและข้อมูลหลายมิติ</td></tr><tr><td>Dot Product</td><td>Weighted Sum</td></tr><tr><td>Matrix Multiplication</td><td>Forward Pass</td></tr><tr><td>Broadcasting</td><td>เพิ่ม Bias</td></tr><tr><td>Reshaping</td><td>เตรียมข้อมูลก่อน Training</td></tr></table></div>
+<p>Neural Network Layer: Z = XW + b</p>
+<p class="flow">Input → Matrix Multiplication → Bias (Broadcasting) → Activation</p>
+<p>การเข้าใจการคำนวณเหล่านี้ช่วยให้เข้าใจบทบาทของ GPU และ Tensor Cores ใน AI Infrastructure ได้ลึกขึ้น</p>
+<p>NumPy จึงไม่ใช่เพียง Python Library แต่เป็นพื้นฐานการเรียนรู้คณิตศาสตร์ที่อยู่เบื้องหลังระบบ AI</p>
+<p><strong>แหล่งอ้างอิงการเรียนรู้:</strong> Prof.Dr.Cholwich Nattee วิชา ICT631 การเขียนโปรแกรมพื้นฐานด้วย Python สำหรับ AI สถาบันเทคโนโลยีนานาชาติสิรินธร มหาวิทยาลัยธรรมศาสตร์</p>
+<p class="meta">My AI Learning Journey • Python &amp; Linear Algebra</p></main>
+<footer><a href="./">AI Learning Journey</a> · <a href="About-Sanon.html">Sanon Seetiensuk</a></footer></body></html>
