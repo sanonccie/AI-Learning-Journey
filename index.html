@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Learning Journey | Network to AI · CCIE #30052</title>
+  <title>Sanon Seetiensuk · CCIE #30052 | AI Learning Journey</title>
   <meta name="author" content="Sanon Seetiensuk, CCIE #30052">
   <meta name="description" content="รวมบทความของ Sanon Seetiensuk เกี่ยวกับ AI พื้นฐาน สถาปัตยกรรม GPU และเครือข่ายสำหรับ AI Infrastructure ตั้งแต่ Ethernet และ InfiniBand ไปจนถึง Network Fabric">
   <meta name="theme-color" content="#ffffff">
@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="th_TH">
   <meta property="og:site_name" content="Network to AI">
-  <meta property="og:title" content="AI Learning Journey | CCIE #30052">
+  <meta property="og:title" content="Sanon Seetiensuk · CCIE #30052 | AI Learning Journey">
   <meta property="og:description" content="บันทึกการเรียนรู้ AI ผ่านมุมมองของวิศวกรเครือข่าย จากเส้นทางของแพ็กเก็ตสู่การทำงานร่วมกันของ GPU">
   <meta property="og:url" content="https://sanonccie.github.io/AI-Learning-Journey/">
   <meta property="og:image" content="https://sanonccie.github.io/AI-Learning-Journey/assets/journey.webp">
@@ -23,6 +23,39 @@
   <link rel="preload" href="assets/space-bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/thai-regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/journal.css">
+  <style>
+    /* Keep the author above the journal and the original article anchors intact. */
+    .profile{background:#102f29;color:#f8f9f3;border-bottom:1px solid #284d41}
+    .profile-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,30%);gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:clamp(2.25rem,4.2vw,4.5rem)}
+    .profile h1{font-size:clamp(2.3rem,5.6vw,5.35rem);letter-spacing:-.055em;white-space:normal;text-wrap:balance;line-height:1.08}
+    .profile h1 span{color:inherit}
+    .profile .eyebrow{font:700 .87rem/1.5 var(--ui);color:#f1ce91;letter-spacing:.13em;text-transform:uppercase;margin-bottom:.95rem}
+    .profile .summary{max-width:40em;font-size:clamp(1.02rem,1.32vw,1.19rem);line-height:1.8;color:#e0ede5;margin:1.25rem 0 1.6rem;text-wrap:pretty}
+    .author-portrait{display:block;width:min(100%,21rem);aspect-ratio:1;height:auto;object-fit:cover;border-radius:50%;padding:6px;border:1px solid #d3ae71;justify-self:center}
+    .paths{display:flex;flex-wrap:wrap;gap:.6rem 1.45rem;align-items:center;font-weight:700}
+    .paths a{display:inline-flex;align-items:center;padding:.6rem 0;gap:.55rem}
+    .paths a:first-child{background:#efcf99;color:#112f29;padding:.73rem 1.25rem;border-radius:.48rem}
+    .paths a:hover{text-decoration:underline;text-underline-offset:.23em}
+    .profile a:focus-visible{outline-color:#ffdb99}
+    .journal-title{display:grid;grid-template-columns:1fr 35%;align-items:center;gap:1rem;margin-bottom:1.9rem;padding-bottom:1.5rem;border-bottom:1px solid var(--rule)}
+    .journal-title h2{font:700 clamp(2rem,3.6vw,3.45rem)/1.14 var(--display);letter-spacing:-.055em}
+    .journal-title h2 span{color:var(--bright)}
+    .journal-title p{color:var(--body);font-size:1.065rem;margin-top:.6rem;max-width:37em;text-wrap:pretty}
+    .journal-title img{width:100%;height:auto}
+    @media(max-width:50rem){
+      .profile-inner{grid-template-columns:1fr;gap:1.3rem;text-align:center;padding:1.9rem 0 2.1rem}
+      .author-portrait{grid-row:1;width:clamp(9rem,39vw,13rem)}
+      .profile .eyebrow{font-size:.77rem;letter-spacing:.09em;margin-bottom:.55rem}
+      .profile h1{font-size:clamp(1.95rem,8.45vw,3.4rem)}
+      .profile .summary{margin:1rem auto 1.2rem;max-width:33em;font-size:1.02rem}
+      .paths{justify-content:center;gap:.45rem 1rem;font-size:.96rem}
+      .paths a:first-child{padding:.65rem 1rem}
+      .journal-title{grid-template-columns:1fr;gap:.8rem;margin-bottom:1.2rem;padding-bottom:1.2rem}
+      .journal-title p{font-size:1rem}.journal-title img{max-width:24rem;justify-self:center}
+    }
+    @media(max-width:27rem){.paths a:first-child{width:100%;justify-content:center}}
+    @media print{.profile,.profile .eyebrow,.profile .summary{color:#132f28;background:white}.paths{display:none}.author-portrait{width:7rem}}
+  </style>
   <script>
     // The original OSI article used the root URL for its stack diagram.
     if (location.hash === '#map') location.replace('./OSI-to-NVIDIA.html' + location.search + '#map')
@@ -72,25 +105,36 @@
           <button type="button" lang="th" id="th" aria-pressed="true" aria-label="ภาษาไทย">TH</button>
           <button type="button" lang="en" id="en" aria-pressed="false" aria-label="English">EN</button>
         </div>
-        <a lang="en" class="github" href="https://github.com/sanonccie/AI-Learning-Journey" aria-label="AI Learning Journey on GitHub" target="_blank" rel="noopener">
+        <a lang="en" class="github" href="https://github.com/sanonccie" aria-label="Sanon on GitHub" target="_blank" rel="noopener">
           <svg class="ic" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span>
         </a>
       </div>
     </div>
   </header>
   <main>
-    <div class="intro">
-      <div class="wrap introduction">
-        <div class="headline">
-          <img class="author-portrait" src="assets/profile.jpg" width="96" height="96" alt="Sanon Seetiensuk">
-          <h1 lang="en">AI Learning <span>Journey</span></h1>
-          <p class="desc" data-en="An engineer’s notes on AI, from following a packet across a network to training a model across hundreds of GPUs.">บันทึกการเรียนรู้ AI ในมุมของวิศวกรเครือข่าย จากเส้นทางของแพ็กเก็ตสู่การทำงานร่วมกันของ GPU หลายร้อยตัว</p>
-          <p class="by" lang="en"><span>Sanon Seetiensuk</span><b>CCIE #30052</b></p>
+    <section class="profile" aria-labelledby="name">
+      <div class="wrap profile-inner">
+        <div>
+          <p class="eyebrow" lang="en">Network Engineer &nbsp; / &nbsp; CCIE #30052</p>
+          <h1 id="name" lang="en">Sanon <span>Seetiensuk</span></h1>
+          <p class="summary" data-en="I’ve spent more than 22 years in networking, from running telecom networks to managing networks and security infrastructure in financial services. Today I’m studying how GPUs exchange data as they train a model together.">ผมทำงานด้านเครือข่ายมากว่า 22 ปี จากการดูแลเครือข่ายโทรคมนาคมสู่การบริหารเครือข่ายและโครงสร้างพื้นฐานด้านความปลอดภัยในภาคการเงิน วันนี้ผมกำลังเรียนรู้ว่า GPU หลายตัวแลกเปลี่ยนข้อมูลกันอย่างไรระหว่างฝึกโมเดล AI</p>
+          <nav class="paths" aria-label="รู้จักผมและเลือกอ่านผลงาน" data-label="About me and my work">
+            <a href="About-Sanon.html"><span data-en="About Sanon">รู้จักผมให้มากขึ้น</span> <span aria-hidden="true">→</span></a>
+            <a href="#articles"><span data-en="AI Learning Journey">บทความ AI</span> <span aria-hidden="true">↓</span></a>
+            <a href="https://github.com/sanonccie?tab=repositories"><span data-en="Projects">โปรเจกต์</span> <span aria-hidden="true">↗</span></a>
+          </nav>
         </div>
-        <img class="panorama" src="assets/journey.webp" width="2172" height="724" alt="" fetchpriority="high">
+        <img class="author-portrait" src="assets/profile.jpg" width="960" height="957" alt="Sanon Seetiensuk" fetchpriority="high">
       </div>
-    </div>
-    <section id="articles" class="wrap" aria-labelledby="section-title">
+    </section>
+    <section id="articles" class="wrap" aria-labelledby="journal-heading">
+      <div class="journal-title">
+        <div>
+          <h2 id="journal-heading" lang="en">AI Learning <span>Journey</span></h2>
+          <p data-en="An engineer’s notes on AI, from following a packet across a network to training a model across hundreds of GPUs.">บันทึกการเรียนรู้ AI ในมุมของวิศวกรเครือข่าย จากเส้นทางของแพ็กเก็ตสู่การทำงานร่วมกันของ GPU หลายร้อยตัว</p>
+        </div>
+        <img src="assets/journey.webp" width="2172" height="724" alt="">
+      </div>
       <div class="bar">
         <div class="heading">
           <h2 id="section-title" data-en="All articles">บทความทั้งหมด</h2>
@@ -181,7 +225,7 @@
   </main>
   <footer>
     <div class="wrap bottom">
-      <span lang="en">© 2026 Sanon Seetiensuk</span>
+      <span lang="en">© 2026 <a href="About-Sanon.html">Sanon Seetiensuk</a> · <a href="https://github.com/sanonccie/AI-Learning-Journey">GitHub</a></span>
       <a href="#top" data-en="Back to top">กลับด้านบน</a>
     </div>
   </footer>
