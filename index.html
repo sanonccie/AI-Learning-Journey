@@ -31,7 +31,7 @@
     .profile h1 span{color:inherit}
     .profile .eyebrow{font:700 .87rem/1.5 var(--ui);color:#f1ce91;letter-spacing:.13em;text-transform:uppercase;margin-bottom:.95rem}
     .profile .summary{max-width:40em;font-size:clamp(1.02rem,1.32vw,1.19rem);line-height:1.8;color:#e0ede5;margin:1.25rem 0 1.6rem;text-wrap:pretty}
-    .author-portrait{display:block;width:min(100%,21rem);aspect-ratio:1;height:auto;object-fit:cover;border-radius:50%;padding:6px;border:1px solid #d3ae71;justify-self:center}
+    .profile .sanon-photo{display:block;position:static;width:min(100%,21rem);max-width:100%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:50%;padding:6px;border:1px solid #d3ae71;justify-self:center}
     .paths{display:flex;flex-wrap:wrap;gap:.6rem 1.45rem;align-items:center;font-weight:700}
     .paths a{display:inline-flex;align-items:center;padding:.6rem 0;gap:.55rem}
     .paths a:first-child{background:#efcf99;color:#112f29;padding:.73rem 1.25rem;border-radius:.48rem}
@@ -44,7 +44,7 @@
     .journal-title img{width:100%;height:auto}
     @media(max-width:50rem){
       .profile-inner{grid-template-columns:1fr;gap:1.3rem;text-align:center;padding:1.9rem 0 2.1rem}
-      .author-portrait{grid-row:1;width:clamp(9rem,39vw,13rem)}
+      .profile .sanon-photo{grid-row:1;width:clamp(9rem,39vw,13rem)}
       .profile .eyebrow{font-size:.77rem;letter-spacing:.09em;margin-bottom:.55rem}
       .profile h1{font-size:clamp(1.95rem,8.45vw,3.4rem)}
       .profile .summary{margin:1rem auto 1.2rem;max-width:33em;font-size:1.02rem}
@@ -54,7 +54,7 @@
       .journal-title p{font-size:1rem}.journal-title img{max-width:24rem;justify-self:center}
     }
     @media(max-width:27rem){.paths a:first-child{width:100%;justify-content:center}}
-    @media print{.profile,.profile .eyebrow,.profile .summary{color:#132f28;background:white}.paths{display:none}.author-portrait{width:7rem}}
+    @media print{.profile,.profile .eyebrow,.profile .summary{color:#132f28;background:white}.paths{display:none}.sanon-photo{width:7rem}}
   </style>
   <script>
     // The original OSI article used the root URL for its stack diagram.
@@ -71,7 +71,7 @@
     .calc-choices span{flex:1;max-width:120px;border-radius:5px;padding:5px 3px;font-weight:700;font-size:clamp(9px,1.1vw,13px);background:#d7f3e8;color:#0d4c42}
     .calc-choices span:last-child{background:#dbe7f5;color:#203e60}
     .calc-caption{font-size:clamp(10px,1.3vw,14px);font-weight:700;letter-spacing:.065em;color:#bcebdc}
-    .author-portrait{display:block;width:96px;height:96px;object-fit:cover;object-position:center;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #8cb3a0;margin:0 0 .85rem} @media(max-width:52rem){.author-portrait{margin-inline:auto}}
+    .sanon-photo{display:block;width:96px;height:96px;object-fit:cover;object-position:center;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #8cb3a0;margin:0 0 .85rem} @media(max-width:52rem){.sanon-photo{margin-inline:auto}}
   </style>
 </head>
 <body id="top">
@@ -124,7 +124,7 @@
             <a href="https://github.com/sanonccie?tab=repositories"><span data-en="Projects">โปรเจกต์</span> <span aria-hidden="true">↗</span></a>
           </nav>
         </div>
-        <img class="author-portrait" src="assets/profile.jpg" width="960" height="957" alt="Sanon Seetiensuk" fetchpriority="high">
+        <img class="sanon-photo" src="assets/profile.jpg" width="960" height="960" alt="Sanon Seetiensuk" fetchpriority="high">
       </div>
     </section>
     <section id="articles" class="wrap" aria-labelledby="journal-heading">
