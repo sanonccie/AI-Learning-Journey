@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Infrastructure: ซื้อ GPU มาแล้ว 1,024 ตัว จะบริหารจัดการอย่างไรให้คุ้มค่าที่สุด?</title><link rel="canonical" href="https://sanonccie.github.io/AI-Learning-Journey/Managing-1024-GPUs.html"><meta property="og:image" content="https://sanonccie.github.io/AI-Learning-Journey/assets/managing-1024-gpus-cover.webp"><style>@font-face{font-family:Space;src:url(assets/space-bold.woff);font-weight:700}@font-face{font-family:DM;src:url(assets/dm-regular.woff)}@font-face{font-family:DM;src:url(assets/dm-bold.woff);font-weight:700}@font-face{font-family:Thai;src:url(assets/thai-regular.woff)}@font-face{font-family:Thai;src:url(assets/thai-bold.woff);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#263b35;font:1.05rem/1.8 DM,Thai,system-ui,sans-serif}main,header,footer{max-width:46rem;margin:auto;padding:0 1.15rem}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:1rem}a{color:#13845b}h1,h2{font-family:Space,Thai,sans-serif;color:#0d352f;line-height:1.3}h1{font-size:clamp(1.7rem,6vw,2.6rem);margin:1.2rem 0 .3rem}h2{font-size:1.3rem;margin:0 0 .4rem}
+.meta{color:#5c7068;font-size:.92rem}section{border-top:1px solid #dbe6e0;padding:1.6rem 0}p{margin:.45rem 0}.label{font-weight:700;margin-top:.8rem}
+pre{background:#0d352f;color:#eef8f3;border-radius:.6rem;padding:.9rem 1rem;overflow-x:auto;font-size:.88rem;line-height:1.6}
+summary{cursor:pointer;font-weight:700;color:#13845b;padding:.6rem 0}
+button{font:700 .85rem DM,Thai,sans-serif;border:1px solid #b9cfc4;background:#fff;color:#0d352f;border-radius:.4rem;padding:.35rem .7rem;cursor:pointer}button[aria-pressed=true]{background:#0d352f;color:#fff}
+span.th,span.en{display:block}[data-lang=th] .en,[data-lang=en] .th{display:none}summary span.th,summary span.en{display:inline}[data-lang=both] summary .en{display:none}footer{border-top:1px solid #dbe6e0;padding-block:1.5rem 3rem}h2{margin:2.4rem 0 .6rem;border-top:1px solid #dbe6e0;padding-top:1.4rem}h3{color:#0d352f;margin:1.4rem 0 .3rem;font-size:1.08rem}main img{width:100%;height:auto;border-radius:.6rem;margin:.8rem 0}ol.toc{padding-left:1.2rem}p{overflow-wrap:anywhere}.eq{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:1rem 0;overflow-x:auto}.mx{border-collapse:collapse;border-left:2px solid #0d352f;border-right:2px solid #0d352f}.mx td{padding:.15rem .45rem;text-align:center;font-family:monospace;font-size:.95rem}.tw{overflow-x:auto}.info{border-collapse:collapse;width:100%}.info th,.info td{border:1px solid #dbe6e0;padding:.45rem .7rem;text-align:left}.info th{background:#eef5f1;color:#0d352f}.flow{font-weight:700;color:#0d352f;background:#eef5f1;border-radius:.5rem;padding:.8rem 1rem}</style></head><body>
+<header><a href="./">← AI Learning Journey</a></header>
+<main><h1>AI Infrastructure: ซื้อ GPU มาแล้ว 1,024 ตัว จะบริหารจัดการอย่างไรให้คุ้มค่าที่สุด?</h1><p class="meta">Sanon Seetiensuk · CCIE #30052</p>
+<img src="assets/managing-1024-gpus-cover.webp" width="1537" height="1014" alt="Cluster Management and Resource Management" style="display:block;width:100%;height:auto;margin:1rem auto">
+<p>จากประสบการณ์กว่า 20 ปีในสาย Network Infrastructure และการเป็น CCIE ผมคุ้นเคยกับเรื่อง Resource Management, Monitoring, QoS, Capacity Planning และ Automation เป็นอย่างดี</p>
+<p>แต่พอเข้ามาศึกษา AI Infrastructure ของ NVIDIA ก็พบว่าโลกของ Infrastructure กำลังขยายขอบเขตไปอีกมาก</p>
+<p>เมื่อก่อนเราบริหาร Bandwidth วันนี้เราต้องบริหาร GPU ด้วย</p>
+<p>เมื่อก่อนเรากลัว Network Congestion วันนี้เราต้องกลัว GPU Idle ด้วย เพราะซื้อมาแพงเหลือเกิน 555 😂</p>
+<p>วันนี้ผมอยากพามาทำความรู้จักหลักการบริหาร AI Cluster และเครื่องมือต่าง ๆ ว่าแต่ละตัวเกิดมาทำหน้าที่อะไร</p>
+<h2>01 | Infrastructure Provisioning — เตรียมระบบให้พร้อมใช้งาน</h2>
+<p>การติดตั้ง Server, GPU, Network Switch และ Storage เป็นเพียงจุดเริ่มต้นเท่านั้น</p>
+<p>เรายังต้องเตรียม Operating System, Firmware, GPU Driver, Network Driver และ Software Stack ให้สามารถทำงานร่วมกันได้อย่างถูกต้อง</p>
+<p>เครื่องมือที่เกี่ยวข้อง ได้แก่</p>
+<p>Ansible — ทำ Configuration Management และ Automation เช่น ติดตั้ง Driver, Software และกำหนดค่าระบบจำนวนมากพร้อมกัน</p>
+<p>Terraform — ทำ Infrastructure as Code (IaC) สำหรับสร้างและบริหารทรัพยากร Infrastructure ผ่าน Code ทั้งบน Cloud และ On-premises ที่รองรับ</p>
+<p>Foreman — บริหารวงจรชีวิตของ Server ตั้งแต่ Provisioning, Configuration ไปจนถึงการติดตามสถานะของระบบ</p>
+<p>หลักการสำคัญคือ ทำอย่างไรให้ Server จำนวนหลายร้อยเครื่องมี Configuration ที่ถูกต้อง สม่ำเสมอ และสามารถสร้างใหม่ได้โดยไม่ต้องเริ่มต้นจากศูนย์</p>
+<h2>02 | Resource Management — บริหารทรัพยากรอย่างไรให้เกิดประโยชน์สูงสุด</h2>
+<p>สมมติว่าองค์กรมี GPU จำนวน 1,024 ตัว และมีหลายทีมต้องการใช้งานพร้อมกัน</p>
+<p>บางทีมกำลัง Train Large Language Model บางทีมทำ Fine-tuning ขณะที่อีกทีมกำลังให้บริการ AI Inference แก่ลูกค้า</p>
+<p>เราจะจัดสรรทรัพยากรอย่างไร?</p>
+<p>Resource Management มีหลักการสำคัญดังนี้</p>
+<ul><li>Resource Discovery: ต้องรู้ก่อนว่าเรามี GPU, CPU, Memory, Storage และ Network Capacity อยู่เท่าไร และทรัพยากรใดพร้อมใช้งาน</li><li>Resource Pooling: รวมทรัพยากรให้สามารถบริหารและจัดสรรจากส่วนกลางได้</li><li>Resource Allocation: จัดสรรทรัพยากรให้เหมาะสมกับความต้องการของแต่ละ Workload</li><li>Scheduling: ตัดสินใจว่างานใดควรทำงานเมื่อไร และบน Compute Node ใด</li><li>Quota &amp; Priority: กำหนดสิทธิ์ ปริมาณทรัพยากร และลำดับความสำคัญของแต่ละทีม</li><li>Resource Sharing: เปิดโอกาสให้หลาย Workload ใช้ GPU ร่วมกันผ่านกลไกที่เหมาะสม เช่น MIG หรือ GPU Time-sharing</li><li>Dynamic Allocation: ปรับการจัดสรรทรัพยากรตามความต้องการและนโยบายของระบบ</li><li>Resource Reclamation: เมื่อ Workload ทำงานเสร็จ ต้องคืนทรัพยากรกลับเข้าสู่ Resource Pool เพื่อให้งานอื่นสามารถใช้งานต่อได้</li><li>Optimization: วิเคราะห์ประสิทธิภาพและปรับปรุงการใช้ทรัพยากรอย่างต่อเนื่อง</li></ul>
+<p>สำหรับคนสาย Network แนวคิดนี้คล้ายกับการบริหาร Bandwidth, QoS, Traffic Engineering และ Admission Control</p>
+<p>เพียงแต่สิ่งที่เราบริหารไม่ได้มีแค่ Network Bandwidth อีกต่อไป แต่รวมถึงทรัพยากรประมวลผลทั้งหมดของ AI Factory</p>
+<h2>03 | Resource Monitoring — เราจะรู้ได้อย่างไรว่าระบบทำงานได้ดี?</h2>
+<p>การจัดสรรทรัพยากรโดยไม่มี Monitoring ก็เหมือนการขับรถโดยไม่มีหน้าปัด</p>
+<p>เครื่องมือที่สำคัญ ได้แก่</p>
+<p>Redfish — มาตรฐาน API สำหรับบริหารและตรวจสอบ Hardware เช่น Server, Power Supply, Temperature และ Firmware</p>
+<p>NVIDIA DCGM (Data Center GPU Manager) — ตรวจสอบสุขภาพและประสิทธิภาพของ GPU เช่น GPU Utilization, Memory Usage, Temperature, Power Consumption และ ECC Errors</p>
+<p>DCGM Exporter — เปิดเผย GPU Metrics ในรูปแบบที่ Prometheus สามารถรวบรวมได้</p>
+<p>Prometheus — รวบรวมและจัดเก็บ Metrics ตามช่วงเวลา รวมถึงรองรับการกำหนดเงื่อนไขแจ้งเตือน</p>
+<p>Grafana — นำข้อมูลจากแหล่งต่าง ๆ มาแสดงผลเป็น Dashboard เพื่อให้ทีม Operations วิเคราะห์สถานะและแนวโน้มของระบบ</p>
+<p>NVIDIA UFM (Unified Fabric Manager) — บริหารและตรวจสอบ InfiniBand Fabric รวมถึงประสิทธิภาพและความผิดปกติของ Network</p>
+<p>NVIDIA NetQ — ตรวจสอบและวิเคราะห์ Ethernet และ NVLink Fabric บนระบบที่รองรับ</p>
+<p>ตัวอย่างเส้นทางการทำงานของ GPU Monitoring:</p>
+<p>GPU → DCGM → DCGM Exporter → Prometheus → Grafana</p>
+<p>แต่สิ่งที่สำคัญกว่าการมี Dashboard สวย ๆ คือ เราต้องสามารถตอบได้ว่า GPU ทำงานช้าเพราะอะไร</p>
+<p>เป็นเพราะ Compute, Network Congestion, Storage Bottleneck หรือ Workload เอง?</p>
+<p>GPU Utilization สูง ไม่ได้หมายความว่าระบบมีประสิทธิภาพสูงเสมอไป เราต้องพิจารณาร่วมกับ Throughput, Latency และผลลัพธ์ของ Workload ด้วย</p>
+<h2>04 | Workload Management — ใครจะได้ใช้ GPU ก่อน?</h2>
+<p>เมื่อ Infrastructure พร้อมแล้ว เราต้องมีเครื่องมือสำหรับบริหาร AI Workload</p>
+<p>Kubernetes (K8s) — บริหาร Containerized Workloads จัดวาง Pods บน Compute Nodes และดูแล Application Lifecycle</p>
+<p>NVIDIA GPU Operator — ช่วยจัดการองค์ประกอบซอฟต์แวร์ที่จำเป็นสำหรับการใช้งาน NVIDIA GPU บน Kubernetes โดยอัตโนมัติ</p>
+<p>Slurm — Workload Manager และ Job Scheduler ที่นิยมใช้ใน HPC และ AI Training Cluster ขนาดใหญ่ รองรับ Job Queue, Priority, Resource Reservation และ Batch Processing</p>
+<p>NVIDIA Run:ai — แพลตฟอร์มบริหาร AI Workload และ GPU Resources บน Kubernetes ช่วยจัดสรร GPU กำหนด Quota, Priority, Fairness และรองรับ GPU Sharing</p>
+<p>JupyterLab — สภาพแวดล้อมสำหรับ Data Scientist และ AI Developer ใช้เขียน Code ทดลอง Model วิเคราะห์ข้อมูล และทำ Visualization ไม่ใช่ Job Scheduler โดยตรง</p>
+<p>ลองสมมติว่าเรามี GPU จำนวน 100 ตัว และมี 3 ทีม</p>
+<p>ทีม A ต้องการ 60 GPU สำหรับ Model Training</p>
+<p>ทีม B ต้องการ 30 GPU สำหรับ Production Inference</p>
+<p>ทีม C ต้องการ 30 GPU สำหรับ Research</p>
+<p>ความต้องการรวมคือ 120 GPU แต่เรามีเพียง 100 GPU</p>
+<p>ระบบ Resource Management ต้องตัดสินใจว่าจะจัดสรรอย่างไร โดยอ้างอิง Business Priority, Quota, SLA และความสามารถในการแบ่งปันทรัพยากร</p>
+<p>นี่ไม่ใช่แค่ปัญหาทางเทคนิค แต่เป็นเรื่องของ Business Governance ด้วย</p>
+<h2>05 | NVIDIA Base Command Manager (BCM) — ศูนย์กลางบริหาร AI Cluster</h2>
+<p>เมื่อมีเครื่องมือมากมาย คำถามต่อมาคือ เราจะบริหารทั้งหมดนี้อย่างไร?</p>
+<p>NVIDIA Base Command Manager เข้ามาช่วยบริหารวงจรชีวิตของ AI Cluster ตั้งแต่</p>
+<ul><li>Server Provisioning และ OS Deployment</li><li>Firmware และ Software Updates</li><li>Network Configuration</li><li>Hardware Inventory และ Health Monitoring</li><li>User Access Management</li><li>การติดตั้ง Kubernetes และ Slurm</li><li>Cluster Monitoring และ Automation</li></ul>
+<p>ถ้าเปรียบเทียบให้เข้าใจง่าย BCM คือเครื่องมือบริหารจัดการ Infrastructure ส่วนกลาง ที่ช่วยให้ทีม Operations ไม่ต้องเข้าไปดูแล Server ทีละเครื่อง</p>
+<p>เป้าหมายคือ ลด Operational Complexity, ลด Configuration Drift และทำให้ Infrastructure พร้อมรองรับ AI Workload ได้เร็วขึ้น</p>
+<h2>06 | NVIDIA Mission Control — จาก Cluster Management สู่ AI Factory Management</h2>
+<p>NVIDIA Mission Control ยกระดับการบริหารจาก AI Cluster ไปสู่ AI Factory โดยผสานเครื่องมือสำคัญเข้าด้วยกัน เช่น</p>
+<ul><li>BCM — Infrastructure Management</li><li>Run:ai — AI Workload Orchestration</li><li>UFM — InfiniBand Fabric Management</li><li>NetQ — Network Fabric Observability</li></ul>
+<p>นอกจากนี้ยังรองรับความสามารถด้าน Automated Hardware Recovery, Intelligent Job Recovery, Power Management และ Liquid Cooling Integration ตามแพลตฟอร์มและเวอร์ชันที่รองรับ</p>
+<p>ลองจินตนาการว่าเรากำลัง Train Model ขนาดใหญ่ แล้ว Hardware บางส่วนเกิดความผิดปกติ</p>
+<p>แทนที่จะรอให้ Engineer เข้ามาตรวจสอบทุกขั้นตอน ระบบสามารถช่วยตรวจจับ แยกปัญหา และดำเนินกระบวนการกู้คืนงานตามเงื่อนไขที่รองรับได้โดยอัตโนมัติ</p>
+<p>นี่คือแนวทางการเปลี่ยนจาก Reactive Operations ไปสู่ Intelligent และ Autonomous Operations</p>
+<h2>มุมมองของผมในฐานะ Network Infrastructure Professional</h2>
+<p>ยิ่งศึกษา AI Infrastructure มากขึ้น ผมยิ่งเห็นว่าความรู้เดิมของคนสาย Network ยังมีคุณค่าอย่างมาก ทั้งเรื่อง Architecture, Resource Management, QoS, High Availability, Monitoring, Automation และ Capacity Planning</p>
+<p>แต่เราต้องขยายความรู้ไปสู่ GPU, Linux, Kubernetes, Storage, AI Workload และ Data Center Operations ให้มากขึ้น</p>
+<p>เพราะในอนาคต Infrastructure Engineer อาจไม่ได้ถูกวัดเพียงว่าเราทำให้ระบบ Available ได้ดีแค่ไหน แต่ยังต้องตอบได้ว่าเราทำให้ทรัพยากรที่องค์กรลงทุนไปสร้างผลลัพธ์ทางธุรกิจได้คุ้มค่าเพียงใด</p>
+<p>AI Factory is not just about how many GPUs you own. It&#x27;s about how effectively you turn those GPUs into business value.</p>
+<h2>คำถามชวนคิดสำหรับเพื่อน ๆ ในสาย Infrastructure:</h2>
+<p>ถ้าองค์กรมีงบประมาณจำกัด คุณจะเลือกซื้อ GPU เพิ่ม หรือจะลงทุนกับ Resource Management เพื่อเพิ่มประสิทธิภาพของ GPU ที่มีอยู่ก่อน?</p>
+<p>Reference: NVIDIA AI Infrastructure and Operations – Cluster Management and Monitoring</p>
+</main>
+<footer><a href="./">AI Learning Journey</a> · <a href="About-Sanon.html">Sanon Seetiensuk</a></footer></body></html>
