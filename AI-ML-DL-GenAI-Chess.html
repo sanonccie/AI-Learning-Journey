@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI, ML, DL และ GenAI ต่างกันอย่างไร? อธิบายผ่านเกมหมากรุก</title><link rel="canonical" href="https://sanonccie.github.io/AI-Learning-Journey/AI-ML-DL-GenAI-Chess.html"><meta property="og:image" content="https://sanonccie.github.io/AI-Learning-Journey/assets/chess-ai-ml-dl-cover.webp"><style>@font-face{font-family:Space;src:url(assets/space-bold.woff);font-weight:700}@font-face{font-family:DM;src:url(assets/dm-regular.woff)}@font-face{font-family:DM;src:url(assets/dm-bold.woff);font-weight:700}@font-face{font-family:Thai;src:url(assets/thai-regular.woff)}@font-face{font-family:Thai;src:url(assets/thai-bold.woff);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#263b35;font:1.05rem/1.8 DM,Thai,system-ui,sans-serif}main,header,footer{max-width:46rem;margin:auto;padding:0 1.15rem}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:1rem}a{color:#13845b}h1,h2{font-family:Space,Thai,sans-serif;color:#0d352f;line-height:1.3}h1{font-size:clamp(1.7rem,6vw,2.6rem);margin:1.2rem 0 .3rem}h2{font-size:1.3rem;margin:0 0 .4rem}
+.meta{color:#5c7068;font-size:.92rem}section{border-top:1px solid #dbe6e0;padding:1.6rem 0}p{margin:.45rem 0}.label{font-weight:700;margin-top:.8rem}
+pre{background:#0d352f;color:#eef8f3;border-radius:.6rem;padding:.9rem 1rem;overflow-x:auto;font-size:.88rem;line-height:1.6}
+summary{cursor:pointer;font-weight:700;color:#13845b;padding:.6rem 0}
+button{font:700 .85rem DM,Thai,sans-serif;border:1px solid #b9cfc4;background:#fff;color:#0d352f;border-radius:.4rem;padding:.35rem .7rem;cursor:pointer}button[aria-pressed=true]{background:#0d352f;color:#fff}
+span.th,span.en{display:block}[data-lang=th] .en,[data-lang=en] .th{display:none}summary span.th,summary span.en{display:inline}[data-lang=both] summary .en{display:none}footer{border-top:1px solid #dbe6e0;padding-block:1.5rem 3rem}h2{margin:2.4rem 0 .6rem;border-top:1px solid #dbe6e0;padding-top:1.4rem}h3{color:#0d352f;margin:1.4rem 0 .3rem;font-size:1.08rem}main img{width:100%;height:auto;border-radius:.6rem;margin:.8rem 0}ol.toc{padding-left:1.2rem}p{overflow-wrap:anywhere}.eq{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:1rem 0;overflow-x:auto}.mx{border-collapse:collapse;border-left:2px solid #0d352f;border-right:2px solid #0d352f}.mx td{padding:.15rem .45rem;text-align:center;font-family:monospace;font-size:.95rem}.tw{overflow-x:auto}.info{border-collapse:collapse;width:100%}.info th,.info td{border:1px solid #dbe6e0;padding:.45rem .7rem;text-align:left}.info th{background:#eef5f1;color:#0d352f}.flow{font-weight:700;color:#0d352f;background:#eef5f1;border-radius:.5rem;padding:.8rem 1rem}</style></head><body>
+<header><a href="./">← AI Learning Journey</a></header>
+<main><h1>AI, ML, DL และ GenAI ต่างกันอย่างไร? อธิบายผ่านเกมหมากรุก</h1><p class="meta">Sanon Seetiensuk · CCIE #30052</p>
+<img src="assets/chess-ai-ml-dl-cover.webp" width="1664" height="930" alt="AI, ML, DL and Generative AI: a chess analogy" style="display:block;width:100%;height:auto;margin:1rem auto">
+<p>เรียน AI ไปเรื่อย ๆ ฟังมาก ๆ บางทีก็เริ่มสับสนเหมือนกัน 😅</p>
+<p>ช่วงนี้ผมใช้เวลาศึกษา NVIDIA AI Infrastructure และ AI Networking ค่อนข้างมาก ทั้งจากคอร์สออนไลน์ หนังสือ และเอกสารทางเทคนิค</p>
+<p>ยิ่งเรียนมาก ยิ่งเจอคำศัพท์มาก โดยเฉพาะ Artificial Intelligence (AI), Machine Learning (ML), Deep Learning (DL) และ Generative AI (GenAI)</p>
+<p>ฟังอาจารย์คนหนึ่งก็เข้าใจ พอไปเรียนอีกคอร์สกลับมีคำอธิบายอีกแบบ สุดท้ายเริ่มสงสัยว่า ทั้งสี่อย่างนี้แตกต่างกันอย่างไร และมีความสัมพันธ์กันแบบไหนกันแน่?</p>
+<p>ผมเลยลองใช้วิธีที่ตัวเองชอบ คือการอธิบายเรื่องซับซ้อนด้วย Analogy หรือการเปรียบเทียบกับสิ่งที่คุ้นเคย</p>
+<p>วันนี้ลองใช้ เกมหมากรุก (Chess) เป็นตัวอย่างครับ</p>
+<h2>1. Artificial Intelligence (AI) — เครื่องจักรที่ตัดสินใจได้</h2>
+<p>ลองนึกถึงโปรแกรมคอมพิวเตอร์ที่สามารถเล่นหมากรุกได้</p>
+<p>โปรแกรมรู้กติกา วิเคราะห์ตำแหน่งตัวหมาก และเลือกเดินหมากเพื่อตอบโต้คู่ต่อสู้ โดยอาจใช้ Rule-Based Logic หรือ Search Algorithms เช่น Minimax</p>
+<p>แม้ระบบไม่ได้เรียนรู้จากข้อมูล ก็ยังถือเป็น AI ได้ เพราะสามารถแก้ปัญหาและตัดสินใจตามเป้าหมายที่กำหนด</p>
+<p>AI คือขอบเขตใหญ่ของเทคโนโลยีที่ทำให้เครื่องจักรแสดงความสามารถด้านสติปัญญา</p>
+<h2>2. Machine Learning (ML) — เรียนรู้จากข้อมูล</h2>
+<p>คราวนี้แทนที่จะเขียนกฎสำหรับทุกสถานการณ์ เรานำข้อมูลเกมหมากรุกจำนวนมากมาให้ระบบเรียนรู้ โมเดลวิเคราะห์รูปแบบการเดินหมาก ประเมินตำแหน่งที่ได้เปรียบ และนำสิ่งที่เรียนรู้ไปใช้กับเกมใหม่</p>
+<p>นี่คือแนวคิดของ Machine Learning ซึ่งช่วยให้ระบบเรียนรู้รูปแบบจากข้อมูล โดยไม่ต้องกำหนดคำตอบทุกกรณีด้วยตัวเอง</p>
+<p>ML เป็นส่วนหนึ่งของ AI</p>
+<h2>3. Deep Learning (DL) — เรียนรู้ความสัมพันธ์ที่ซับซ้อน</h2>
+<p>หากเราใช้ Deep Neural Networks มาวิเคราะห์สถานการณ์บนกระดานหมากรุก โมเดลสามารถเรียนรู้รูปแบบที่ซับซ้อน เช่น การควบคุมพื้นที่ ความปลอดภัยของ King และการประเมินโอกาสชนะ</p>
+<p>ตัวอย่างที่น่าสนใจคือ AlphaZero ของ Google DeepMind ซึ่งใช้ Deep Neural Networks ร่วมกับ Reinforcement Learning และ Self-Play</p>
+<p>แต่มีประเด็นสำคัญที่ต้องแยกให้ออก</p>
+<p>Self-Play ไม่ใช่คำจำกัดความของ Deep Learning</p>
+<p>Deep Learning หมายถึงเทคนิค Machine Learning ที่ใช้โครงข่ายประสาทเทียมหลายชั้น ส่วน Self-Play เป็นวิธีการฝึกระบบที่สามารถนำมาใช้ร่วมกันได้</p>
+<p>DL เป็นส่วนหนึ่งของ ML</p>
+<h2>4. Generative AI (GenAI) — สร้างสิ่งใหม่</h2>
+<p>ลองเปลี่ยนโจทย์จากการให้คอมพิวเตอร์เล่นหมากรุก มาเป็นการสั่งให้ AI ออกแบบเกมหมากรุกแบบใหม่ ตัวอย่าง Prompt:</p>
+<p>&quot;Design a new chess-inspired game using a 4×4 board, six pieces, and simplified rules for beginners.&quot;</p>
+<p>Generative AI สามารถช่วยออกแบบกติกา รูปแบบกระดาน ความสามารถของตัวหมาก และอธิบายวิธีเล่นได้</p>
+<p>ความแตกต่างคือ ระบบไม่ได้เพียงวิเคราะห์หรือตัดสินใจ แต่สามารถสร้างผลลัพธ์ใหม่จากรูปแบบที่เรียนรู้มา</p>
+<p>GenAI เป็นกลุ่มระบบ AI ที่เน้นการสร้างเนื้อหาใหม่ โดยโมเดล GenAI สมัยใหม่จำนวนมากพัฒนาด้วย Deep Learning</p>
+<h2>ความสัมพันธ์ที่ควรจำ</h2>
+<p>AI คือขอบเขตใหญ่ที่สุด</p>
+<p>AI → ML → DL เป็นความสัมพันธ์แบบลำดับชั้น</p>
+<p>ส่วน GenAI เป็นการจำแนกตามความสามารถในการสร้างผลลัพธ์ใหม่ และไม่ได้หมายความว่า GenAI ทุกระบบต้องอยู่ภายใต้ DL เสมอไป</p>
+<h2>แล้วเกี่ยวอะไรกับ AI Infrastructure?</h2>
+<p>สำหรับผมที่ทำงานด้าน Network Infrastructure มากกว่า 20 ปี ความเข้าใจเรื่อง AI Models เป็นเพียงจุดเริ่มต้น</p>
+<p>สิ่งที่ผมสนใจต่อคือ AI Workloads ส่งผลต่อการออกแบบ Infrastructure อย่างไร</p>
+<p>เมื่อระบบขยายจาก Traditional ML ไปสู่ Distributed Deep Learning และ Large Language Models</p>
+<p>เราต้องพิจารณาองค์ประกอบสำคัญมากขึ้น เช่น</p>
+<p>GPU Computing และ Memory Bandwidth</p>
+<p>Distributed Training และ Collective Communication</p>
+<p>High-Speed Ethernet และ InfiniBand</p>
+<p>Low-Latency Networking และ RDMA</p>
+<p>Storage Throughput และ Data Pipelines</p>
+<p>Training Performance และ Inference Efficiency</p>
+<p>นี่คือเหตุผลที่ผมสนใจศึกษา NVIDIA AI Networking และ AI Infrastructure มากขึ้น</p>
+<p>เพราะสำหรับงานโครงสร้างพื้นฐาน เราไม่ได้ต้องการแค่รู้ว่า AI คืออะไร แต่ต้องเข้าใจว่าโมเดลเหล่านี้ต้องการ Computing, Networking และ Storage แบบไหนจึงจะทำงานได้อย่างมีประสิทธิภาพ</p>
+<p>The more I learn about AI, the more I realize that understanding the fundamentals is essential to building the infrastructure behind it.</p>
+<p>บางครั้งการเรียนรู้เรื่องใหม่ ๆ ไม่ได้ยากเพราะเนื้อหาซับซ้อนเพียงอย่างเดียว แต่อาจยากเพราะเรายังไม่มีภาพที่เชื่อมโยงความรู้ทั้งหมดเข้าด้วยกัน</p>
+<p>สำหรับผม Chess Analogy เป็นอีกหนึ่งวิธีที่ช่วยให้มองภาพเหล่านี้ได้ชัดขึ้นครับ</p>
+</main>
+<footer><a href="./">AI Learning Journey</a> · <a href="About-Sanon.html">Sanon Seetiensuk</a></footer></body></html>
