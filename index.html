@@ -28,6 +28,17 @@
     if (location.hash === '#map') location.replace('./OSI-to-NVIDIA.html' + location.search + '#map')
   </script>
   <script defer src="assets/journal.js"></script>
+  <style>
+    .cover.calc-cover{background:linear-gradient(130deg,#082435,#11574e);color:#f4fffc}
+    .calc-art{width:100%;padding:8% 9%;text-align:center;display:flex;flex-direction:column;gap:clamp(5px,.7vw,10px);justify-content:center;height:100%;font-family:Arial,sans-serif}
+    .calc-art small{color:#81e4cf;font-size:clamp(8px,1vw,12px);font-weight:700;letter-spacing:.09em}
+    .calc-art strong{font-size:clamp(19px,2.8vw,34px);line-height:1.1;letter-spacing:-.035em;color:#fff}
+    .calc-art i{font-style:normal;color:#86e6ce;font-size:.65em}
+    .calc-choices{display:flex;gap:6px;justify-content:center}
+    .calc-choices span{flex:1;max-width:120px;border-radius:5px;padding:5px 3px;font-weight:700;font-size:clamp(9px,1.1vw,13px);background:#d7f3e8;color:#0d4c42}
+    .calc-choices span:last-child{background:#dbe7f5;color:#203e60}
+    .calc-caption{font-size:clamp(10px,1.3vw,14px);font-weight:700;letter-spacing:.065em;color:#bcebdc}
+  </style>
 </head>
 <body id="top">
   <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -81,7 +92,7 @@
       <div class="bar">
         <div class="heading">
           <h2 id="section-title" data-en="All articles">บทความทั้งหมด</h2>
-          <span id="count">6</span>
+          <span id="count">7</span>
         </div>
         <div class="actions js">
           <div role="search" class="search">
@@ -100,9 +111,23 @@
           </div>
         </div>
       </div>
-      <p id="guide" hidden data-en="Start with AI fundamentals, explore the NVIDIA stack, compare the interconnects, then see how a cluster uses four networks, and finish with the road to autonomous telco networks.">เริ่มจากพื้นฐาน AI แล้วดูโครงสร้าง 6 ชั้นของ NVIDIA ก่อนเปรียบเทียบเทคโนโลยีเชื่อมต่อและเรียนรู้วิธีจัดเครือข่ายในคลัสเตอร์ ปิดท้ายด้วยเส้นทางสู่เครือข่าย Telco อัตโนมัติ</p>
+      <p id="guide" hidden data-en="Start with AI fundamentals, explore the NVIDIA stack, compare the interconnects, then see how a cluster uses four networks, then explore autonomous telco networks and finish with an interactive five-year AI cost comparison.">เริ่มจากพื้นฐาน AI แล้วดูโครงสร้าง 6 ชั้นของ NVIDIA ก่อนเปรียบเทียบเทคโนโลยีเชื่อมต่อและเรียนรู้วิธีจัดเครือข่ายในคลัสเตอร์ ต่อด้วยเส้นทางสู่เครือข่าย Telco อัตโนมัติ และเครื่องคำนวณต้นทุน AI 5 ปี</p>
       <div id="results" class="visually-hidden" role="status"></div>
       <div class="collection">
+        <article data-order="7" data-keywords="AI 5 year calculator five-year TCO ROI build buy open source proprietary vendor banking hospital cost FTE break-even ต้นทุน เครื่องคำนวณ ความคุ้มค่า ธนาคาร โรงพยาบาล">
+          <div class="cover calc-cover" aria-hidden="true">
+            <div class="calc-art">
+              <small>AI TECHNOLOGY STRATEGY</small>
+              <strong>BUILD <i>vs.</i> BUY</strong>
+              <div class="calc-choices"><span>Open Source</span><span>Vendor</span></div>
+              <div class="calc-caption">5-YEAR TCO &amp; ROI</div>
+            </div>
+          </div>
+          <div class="meta"><span lang="en">AI Business &amp; Strategy</span><time datetime="2026-12-29" data-en="Added Dec 29, 2026">เพิ่ม 29 ธ.ค. 2569</time></div>
+          <h3 lang="en"><a href="https://sanonccie.github.io/AI-5Year-Calculator/">Should Banks and Hospitals Build AI or Buy It?</a></h3>
+          <p data-en="Compare open-source AI and vendor platforms through an interactive five-year cost calculator covering staffing, total cost of ownership, ROI, and break-even.">เปรียบเทียบการพัฒนา AI เองกับการใช้แพลตฟอร์มจากผู้ให้บริการ พร้อมเครื่องคำนวณต้นทุน 5 ปี ครอบคลุม FTE, TCO, ROI และจุดคุ้มทุน</p>
+          <div class="read"><svg class="ic" aria-hidden="true"><use href="#book"/></svg><span data-en="Read &amp; use calculator (TH–EN)">อ่านและใช้เครื่องคำนวณ (TH–EN)</span></div>
+        </article>
         <article data-order="6" data-keywords="telco โทรคมนาคม IGW IPRAN internet BGP autonomous networks NOC RAG agentic AI NVIDIA NCCL RoCE เครือข่ายอัตโนมัติ">
           <div class="cover network"><img src="assets/telco-autonomous-cover.svg" width="530" height="303" alt=""></div>
           <div class="meta"><span lang="en">Telco &amp; AI</span><time datetime="2026-12-28" data-en="Dec 28, 2026">28 ธ.ค. 2569</time></div>
