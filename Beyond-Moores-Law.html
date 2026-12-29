@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Beyond Moore’s Law: เมื่อการเพิ่มทรานซิสเตอร์อย่างเดียวไม่เพียงพออีกต่อไป แล้ว AI Infrastructure จะเติบโตอย่างไร?</title><link rel="canonical" href="https://sanonccie.github.io/AI-Learning-Journey/Beyond-Moores-Law.html"><meta property="og:image" content="https://sanonccie.github.io/AI-Learning-Journey/assets/beyond-moore-cover.webp"><style>@font-face{font-family:Space;src:url(assets/space-bold.woff);font-weight:700}@font-face{font-family:DM;src:url(assets/dm-regular.woff)}@font-face{font-family:DM;src:url(assets/dm-bold.woff);font-weight:700}@font-face{font-family:Thai;src:url(assets/thai-regular.woff)}@font-face{font-family:Thai;src:url(assets/thai-bold.woff);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#263b35;font:1.05rem/1.8 DM,Thai,system-ui,sans-serif}main,header,footer{max-width:46rem;margin:auto;padding:0 1.15rem}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:1rem}a{color:#13845b}h1,h2{font-family:Space,Thai,sans-serif;color:#0d352f;line-height:1.3}h1{font-size:clamp(1.7rem,6vw,2.6rem);margin:1.2rem 0 .3rem}h2{font-size:1.3rem;margin:0 0 .4rem}
+.meta{color:#5c7068;font-size:.92rem}section{border-top:1px solid #dbe6e0;padding:1.6rem 0}p{margin:.45rem 0}.label{font-weight:700;margin-top:.8rem}
+pre{background:#0d352f;color:#eef8f3;border-radius:.6rem;padding:.9rem 1rem;overflow-x:auto;font-size:.88rem;line-height:1.6}
+summary{cursor:pointer;font-weight:700;color:#13845b;padding:.6rem 0}
+button{font:700 .85rem DM,Thai,sans-serif;border:1px solid #b9cfc4;background:#fff;color:#0d352f;border-radius:.4rem;padding:.35rem .7rem;cursor:pointer}button[aria-pressed=true]{background:#0d352f;color:#fff}
+span.th,span.en{display:block}[data-lang=th] .en,[data-lang=en] .th{display:none}summary span.th,summary span.en{display:inline}[data-lang=both] summary .en{display:none}footer{border-top:1px solid #dbe6e0;padding-block:1.5rem 3rem}h2{margin:2.4rem 0 .6rem;border-top:1px solid #dbe6e0;padding-top:1.4rem}h3{color:#0d352f;margin:1.4rem 0 .3rem;font-size:1.08rem}main img{width:100%;height:auto;border-radius:.6rem;margin:.8rem 0}ol.toc{padding-left:1.2rem}p{overflow-wrap:anywhere}.eq{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:1rem 0;overflow-x:auto}.mx{border-collapse:collapse;border-left:2px solid #0d352f;border-right:2px solid #0d352f}.mx td{padding:.15rem .45rem;text-align:center;font-family:monospace;font-size:.95rem}.tw{overflow-x:auto}.info{border-collapse:collapse;width:100%}.info th,.info td{border:1px solid #dbe6e0;padding:.45rem .7rem;text-align:left}.info th{background:#eef5f1;color:#0d352f}.flow{font-weight:700;color:#0d352f;background:#eef5f1;border-radius:.5rem;padding:.8rem 1rem}main img{display:block;max-width:100%;width:100%;height:auto;margin:1rem auto}</style></head><body>
+<header><a href="./">← AI Learning Journey</a></header>
+<main><h1>Beyond Moore’s Law: เมื่อการเพิ่มทรานซิสเตอร์อย่างเดียวไม่เพียงพออีกต่อไป แล้ว AI Infrastructure จะเติบโตอย่างไร?</h1><p class="meta">Sanon Seetiensuk · CCIE #30052</p>
+<img src="assets/beyond-moore-cover.webp" width="1653" height="840" alt="Beyond Moore’s Law infographic">
+<p>ช่วงนี้ผมกำลังทบทวนเนื้อหาจากคอร์ส Master NVIDIA AI Infrastructure ของ Packt และมีหัวข้อหนึ่งที่ทำให้ผมอยากกลับมาทำความเข้าใจพื้นฐานของ Computer Architecture อีกครั้ง</p>
+<p>หัวข้อนั้นคือ Beyond Moore’s Law</p>
+<p>ผมเชื่อว่าหลายคนที่ทำงาน IT หรือ Network Engineering มานานคงเคยได้ยิน Moore’s Law กันอยู่แล้ว</p>
+<p>แต่สิ่งที่น่าสนใจคือ เมื่อการเพิ่มจำนวน Transistors ไม่ได้ช่วยให้ประสิทธิภาพและความคุ้มค่าดีขึ้นอย่างง่ายดายเหมือนในอดีต อุตสาหกรรมคอมพิวเตอร์จะเดินหน้าต่ออย่างไร?</p>
+<p>และทำไมเรื่องนี้ถึงเกี่ยวข้องกับ GPU, AI Data Center และ Network Engineering โดยตรง?</p>
+<h2>1. Moore’s Law คืออะไร?</h2>
+<p>ย้อนกลับไปในปี 1965 Gordon Moore ผู้ร่วมก่อตั้ง Intel ในเวลาต่อมา ได้สังเกตแนวโน้มการเพิ่มขึ้นของจำนวนส่วนประกอบบน Integrated Circuits</p>
+<p>ต่อมาแนวคิดนี้ได้รับการปรับเป็นการคาดการณ์ว่า จำนวน Transistors บนชิปจะเพิ่มขึ้นประมาณสองเท่าทุก ๆ สองปี</p>
+<p>แนวโน้มดังกล่าวกลายเป็นหนึ่งในแรงขับเคลื่อนสำคัญของอุตสาหกรรม Semiconductor</p>
+<p>เมื่อเทคโนโลยีการผลิตก้าวหน้า เราสามารถบรรจุ Transistors ได้มากขึ้นบนชิป ทำให้มีโอกาสเพิ่ม Computing Capability และลดต้นทุนต่อ Transistor ได้</p>
+<p>อย่างไรก็ตาม ต้องแยกให้ออกว่า Moore’s Law พูดถึงจำนวน Transistors บนชิป ไม่ได้หมายความว่า CPU Performance หรือ Clock Speed จะเพิ่มเป็นสองเท่าทุกสองปีโดยอัตโนมัติ</p>
+<h2>2. ทำไม Moore’s Law จึงเริ่มเผชิญข้อจำกัด?</h2>
+<p>ในอดีต การลดขนาด Transistors ช่วยให้ผู้ผลิตสามารถเพิ่มจำนวนวงจรบนชิปได้อย่างต่อเนื่อง</p>
+<p>แต่เมื่อเทคโนโลยีการผลิตเข้าสู่ระดับที่เรียกกันว่า 3nm และ 2nm ความซับซ้อนและต้นทุนในการพัฒนาก็เพิ่มขึ้นมาก</p>
+<p>ข้อจำกัดสำคัญประกอบด้วย</p>
+<ul><li>Physical Limitations: การลดขนาดอุปกรณ์ระดับนาโนเมตรทำให้ต้องจัดการปัญหาทางฟิสิกส์ เช่น Leakage Current และความแปรปรวนของอุปกรณ์</li><li>Power Density: การเพิ่มจำนวน Transistors ไม่ได้หมายความว่าจะสามารถเปิดใช้งานทุกส่วนพร้อมกันได้โดยไม่มีข้อจำกัดด้านพลังงานและความร้อน</li><li>Manufacturing Cost: การพัฒนา Advanced Process Nodes ต้องใช้เครื่องจักร กระบวนการผลิต และเงินลงทุนมหาศาล</li><li>Interconnect Limitations: แม้ Transistors จะมีขนาดเล็กลง แต่การเคลื่อนย้ายข้อมูลระหว่างส่วนต่าง ๆ ของชิปยังมีต้นทุนด้านเวลาและพลังงาน</li></ul>
+<p>นี่เป็นเหตุผลว่าทำไมการพัฒนาประสิทธิภาพจึงต้องอาศัยมากกว่าการย่อขนาด Transistors</p>
+<p>ข้อสังเกตจากบทเรียนคือการเพิ่มจำนวน Transistors อาจใช้เวลานานขึ้นและมีต้นทุนสูงขึ้น แต่ตัวเลขอย่าง 3–4 ปีไม่ใช่กฎตายตัวสำหรับชิปทุกประเภท</p>
+<h2>3. GPUs &amp; Parallelism: เมื่อเราไม่จำเป็นต้องทำให้ Core เดียวเร็วขึ้นเรื่อย ๆ</h2>
+<p>หนึ่งในแนวทางสำคัญคือการเพิ่มประสิทธิภาพผ่าน Parallel Computing</p>
+<p>แทนที่จะพึ่งพาการเพิ่ม Clock Speed ของ CPU เพียงอย่างเดียว เราสามารถกระจายงานที่เหมาะสมไปประมวลผลพร้อมกันบนหน่วยประมวลผลจำนวนมาก</p>
+<p>GPU เป็นตัวอย่างสำคัญของแนวคิดนี้</p>
+<p>GPU ถูกออกแบบให้มีหน่วยประมวลผลจำนวนมาก และเหมาะกับการคำนวณที่สามารถทำงานแบบขนานได้ เช่น Matrix Multiplication ซึ่งเป็นหัวใจสำคัญของ Deep Learning และ AI Model Training แต่ GPU ไม่ได้ทำให้ Moore’s Law หมดความสำคัญ เพราะ GPU เองก็ยังได้รับประโยชน์จากเทคโนโลยี Semiconductor ที่ก้าวหน้าเช่นกัน</p>
+<p>สิ่งที่เปลี่ยนไปคือ เราไม่ได้พึ่งพา Transistor Scaling เพียงอย่างเดียวอีกต่อไป แต่ใช้ Architecture และ Parallelism เข้ามาช่วยเพิ่มประสิทธิภาพด้วย</p>
+<h2>4. Chiplets: ทำไมต้องสร้างชิปขนาดใหญ่เพียงชิ้นเดียว?</h2>
+<p>อีกแนวทางหนึ่งที่น่าสนใจคือ Chiplet Architecture แทนที่จะสร้างชิปขนาดใหญ่ทั้งหมดบน Silicon Die เดียว ผู้ผลิตสามารถออกแบบระบบโดยใช้ชิปขนาดเล็กหลายชิ้นมาประกอบเข้าด้วยกันใน Package เดียว</p>
+<p>แนวทางนี้มีข้อดีหลายประการ เช่น</p>
+<ul><li>เพิ่มความยืดหยุ่นในการออกแบบ</li><li>สามารถใช้ Process Technology ต่างกันสำหรับแต่ละส่วนได้</li><li>ช่วยจัดการปัญหา Manufacturing Yield ในบางการออกแบบ</li><li>รองรับการขยายความสามารถของระบบผ่าน Advanced Packaging</li><li>อย่างไรก็ตาม Chiplets ก็เพิ่มความซับซ้อนด้าน Die-to-Die Interconnect, Latency, Bandwidth, Power และ Packaging</li></ul>
+<p>สำหรับผม แนวคิดนี้น่าสนใจ เพราะมีความคล้ายคลึงเชิงหลักการกับการออกแบบ Distributed Systems</p>
+<p>แทนที่จะสร้างระบบขนาดใหญ่เพียงส่วนเดียว เราแบ่งเป็นหลายส่วนแล้วออกแบบการเชื่อมต่อให้ทำงานร่วมกันอย่างมีประสิทธิภาพ</p>
+<p>แต่ต้องเข้าใจว่า Interconnect ภายใน Chip Package แตกต่างจาก Network ระหว่าง Servers ทั้งในด้านเทคโนโลยีและระยะทาง</p>
+<h2>5. 3D Stacking: เมื่อการขยายในแนวราบไม่เพียงพอ</h2>
+<p>อีกเทคโนโลยีสำคัญคือ 3D Stacking ซึ่งใช้การวางชิปหรือชั้นของวงจรในแนวตั้ง</p>
+<p>แนวทางนี้ช่วยเพิ่มความหนาแน่นของระบบ และอาจช่วยลดระยะทางในการเคลื่อนย้ายข้อมูลระหว่างส่วนประกอบ</p>
+<p>ตัวอย่างที่เกี่ยวข้องกับ AI โดยตรงคือ High Bandwidth Memory หรือ HBM ซึ่งใช้การซ้อนชั้น Memory Dies และเชื่อมต่อผ่านเทคโนโลยี Packaging ขั้นสูง</p>
+<p>HBM ช่วยให้ GPU เข้าถึงข้อมูลด้วย Memory Bandwidth สูง ซึ่งมีความสำคัญอย่างมากกับ AI Workloads</p>
+<p>แต่การเพิ่มความหนาแน่นก็สร้างความท้าทายด้านความร้อน การผลิต และต้นทุนด้วยเช่นกัน</p>
+<h2>6. AI Accelerators: เมื่อ General-Purpose Computing ไม่ใช่คำตอบสำหรับทุกงาน</h2>
+<p>นอกจาก CPU และ GPU แล้ว ยังมีการพัฒนา Specialized AI Accelerators เช่น ASICs และ Processing Units ที่ออกแบบมาเพื่อรองรับงานเฉพาะประเภท</p>
+<p>แนวคิดนี้คือการออกแบบ Hardware ให้เหมาะกับลักษณะของ Workload</p>
+<p>เช่น การเร่ง Matrix Operations หรือการประมวลผล AI Inference</p>
+<p>ข้อดีคืออาจได้ประสิทธิภาพต่อวัตต์ที่สูงขึ้นสำหรับงานเป้าหมาย</p>
+<p>แต่ก็ต้องแลกกับความยืดหยุ่นที่อาจลดลงเมื่อเทียบกับ General-Purpose Computing</p>
+<p>นี่จึงเป็นเหตุผลว่าทำไมระบบ AI สมัยใหม่จึงมี Hardware หลายประเภททำงานร่วมกัน</p>
+<h2>7. แล้วทั้งหมดนี้เกี่ยวข้องกับ Network Engineering อย่างไร?</h2>
+<p>นี่คือประเด็นที่ผมสนใจมากที่สุด</p>
+<p>เมื่อเราไม่สามารถเพิ่มประสิทธิภาพของ Processor เดี่ยวได้อย่างไม่มีข้อจำกัด หนึ่งในแนวทางคือการขยายระบบด้วย Accelerators หลายตัว</p>
+<p>จาก GPU ตัวเดียว กลายเป็น GPU หลายตัว</p>
+<p>จาก Server เดียว กลายเป็น GPU Cluster</p>
+<p>และจาก Cluster ขนาดเล็ก กลายเป็น Distributed AI Infrastructure ขนาดใหญ่</p>
+<p>แต่การเพิ่ม GPU จำนวนมากไม่ได้หมายความว่า Performance จะเพิ่มขึ้นตามสัดส่วนเสมอไป</p>
+<p>เพราะ GPU ต้องแลกเปลี่ยนข้อมูลระหว่างกัน</p>
+<p>ใน Distributed Training อาจมีการสื่อสารแบบ All-Reduce, All-Gather และ Reduce-Scatter ซึ่งต้องอาศัย Network ที่มีประสิทธิภาพ</p>
+<p>หาก Network มี Bandwidth ไม่เพียงพอ เกิด Congestion หรือมี Latency สูง การประมวลผลบางส่วนอาจต้องรอข้อมูลจาก GPU อื่น</p>
+<p>ดังนั้น Network จึงกลายเป็นองค์ประกอบสำคัญของ Scaling Efficiency</p>
+<p>เทคโนโลยีอย่าง NVIDIA NVLink, InfiniBand, High-Speed Ethernet, RDMA และ RoCE จึงมีบทบาทสำคัญใน AI Infrastructure</p>
+<p>โดยแต่ละเทคโนโลยีมีหน้าที่และขอบเขตการใช้งานแตกต่างกัน</p>
+<p>ประเด็นสำคัญคือ เมื่อ Compute Architecture เปลี่ยน Network Architecture ก็ต้องเปลี่ยนตาม</p>
+<h2>8. แล้ว Network Engineer จะได้รับผลกระทบอย่างไร?</h2>
+<p>ผมมองว่า AI และ Automation จะเปลี่ยนลักษณะงาน Network Engineering อย่างแน่นอน</p>
+<p>งาน Configuration ที่ทำซ้ำ ๆ การตรวจสอบสถานะเบื้องต้น และการวิเคราะห์ปัญหาบางประเภทอาจถูกทำให้เป็นอัตโนมัติมากขึ้น</p>
+<p>แต่ในอีกด้านหนึ่ง AI Infrastructure ก็กำลังสร้างความต้องการใหม่ด้าน High-Performance Networking</p>
+<p>Network Engineer ที่ต้องการเติบโตต่อไปจึงควรเข้าใจเรื่องที่เชื่อมโยงกับ Computing มากขึ้น</p>
+<p>เช่น</p>
+<p>GPU Architecture และ Distributed Computing</p>
+<p>AI Network Fabrics และ RDMA</p>
+<p>Network Congestion และ Collective Communication</p>
+<p>Storage Networking และ Data Pipelines</p>
+<p>Network Telemetry และ Performance Engineering</p>
+<p>สำหรับผม ประสบการณ์ด้าน Routing, Switching, QoS และ Network Architecture ยังคงเป็นพื้นฐานที่มีคุณค่า</p>
+<p>แต่เราต้องนำความรู้เหล่านั้นไปประยุกต์กับ Workload รูปแบบใหม่</p>
+<h2>บทสรุป: Beyond Moore’s Law ไม่ได้หมายถึงจุดจบของการพัฒนาคอมพิวเตอร์</h2>
+<p>สิ่งที่ผมได้จากการทบทวนบทเรียนนี้คือ การเพิ่มประสิทธิภาพของ Computing ไม่ได้ขึ้นอยู่กับการเพิ่มจำนวน Transistors เพียงอย่างเดียวอีกต่อไป</p>
+<p>แต่เกิดจากการผสมผสานหลายเทคโนโลยีเข้าด้วยกัน ทั้ง GPU Parallelism, Chiplets, 3D Stacking, Specialized Accelerators และ High-Performance Interconnects</p>
+<p>ยิ่งระบบ Compute ขยายใหญ่ขึ้น ความสำคัญของการเคลื่อนย้ายข้อมูลก็ยิ่งเพิ่มขึ้นตามไปด้วย</p>
+<p>และนี่คือเหตุผลที่ผมคิดว่า Network Engineering ยังมีบทบาทสำคัญในอนาคตของ AI Infrastructure</p>
+<p>การก้าวข้ามข้อจำกัดของ Moore’s Law ไม่ใช่แค่การสร้างชิปที่เร็วขึ้น แต่คือการออกแบบระบบประมวลผลทั้งหมดให้ทำงานร่วมกันได้อย่างมีประสิทธิภาพมากขึ้น</p>
+<p>สำหรับ Network Engineer อย่างผม นี่ไม่ใช่จุดสิ้นสุดของเส้นทางอาชีพ แต่เป็นอีกหนึ่งเหตุผลที่ต้องเรียนรู้และพัฒนาตัวเองต่อไปครับ</p>
+</main>
+<footer><a href="./">AI Learning Journey</a> · <a href="About-Sanon.html">Sanon Seetiensuk</a></footer></body></html>
