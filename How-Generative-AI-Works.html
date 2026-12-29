@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Generative AI ทำงานอย่างไร ในมุมมองของคนทำ Network</title><link rel="canonical" href="https://sanonccie.github.io/AI-Learning-Journey/How-Generative-AI-Works.html"><meta property="og:image" content="https://sanonccie.github.io/AI-Learning-Journey/assets/generative-ai-cover.webp"><style>@font-face{font-family:Space;src:url(assets/space-bold.woff);font-weight:700}@font-face{font-family:DM;src:url(assets/dm-regular.woff)}@font-face{font-family:DM;src:url(assets/dm-bold.woff);font-weight:700}@font-face{font-family:Thai;src:url(assets/thai-regular.woff)}@font-face{font-family:Thai;src:url(assets/thai-bold.woff);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#263b35;font:1.05rem/1.8 DM,Thai,system-ui,sans-serif}main,header,footer{max-width:46rem;margin:auto;padding:0 1.15rem}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:1rem}a{color:#13845b}h1,h2{font-family:Space,Thai,sans-serif;color:#0d352f;line-height:1.3}h1{font-size:clamp(1.7rem,6vw,2.6rem);margin:1.2rem 0 .3rem}h2{font-size:1.3rem;margin:0 0 .4rem}
+.meta{color:#5c7068;font-size:.92rem}section{border-top:1px solid #dbe6e0;padding:1.6rem 0}p{margin:.45rem 0}.label{font-weight:700;margin-top:.8rem}
+pre{background:#0d352f;color:#eef8f3;border-radius:.6rem;padding:.9rem 1rem;overflow-x:auto;font-size:.88rem;line-height:1.6}
+summary{cursor:pointer;font-weight:700;color:#13845b;padding:.6rem 0}
+button{font:700 .85rem DM,Thai,sans-serif;border:1px solid #b9cfc4;background:#fff;color:#0d352f;border-radius:.4rem;padding:.35rem .7rem;cursor:pointer}button[aria-pressed=true]{background:#0d352f;color:#fff}
+span.th,span.en{display:block}[data-lang=th] .en,[data-lang=en] .th{display:none}summary span.th,summary span.en{display:inline}[data-lang=both] summary .en{display:none}footer{border-top:1px solid #dbe6e0;padding-block:1.5rem 3rem}h2{margin:2.4rem 0 .6rem;border-top:1px solid #dbe6e0;padding-top:1.4rem}h3{color:#0d352f;margin:1.4rem 0 .3rem;font-size:1.08rem}main img{width:100%;height:auto;border-radius:.6rem;margin:.8rem 0}ol.toc{padding-left:1.2rem}p{overflow-wrap:anywhere}.eq{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:1rem 0;overflow-x:auto}.mx{border-collapse:collapse;border-left:2px solid #0d352f;border-right:2px solid #0d352f}.mx td{padding:.15rem .45rem;text-align:center;font-family:monospace;font-size:.95rem}.tw{overflow-x:auto}.info{border-collapse:collapse;width:100%}.info th,.info td{border:1px solid #dbe6e0;padding:.45rem .7rem;text-align:left}.info th{background:#eef5f1;color:#0d352f}.flow{font-weight:700;color:#0d352f;background:#eef5f1;border-radius:.5rem;padding:.8rem 1rem}main img{display:block;max-width:34rem;margin:1rem auto}</style></head><body>
+<header><a href="./">← AI Learning Journey</a></header>
+<main><h1>Generative AI ทำงานอย่างไร ในมุมมองของคนทำ Network</h1><p class="meta">Sanon Seetiensuk · CCIE #30052</p>
+<img src="assets/generative-ai-cover.webp" width="1014" height="1242" alt="How Generative AI Works: VAEs, GANs, Transformers, Diffusion Models">
+<p>วันนี้ผมกำลังเรียนรู้ Network และ Model อีกสี่ประเภทที่แตกต่างออกไปอย่างสิ้นเชิง และที่น่าแปลกคือ ไม่มีตัวไหนที่ผมต้อง Configure BGP, OSPF หรือ MPLS เลยสักตัว 😂</p>
+<p>บทเรียนวันนี้จากหลักสูตร Generative AI: Foundation Models and Platforms ของ IBM พาผมไปรู้จักกับแนวทางพื้นฐานสี่ประเภทที่อยู่เบื้องหลัง Generative AI</p>
+<p>ได้แก่ VAEs, GANs, Transformers และ Diffusion Models</p>
+<p>สิ่งที่ผมรู้สึกว่าน่าสนใจคือ โมเดลเหล่านี้มีเป้าหมายในการสร้างข้อมูลหรือเนื้อหาใหม่เหมือนกัน แต่ใช้วิธีการที่แตกต่างกันอย่างมาก และเช่นเคย ผมพยายามทำความเข้าใจผ่านมุมมองของคนทำ Network</p>
+<h2>1. Variational Autoencoders (VAEs) — เรียนรู้แก่นสำคัญของข้อมูล</h2>
+<p>ลองจินตนาการว่าเราเก็บ Network Traffic จากระบบ Enterprise Network จำนวนหลายล้านรายการ</p>
+<p>แต่ละรายการประกอบด้วย Source IP, Destination IP, Packet Size, Protocol, Throughput, Latency และ Session Duration</p>
+<p>VAE จะเรียนรู้วิธีนำเสนอข้อมูลที่ซับซ้อนเหล่านี้ให้อยู่ในพื้นที่ทางคณิตศาสตร์ที่มีขนาดเล็กลง เรียกว่า Latent Space</p>
+<p>Encoder ทำหน้าที่เรียนรู้คุณลักษณะสำคัญของข้อมูล ขณะที่ Decoder ทำหน้าที่สร้างข้อมูลกลับมาจากตัวแทนดังกล่าว</p>
+<p>สิ่งที่น่าสนใจคือเราสามารถสุ่มตัวอย่างจากการกระจายความน่าจะเป็นที่โมเดลเรียนรู้ เพื่อสร้างข้อมูลชุดใหม่ที่มีคุณลักษณะใกล้เคียงกับข้อมูลต้นฉบับได้</p>
+<p>ในมุมของ Network ลองคิดดูว่าเราสามารถนำ Traffic Pattern ในอดีตมาสร้าง Synthetic Network Traffic สำหรับทดสอบระบบใน Lab ได้อย่างไร</p>
+<p>อีกหนึ่งการประยุกต์ใช้งานที่ผมสนใจคือ Anomaly Detection</p>
+<p>หากเรา Train VAE ด้วย Traffic ปกติ เมื่อพบ Traffic ที่มีพฤติกรรมแตกต่างออกไป โมเดลอาจไม่สามารถสร้างข้อมูลกลับมาได้ใกล้เคียงกับต้นฉบับ ทำให้เกิดค่าความคลาดเคลื่อนสูง ซึ่งอาจใช้เป็นสัญญาณบ่งชี้ความผิดปกติได้</p>
+<p>เรื่องนี้น่าสนใจมากสำหรับงาน Network Operations</p>
+<h2>2. Generative Adversarial Networks (GANs) — เรียนรู้ผ่านการแข่งขัน</h2>
+<p>นี่เป็นหนึ่งในแนวคิดที่ผมรู้สึกว่าสร้างสรรค์มากที่สุด GAN ประกอบด้วย Neural Network สองตัวที่แข่งขันกัน</p>
+<p>ตัวแรกเรียกว่า Generator มีหน้าที่สร้างข้อมูลจำลองให้สมจริงที่สุด</p>
+<p>อีกตัวเรียกว่า Discriminator มีหน้าที่แยกแยะว่าข้อมูลใดเป็นของจริงและข้อมูลใดถูกสร้างขึ้นมา</p>
+<p>ลองจินตนาการว่ามี Engineer สองคนอยู่ใน Network Lab</p>
+<p>คนแรกได้รับมอบหมายให้สร้าง Traffic จำลองที่มีลักษณะใกล้เคียงกับ Production Traffic มากที่สุด</p>
+<p>ส่วนอีกคนมีหน้าที่ตรวจสอบว่า Traffic ไหนเป็นของจริงและ Traffic ไหนเป็นข้อมูลจำลอง</p>
+<p>ทุกครั้งที่คนที่สองจับได้ว่า Traffic ถูกจำลองขึ้นมา คนแรกก็จะได้รับ Feedback และนำไปปรับปรุงวิธีสร้าง Traffic ให้สมจริงยิ่งขึ้น</p>
+<p>เมื่อแข่งขันกันซ้ำ ๆ ทั้งสองฝ่ายก็พัฒนาความสามารถของตัวเองไปพร้อมกัน</p>
+<p>หลักการเดียวกันนี้สามารถนำไปประยุกต์ใช้กับการสร้างภาพสมจริง การสร้างข้อมูลสังเคราะห์ การจำลองข้อมูลทางการเงิน และการสร้าง Network Traffic จำลอง คล้ายกับการแข่งขันอย่างต่อเนื่องระหว่างฝ่ายผลิตกับฝ่ายตรวจสอบคุณภาพ</p>
+<h2>3. Transformers — เข้าใจบริบทด้วยกลไก Attention</h2>
+<p>ส่วนนี้น่าจะเป็นเรื่องที่คนทำงานด้าน IT Operations ให้ความสนใจเป็นพิเศษ</p>
+<p>ลองจินตนาการว่าเรากำลังตรวจสอบ Incident ที่มี Log หลายพันรายการจาก Router, Switch, Firewall, Load Balancer และ Application Server</p>
+<p>การค้นหาด้วย Keyword อาจช่วยให้เราเจอ Error แต่ละรายการได้</p>
+<p>แต่ Engineer ที่มีประสบการณ์จะพยายามมองหาความสัมพันธ์ระหว่างเหตุการณ์ต่าง ๆ</p>
+<p>สมมติว่า BGP Session Down ทำให้ Traffic ถูกเปลี่ยนไปยัง Secondary Path จากนั้น Latency เพิ่มขึ้น Application เริ่มเกิด Timeout และท้ายที่สุดลูกค้าไม่สามารถใช้บริการได้ตามปกติ</p>
+<p>การเข้าใจความสัมพันธ์ของเหตุการณ์เหล่านี้มีความสำคัญมากกว่าการพิจารณา Error แต่ละรายการแยกกัน</p>
+<p>Transformer ใช้กลไกที่เรียกว่า Attention ซึ่งช่วยให้โมเดลเรียนรู้ความสัมพันธ์ระหว่างข้อมูลส่วนต่าง ๆ แม้ว่าข้อมูลเหล่านั้นจะอยู่ห่างกันมากภายในลำดับข้อมูลก็ตาม</p>
+<p>นี่คือหนึ่งในเทคโนโลยีพื้นฐานที่อยู่เบื้องหลัง Large Language Models อย่าง GPT และ Llama</p>
+<p>ลองคิดดูว่า หากเรานำเทคโนโลยีนี้มาประยุกต์ใช้กับ Network Troubleshooting, Log Correlation, Configuration Analysis, Incident Summary และ Root Cause Analysis จะช่วยเพิ่มประสิทธิภาพในการทำงานได้มากเพียงใด</p>
+<p>อย่างไรก็ตาม Engineer ยังคงต้องตรวจสอบและยืนยันสาเหตุที่แท้จริง เพราะการพบความสัมพันธ์ของเหตุการณ์ยังไม่เพียงพอที่จะพิสูจน์ความเป็นเหตุเป็นผล</p>
+<h2>4. Diffusion Models — สร้างสรรค์สิ่งใหม่จาก Noise</h2>
+<p>นี่น่าจะเป็นแนวคิดที่ผมรู้สึกมหัศจรรย์มากที่สุดในบทเรียนวันนี้ ลองนึกถึงภาพถ่าย Data Center ที่ทันสมัยสักแห่ง แล้วค่อย ๆ เติม Noise เข้าไปในภาพทีละน้อย จนท้ายที่สุดไม่สามารถมองออกได้เลยว่าภาพต้นฉบับคืออะไร</p>
+<p>ในระหว่างการ Training โมเดล Diffusion จะเรียนรู้วิธีย้อนกระบวนการดังกล่าว</p>
+<p>เมื่อเราต้องการสร้างภาพใหม่ โมเดลสามารถเริ่มต้นจาก Random Noise แล้วค่อย ๆ ลด Noise ลงทีละขั้นตอน จนกลายเป็นภาพที่มีความหมายตามข้อความที่เรากำหนด</p>
+<p>ตัวอย่างเช่น เราอาจพิมพ์ Prompt ว่า</p>
+<p>&quot;สร้างภาพ AI Data Center แห่งอนาคตที่ประกอบด้วย GPU หลายพันตัว ตู้ Rack ความหนาแน่นสูง ระบบ Liquid Cooling และสาย Fiber Optic ความเร็วสูง&quot;</p>
+<p>จากนั้น AI ก็สามารถสร้างภาพที่สมจริงของสถานที่ซึ่งอาจไม่เคยมีอยู่จริงบนโลกใบนี้ขึ้นมาได้</p>
+<p>Stable Diffusion, DALL·E 2 และ Google Imagen เป็นตัวอย่างของเทคโนโลยีที่ใช้แนวทางนี้</p>
+<p>ในฐานะคนที่ใช้เวลาหลายปีพยายามกำจัด Noise และ Interference ออกจากระบบสื่อสาร ผมรู้สึกขำอยู่เหมือนกันที่วันนี้ AI กลับใช้ Noise เป็นจุดเริ่มต้นของการสร้างสรรค์ 😂</p>
+<h2>แล้วทั้งหมดนี้เกี่ยวอะไรกับ Network?</h2>
+<p>เกี่ยวข้องกันมากทีเดียวครับ</p>
+<p>เบื้องหลังโมเดลทางคณิตศาสตร์ที่ซับซ้อนเหล่านี้ คือความต้องการทรัพยากรประมวลผลจำนวนมหาศาล</p>
+<p>การ Train Generative AI Model ขนาดใหญ่ต้องอาศัย GPU ประสิทธิภาพสูง High-Bandwidth Memory, High-Performance Storage และ Network Architecture ที่มีความซับซ้อนมากขึ้น</p>
+<p>เมื่อกระบวนการ Training ถูกกระจายออกไปยัง GPU หลายพันตัว ความสามารถในการแลกเปลี่ยนข้อมูลระหว่างกันอย่างมีประสิทธิภาพจึงกลายเป็นเรื่องสำคัญอย่างยิ่ง</p>
+<p>นี่คือเหตุผลที่เทคโนโลยีอย่าง InfiniBand, RoCE, NVLink, NVSwitch, RDMA และ High-Performance Ethernet มีบทบาทสำคัญมากขึ้นในโลกของ AI Infrastructure</p>
+<p>Network ที่ออกแบบมาไม่ดีอาจทำให้ GPU ราคาแพงต้องเสียเวลารอข้อมูล ส่งผลให้ระยะเวลา Training ยาวนานขึ้นและต้นทุนการดำเนินงานสูงขึ้น</p>
+<p>ในฐานะคนที่รับผิดชอบ Network Infrastructure ผมเชื่อว่าการเข้าใจ Workload ที่วิ่งอยู่บน Infrastructure ของเรา กำลังมีความสำคัญพอ ๆ กับการเข้าใจเทคโนโลยีที่เชื่อมต่อระบบเหล่านั้นเข้าด้วยกัน</p>
+<p>เราจะออกแบบ AI Infrastructure ให้มีประสิทธิภาพได้อย่างไร หากเรายังไม่เข้าใจว่า AI ทำงานอย่างไร?</p>
+<h2>สิ่งที่ผมได้เรียนรู้วันนี้</h2>
+<ol><li>VAEs เรียนรู้ผ่านการย่อข้อมูลและเก็บคุณลักษณะสำคัญ</li><li>GANs เรียนรู้ผ่านการแข่งขัน</li><li>Transformers เรียนรู้ความสัมพันธ์และบริบทผ่าน Attention</li><li>Diffusion Models เรียนรู้การสร้างข้อมูลผ่านกระบวนการลด Noise ทีละขั้นตอน</li></ol>
+<p>สี่แนวคิดที่น่าสนใจในการสร้างสรรค์สิ่งใหม่ โดยมีคณิตศาสตร์ การประมวลผล ข้อมูล และ Infrastructure อยู่เบื้องหลัง</p>
+<p>ตลอดระยะเวลากว่า 20 ปีที่ผ่านมา ผมเรียนรู้วิธีเชื่อมต่อเครื่องจักรเข้าด้วยกัน วันนี้ผมกำลังเรียนรู้ว่าเครื่องจักรเหล่านั้นเรียนรู้ได้อย่างไร</p>
+<p>การเดินทางยังคงดำเนินต่อไปครับ 😊</p>
+</main>
+<footer><a href="./">AI Learning Journey</a> · <a href="About-Sanon.html">Sanon Seetiensuk</a></footer></body></html>
