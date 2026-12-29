@@ -104,16 +104,19 @@ body.en [data-en]{display:revert}
   .toc{display:none}
   .cmp{grid-template-columns:1fr}
 }
+.brand,.bar-right a{white-space:nowrap}
+@media(max-width:480px){.bar-right a[href^="https://github.com"]{display:none}.bar-in{padding-left:12px;padding-right:12px;gap:8px}.bar-right{gap:8px}.brand{font-size:15px}.brand svg{width:26px;height:26px}.bar-right a{font-size:13px}.lang button{padding-left:10px;padding-right:10px}}
 </style>
 </head>
 <body>
 <div id="prog"></div>
 <header class="bar"><div class="bar-in">
-  <a class="brand" href="#top">
+  <a class="brand" href="./">
     <svg viewBox="0 0 48 48" fill="none"><path d="M24 4 44 14 24 24 4 14Z" fill="#7ddc3a"/><path d="M4 22l20 10 20-10" stroke="#13795b" stroke-width="4" stroke-linejoin="round"/><path d="M4 31l20 10 20-10" stroke="#0b4d3a" stroke-width="4" stroke-linejoin="round"/></svg>
     Network to AI
   </a>
   <div class="bar-right">
+    <a class="gh" href="./"><span data-th>← หน้าแรก</span><span data-en>← Home</span></a>
     <div class="lang"><button class="on" data-l="th">TH</button><button data-l="en">EN</button></div>
     <a class="gh" href="https://github.com/sanonccie/AI-Learning-Journey">GitHub</a>
   </div>
@@ -305,9 +308,13 @@ function setLang(l){
   document.documentElement.lang=l;
   btns.forEach(b=>b.classList.toggle('on',b.dataset.l===l));
   try{localStorage.setItem('lang',l)}catch(e){}
+  try{sessionStorage.setItem('ntai.index.language',l)}catch(e){}
 }
 btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
-try{const s=localStorage.getItem('lang');if(s)setLang(s)}catch(e){}
+let saved;
+try{saved=sessionStorage.getItem('ntai.index.language')}catch(e){}
+try{saved=saved||localStorage.getItem('lang')}catch(e){}
+if(saved==='th'||saved==='en')setLang(saved);
 const bar=document.getElementById('prog');
 addEventListener('scroll',()=>{
   const h=document.documentElement;
