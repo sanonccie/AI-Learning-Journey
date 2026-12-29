@@ -38,6 +38,8 @@
     .calc-choices span{flex:1;max-width:120px;border-radius:5px;padding:5px 3px;font-weight:700;font-size:clamp(9px,1.1vw,13px);background:#d7f3e8;color:#0d4c42}
     .calc-choices span:last-child{background:#dbe7f5;color:#203e60}
     .calc-caption{font-size:clamp(10px,1.3vw,14px);font-weight:700;letter-spacing:.065em;color:#bcebdc}
+    .author-portrait{width:clamp(64px,7vw,96px);height:clamp(64px,7vw,96px);object-fit:cover;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #8cb3a0;margin-bottom:.85rem}
+    @media(max-width:52rem){.author-portrait{margin-inline:auto}}
   </style>
 </head>
 <body id="top">
@@ -81,6 +83,7 @@
     <div class="intro">
       <div class="wrap introduction">
         <div class="headline">
+          <img class="author-portrait" src="https://avatars.githubusercontent.com/u/65080031?v=4" width="96" height="96" alt="Sanon Seetiensuk">
           <h1 lang="en">AI Learning <span>Journey</span></h1>
           <p class="desc" data-en="An engineer’s notes on AI, from following a packet across a network to training a model across hundreds of GPUs.">บันทึกการเรียนรู้ AI ในมุมของวิศวกรเครือข่าย จากเส้นทางของแพ็กเก็ตสู่การทำงานร่วมกันของ GPU หลายร้อยตัว</p>
           <p class="by" lang="en"><span>Sanon Seetiensuk</span><b>CCIE #30052</b></p>
