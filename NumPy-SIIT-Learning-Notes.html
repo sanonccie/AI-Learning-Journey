@@ -212,7 +212,8 @@ print(rng.permutation(10))</code></pre>
 <p class="ai-en-translation" lang="en">default_rng is recommended for new random-number-generation code. A seed can make an experiment reproducible in a compatible environment. integers excludes the upper endpoint, and normal takes a mean and standard deviation.</p>
 <h3>ตัวอย่างจำลองการโยนลูกเต๋า</h3>
 <p class="ai-en-heading" lang="en">Example: Simulating Dice Rolls</p>
-<pre><code>rolls = rng.integers(1, 7, size=10000)
+<pre><code>rng = np.random.default_rng(42)
+rolls = rng.integers(1, 7, size=10000)
 counts = np.bincount(rolls, minlength=7)[1:]
 print(counts / rolls.size)</code></pre>
 <p>ผลควรใกล้ 1/6 ในแต่ละหน้าเมื่อจำนวนครั้งมากขึ้น แต่ไม่จำเป็นต้องเท่ากันทุกครั้ง ตัวสร้างเลขสุ่มนี้ไม่เหมาะกับงานเข้ารหัสลับ</p>
@@ -287,8 +288,14 @@ print(H)
 <p class="ai-en-translation" lang="en">X has shape (2, 3), W has shape (3, 2), and b has shape (2,). The resulting H has shape (2, 2). Matrix multiplication combined with broadcasting is central to a dense neural-network layer.</p>
 <h3>Softmax ที่ลดปัญหา overflow</h3>
 <p class="ai-en-heading" lang="en">Overflow-Safe Softmax</p>
-<pre><code>e = np.exp(Z - Z.max(axis=1, keepdims=True))
-P = e / e.sum(axis=1, keepdims=True)</code></pre>
+<pre><code># Z contains the two output logits from the preceding dense-layer example.
+Z = np.array([[2.3, 2.6], [5.0, 6.2]])
+e = np.exp(Z - Z.max(axis=1, keepdims=True))
+P = e / e.sum(axis=1, keepdims=True)
+print(P)
+print(P.sum(axis=1))  # [1. 1.]</code></pre>
+<p>Softmax แปลง Logits แต่ละแถวเป็นค่าที่ไม่ติดลบและมีผลรวมเท่ากับ 1 การลบค่าสูงสุดของแต่ละแถวก่อนใช้ exp ช่วยลดปัญหา Overflow สำหรับข้อมูลตัวเลขที่มีค่าจำกัด (finite) ตัวอย่างนี้ระบุค่า Z ให้สามารถคัดลอกไปรันได้โดยไม่ต้องรันส่วนก่อนหน้า</p>
+<p class="ai-en-translation" lang="en">Softmax transforms each row of logits into nonnegative values that sum to 1. Subtracting each row's maximum before exponentiation reduces the risk of overflow for finite inputs. This snippet defines Z explicitly so it can run independently of the preceding example.</p>
 <p>NumPy ช่วยให้เข้าใจสมการเบื้องหลัง AI แต่ไม่ได้มี automatic differentiation และ GPU training แบบเฟรมเวิร์ก Deep Learning โดยตรง</p>
 <p class="ai-en-translation" lang="en">NumPy helps explain the mathematics behind AI, but it does not directly provide the automatic differentiation and GPU-training capabilities available in deep-learning frameworks.</p>
 <h2 id="s13">13 — แบบฝึกหัดพร้อมเฉลย</h2>
@@ -309,17 +316,17 @@ print(a)
 <p class="ai-en-heading" lang="en">2. Sieve of Eratosthenes</p>
 <pre><code>from math import isqrt
 n = int(input(&quot;n: &quot;))
-if n &lt; 2:
-    raise ValueError(&quot;n must be &gt; 1&quot;)
-prime = np.ones(n+1, dtype=bool)
+if n &lt; 0:
+    raise ValueError(&quot;n must be non-negative&quot;)
+prime = np.ones(n + 1, dtype=bool)
 prime[:2] = False
-for p in range(2, isqrt(n)+1):
+for p in range(2, isqrt(n) + 1):
     if prime[p]:
         prime[p*p::p] = False
 print(np.flatnonzero(prime))
 # n=20: [2 3 5 7 11 13 17 19]</code></pre>
-<p>คัดพหุคูณของจำนวนเฉพาะออกโดยเริ่มจาก p*p เพราะพหุคูณที่ต่ำกว่านั้นถูกคัดด้วยตัวประกอบก่อนหน้าแล้ว</p>
-<p class="ai-en-translation" lang="en">Eliminate multiples of each prime starting at p*p, because smaller multiples have already been eliminated by earlier factors.</p>
+<p>คัดพหุคูณของจำนวนเฉพาะออกโดยเริ่มจาก p*p เพราะพหุคูณที่ต่ำกว่านั้นถูกคัดด้วยตัวประกอบก่อนหน้าแล้ว ฟังก์ชัน isqrt หารากที่สองจำนวนเต็มโดยไม่ใช้การปัดเศษทศนิยม สำหรับ n เท่ากับ 0 หรือ 1 จะได้อาร์เรย์ว่าง และค่าติดลบจะถูกปฏิเสธ</p>
+<p class="ai-en-translation" lang="en">Eliminate multiples of each prime starting at p*p, because smaller multiples have already been eliminated by earlier factors. The isqrt function calculates an exact integer square root without floating-point rounding. Inputs of 0 or 1 produce an empty array; negative inputs are rejected.</p>
 <h2 id="s14">14 — ตารางคำสั่งและแหล่งอ่านต่อ</h2>
 <p class="ai-en-heading" lang="en">14 — Command Reference and Further Reading</p>
 <p>สร้างข้อมูล: array, arange, linspace, zeros, ones, full, eye, identity, diag</p>
@@ -342,6 +349,7 @@ print(np.flatnonzero(prime))
 <p class="ai-en-heading" lang="en">References and Further Reading</p>
 <p>NumPy User Guide: <a href="https://numpy.org/doc/stable/user/">https://numpy.org/doc/stable/user/</a></p>
 <p>NumPy API Reference: <a href="https://numpy.org/doc/stable/reference/">https://numpy.org/doc/stable/reference/</a></p>
+<p>Python math.isqrt: <a href="https://docs.python.org/3/library/math.html#math.isqrt">https://docs.python.org/3/library/math.html#math.isqrt</a></p>
 <p>ที่มาของขอบเขต: สไลด์ NumPy ที่ผู้เรียนส่งมา (การสร้างอาร์เรย์ มิติ การคำนวณ broadcasting reshape และโจทย์สองข้อ) ร่วมกับคำอธิบายและตัวอย่างเพิ่มเติมที่เรียบเรียงใหม่ คู่มือนี้ครอบคลุมแนวคิดหลัก ไม่ใช่รายการ API ทุกฟังก์ชัน</p>
 <p class="ai-en-translation" lang="en">Scope and provenance: the NumPy lecture slides supplied by the learner (array creation, dimensions, arithmetic, broadcasting, reshaping, and two exercises), together with newly written explanations and examples. This guide covers core concepts, not every NumPy API.</p>
 <h2 id="s15">การเรียนรู้ยังไม่จบเพียงเท่านี้</h2>
