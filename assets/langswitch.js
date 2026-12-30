@@ -12,8 +12,11 @@ var css='.langsw{display:inline-flex!important;align-items:center;gap:2px;paddin
 +'.langsw button:focus-visible{outline:2px solid #268e79;outline-offset:2px}'
 +'html.ls #english-version,html.ls #paragraph-translation,html.ls a[href="#english-version"],.ls-off{display:none!important}'
 +'@media(max-width:600px){.langsw button{padding:4px 8px!important;font-size:13px!important}html.ls header.bar>.wrap{flex-wrap:wrap;height:auto;row-gap:6px;padding-top:6px;padding-bottom:6px}}'
+/* the contents list already stands on the left; phones, which have no left list, keep the menu */
++'@media screen and (min-width:1000px){html.side details.contents{display:none!important}}'
 +'@media print{.langsw{display:none!important}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+if(document.querySelector('.sidetoc'))root.classList.add('side');
 
 var ed=document.getElementById('english-version'),art=document.getElementById('article');
 var TH=/[ก-๙]/,norm=function(s){return s.replace(/\s+/g,'')},pairs={};
