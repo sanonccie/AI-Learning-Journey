@@ -56,7 +56,7 @@ print(c.ndim, c.shape)  # 2 (3, 3)</code></pre>
 <p class="ai-en-translation" lang="en">A one-dimensional array can represent a vector; a two-dimensional array can represent a matrix. In AI, higher-dimensional arrays are commonly described as tensors.</p>
 <h2 id="s4">4. Array Operations</h2>
 <p class="ai-en-heading" lang="en">4. Array Operations</p>
-<h3>Array vs Scalar</h3>
+<h3>อาร์เรย์กับค่าสเกลาร์</h3>
 <p class="ai-en-heading" lang="en">Array versus Scalar</p>
 <p>Scalar คือค่าตัวเลขเดียว การคำนวณจะเกิดกับสมาชิกทุกตัว</p>
 <p class="ai-en-translation" lang="en">A scalar is a single numeric value. When compatible with an array, the operation applies that value to each element.</p>
@@ -67,7 +67,7 @@ print(a**2)  # [  1   4   9  16  25  36  49  64  81 100]</code></pre>
 <p>ตัวอย่างผลของ 3*a</p>
 <p class="ai-en-translation" lang="en">Example output for 3*a.</p>
 <div class="eq"><table class="mx"><tr><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr></table></div>
-<h3>Array vs Array</h3>
+<h3>การคำนวณระหว่างอาร์เรย์</h3>
 <p class="ai-en-heading" lang="en">Array versus Array</p>
 <p>Element-wise Operation คือการคำนวณสมาชิกตำแหน่งเดียวกัน ไม่ใช่ Matrix Multiplication</p>
 <p class="ai-en-translation" lang="en">An element-wise operation combines elements at corresponding positions. It is not matrix multiplication.</p>
@@ -82,7 +82,7 @@ print(a*c)</code></pre>
 <p class="ai-en-translation" lang="en">The multiplication sign shown in the figure above represents element-wise multiplication.</p>
 <h2 id="s5">5. Dot Product and Matrix Multiplication</h2>
 <p class="ai-en-heading" lang="en">5. Dot Products and Matrix Multiplication</p>
-<h3>Dot Product</h3>
+<h3>ผลคูณเชิงจุด (Dot Product)</h3>
 <p class="ai-en-heading" lang="en">Dot Product</p>
 <p>นำสมาชิกตำแหน่งเดียวกันมาคูณ แล้วบวกผลทั้งหมด</p>
 <p class="ai-en-translation" lang="en">Multiply corresponding vector elements, then add the products.</p>
@@ -90,7 +90,7 @@ print(a*c)</code></pre>
 b = np.array([1, 2, 3, 4, 5])
 print(np.dot(a, b))  # 9</code></pre>
 <p>1×1 + 0×2 + 1×3 + 0×4 + 1×5 = 9</p>
-<h3>Matrix Multiplication</h3>
+<h3>การคูณเมทริกซ์</h3>
 <p class="ai-en-heading" lang="en">Matrix Multiplication</p>
 <p>นำแถวของ Matrix แรกมาคูณกับคอลัมน์ของ Matrix ที่สอง โดยจำนวนคอลัมน์ของตัวแรกต้องเท่ากับจำนวนแถวของตัวที่สอง</p>
 <p class="ai-en-translation" lang="en">For matrix multiplication, each row of the first matrix is multiplied with each column of the second. The first matrix's column count must equal the second matrix's row count.</p>
@@ -122,18 +122,22 @@ d = np.reshape(a, (10, 1))</code></pre>
 <div class="eq"><table class="mx"><tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr></table><table class="mx"><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr><tr><td>5</td><td>6</td></tr><tr><td>7</td><td>8</td></tr><tr><td>9</td><td>10</td></tr></table></div>
 <h2 id="s8">8. แบบฝึกหัดจากสไลด์</h2>
 <p class="ai-en-heading" lang="en">8. Exercises from the Lecture Slides</p>
-<h3>Example 1: Border Matrix</h3>
+<h3>ตัวอย่างที่ 1: เมทริกซ์ที่มีขอบเป็นหนึ่ง</h3>
 <p class="ai-en-heading" lang="en">Example 1: Border Matrix</p>
 <p>สร้าง Matrix n × n ที่ขอบเป็น 1 ด้านในเป็น 0</p>
 <p class="ai-en-translation" lang="en">Create an n × n matrix with 1s along the border and 0s in the interior.</p>
 <pre><code>n = int(input(&quot;Enter n: &quot;))
+if n &lt; 1:
+    raise ValueError(&quot;n must be positive&quot;)
 a = np.ones((n, n), dtype=int)
 a[1:-1, 1:-1] = 0
 print(a)</code></pre>
+<p>ต้องกำหนด n เป็นจำนวนเต็มบวก (อย่างน้อย 1) เมทริกซ์ขนาด 1 × 1 หรือ 2 × 2 จะมีแต่ขอบ จึงไม่มีพื้นที่ด้านในให้เปลี่ยนเป็นศูนย์</p>
+<p class="ai-en-translation" lang="en">The size n must be a positive integer (at least 1). A 1 × 1 or 2 × 2 matrix has no interior cells, so all its elements remain on the border.</p>
 <p>ผลลัพธ์เมื่อ n = 4</p>
 <p class="ai-en-translation" lang="en">Output when n = 4.</p>
 <div class="eq"><table class="mx"><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></table></div>
-<h3>Example 2: Sieve of Eratosthenes</h3>
+<h3>ตัวอย่างที่ 2: การคัดจำนวนเฉพาะด้วยวิธีเอราทอสเทนีส</h3>
 <p class="ai-en-heading" lang="en">Example 2: Sieve of Eratosthenes</p>
 <p>ค้นหาจำนวนเฉพาะโดยคัดพหุคูณของจำนวนเฉพาะออก</p>
 <p class="ai-en-translation" lang="en">Find prime numbers by eliminating multiples of previously identified prime numbers.</p>
