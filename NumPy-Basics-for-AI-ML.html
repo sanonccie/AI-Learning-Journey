@@ -21,7 +21,7 @@ span.th,span.en{display:block}[data-lang=th] .en,[data-lang=en] .th{display:none
 <p>NumPy เป็นสะพานเชื่อมระหว่าง Python กับคณิตศาสตร์ โดยเฉพาะ Linear Algebra ซึ่งเป็นพื้นฐานของ Machine Learning และ Deep Learning บทความนี้เรียบเรียงจากสไลด์ที่ศึกษา พร้อมตัวอย่างและแบบฝึกหัดเพิ่มเติม</p>
 <p class="ai-en-translation" lang="en">NumPy bridges Python and mathematics, especially linear algebra, which underpins machine learning and deep learning. This article expands on the lecture slides I studied, with additional examples and practice exercises.</p>
 <h3>สารบัญ</h3>
-<p class="ai-en-heading" lang="en">Table of contents</p><ol class="toc"><li><a href="#s1">NumPy คืออะไร?</a><span lang="en" style="display:block;font-size:.88em;color:#416b5a;font-weight:500">What Is NumPy?</span></li><li><a href="#s2">การสร้าง Array</a><span lang="en" style="display:block;font-size:.88em;color:#416b5a;font-weight:500">Creating Arrays</span></li><li><a href="#s3">Dimensions and Shapes</a></li><li><a href="#s4">Array Operations</a></li><li><a href="#s5">Dot Product and Matrix Multiplication</a></li><li><a href="#s6">Broadcasting</a></li><li><a href="#s7">Reshaping</a></li><li><a href="#s8">แบบฝึกหัดจากสไลด์</a><span lang="en" style="display:block;font-size:.88em;color:#416b5a;font-weight:500">Exercises from the Lecture Slides</span></li><li><a href="#s9">NumPy เกี่ยวข้องกับ AI อย่างไร?</a><span lang="en" style="display:block;font-size:.88em;color:#416b5a;font-weight:500">How NumPy Relates to AI</span></li></ol>
+<p class="ai-en-heading" lang="en">Table of contents</p><ol class="toc"><li><a href="#s1">NumPy คืออะไร?</a><span lang="en" style="display:block;font-size:.88em;color:#416b5a;font-weight:500">What Is NumPy?</span></li><li><a href="#s2">การสร้าง Array</a><span lang="en" style="display:block;font-size:.88em;color:#416b5a;font-weight:500">Creating Arrays</span></li><li><a href="#s3">มิติและรูปร่างของอาร์เรย์</a><span lang="en" style="display:block;font-size:.88em;color:#416b5a;font-weight:500">Dimensions and Shapes</span></li><li><a href="#s4">การดำเนินการกับอาร์เรย์</a><span lang="en" style="display:block;font-size:.88em;color:#416b5a;font-weight:500">Array Operations</span></li><li><a href="#s5">ผลคูณเชิงจุดและการคูณเมทริกซ์</a><span lang="en" style="display:block;font-size:.88em;color:#416b5a;font-weight:500">Dot Product and Matrix Multiplication</span></li><li><a href="#s6">การกระจายค่า (Broadcasting)</a><span lang="en" style="display:block;font-size:.88em;color:#416b5a;font-weight:500">Broadcasting</span></li><li><a href="#s7">การเปลี่ยนรูปร่างอาร์เรย์ (Reshaping)</a><span lang="en" style="display:block;font-size:.88em;color:#416b5a;font-weight:500">Reshaping</span></li><li><a href="#s8">แบบฝึกหัดจากสไลด์</a><span lang="en" style="display:block;font-size:.88em;color:#416b5a;font-weight:500">Exercises from the Lecture Slides</span></li><li><a href="#s9">NumPy เกี่ยวข้องกับ AI อย่างไร?</a><span lang="en" style="display:block;font-size:.88em;color:#416b5a;font-weight:500">How NumPy Relates to AI</span></li></ol>
 <h2 id="s1">1. NumPy คืออะไร?</h2>
 <p class="ai-en-heading" lang="en">1. What is NumPy?</p>
 <p>NumPy (Numerical Python) คือไลบรารีสำหรับจัดการข้อมูลเชิงตัวเลขและคำนวณด้วย Array หลายมิติ ช่วยให้เขียนโค้ดกระชับและใช้การคำนวณแบบเวกเตอร์ได้</p>
@@ -41,7 +41,7 @@ print(np.identity(4))</code></pre>
 <p class="ai-en-translation" lang="en">In this example, arange excludes the stop value.</p>
 <div class="eq"><table class="mx"><tr><td>1</td><td>1.5</td><td>2</td><td>2.5</td></tr></table></div>
 <div class="eq"><table class="mx"><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td></tr></table><table class="mx"><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></table><table class="mx"><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></table></div>
-<h2 id="s3">3. Dimensions and Shapes</h2>
+<h2 id="s3">3. มิติและรูปร่างของอาร์เรย์</h2>
 <p class="ai-en-heading" lang="en">3. Dimensions and Shapes</p>
 <p>ndim บอกจำนวนมิติ, shape บอกขนาดแต่ละมิติ และ size บอกจำนวนสมาชิกทั้งหมด</p>
 <p class="ai-en-translation" lang="en">ndim reports the number of dimensions, shape reports the size of each dimension, and size reports the total number of elements.</p>
@@ -54,7 +54,7 @@ print(c.ndim, c.shape)  # 2 (3, 3)</code></pre>
 <div class="eq"><table class="mx"><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr></table><table class="mx"><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>5</td></tr></table><table class="mx"><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr></table></div>
 <p>Array หนึ่งมิติเรียกว่า Vector สองมิติเรียกว่า Matrix และข้อมูลหลายมิติมักเรียกว่า Tensor ในบริบท AI</p>
 <p class="ai-en-translation" lang="en">A one-dimensional array can represent a vector; a two-dimensional array can represent a matrix. In AI, higher-dimensional arrays are commonly described as tensors.</p>
-<h2 id="s4">4. Array Operations</h2>
+<h2 id="s4">4. การดำเนินการกับอาร์เรย์</h2>
 <p class="ai-en-heading" lang="en">4. Array Operations</p>
 <h3>อาร์เรย์กับค่าสเกลาร์</h3>
 <p class="ai-en-heading" lang="en">Array versus Scalar</p>
@@ -80,7 +80,7 @@ print(a*c)</code></pre>
 <div class="eq"><table class="mx"><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><td>13</td><td>14</td><td>15</td><td>16</td></tr></table><b>×</b><table class="mx"><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>2</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>3</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>4</td></tr></table><b>=</b><table class="mx"><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>12</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>33</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>64</td></tr></table></div>
 <p>เครื่องหมาย × ในภาพด้านบนคือการคูณทีละตำแหน่ง (element-wise)</p>
 <p class="ai-en-translation" lang="en">The multiplication sign shown in the figure above represents element-wise multiplication.</p>
-<h2 id="s5">5. Dot Product and Matrix Multiplication</h2>
+<h2 id="s5">5. ผลคูณเชิงจุดและการคูณเมทริกซ์</h2>
 <p class="ai-en-heading" lang="en">5. Dot Products and Matrix Multiplication</p>
 <h3>ผลคูณเชิงจุด (Dot Product)</h3>
 <p class="ai-en-heading" lang="en">Dot Product</p>
@@ -102,7 +102,7 @@ print(c @ d)</code></pre>
 <div class="eq"><table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>3</td></tr></table><b>×</b><table class="mx"><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>5</td><td>6</td></tr></table><b>=</b><table class="mx"><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>14</td><td>19</td><td>24</td></tr></table></div>
 <p>ตัวอย่างช่องแถวที่ 2 คอลัมน์ที่ 1: 2×1 + 3×4 = 14</p>
 <p class="ai-en-translation" lang="en">For the entry in row 2, column 1: 2×1 + 3×4 = 14.</p>
-<h2 id="s6">6. Broadcasting</h2>
+<h2 id="s6">6. การกระจายค่า (Broadcasting)</h2>
 <p class="ai-en-heading" lang="en">6. Broadcasting</p>
 <p>NumPy สามารถคำนวณ Array ที่มี Shape ต่างกันได้ เมื่อมิติจากด้านขวาเท่ากันหรือมีขนาด 1 โดยไม่จำเป็นต้องสร้างข้อมูลซ้ำจริง</p>
 <p class="ai-en-translation" lang="en">NumPy supports calculations between arrays of different shapes when corresponding trailing dimensions are equal or one of them is 1. Broadcasting does not require physically copying the smaller array in every case.</p>
@@ -110,7 +110,7 @@ print(c @ d)</code></pre>
 b = np.array([0, 1, 2, 3])
 print(a+b)</code></pre>
 <div class="eq"><table class="mx"><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><td>13</td><td>14</td><td>15</td><td>16</td></tr></table><b>+</b><table class="mx"><tr><td>0</td><td>1</td><td>2</td><td>3</td></tr></table><b>=</b><table class="mx"><tr><td>1</td><td>3</td><td>5</td><td>7</td></tr><tr><td>5</td><td>7</td><td>9</td><td>11</td></tr><tr><td>9</td><td>11</td><td>13</td><td>15</td></tr><tr><td>13</td><td>15</td><td>17</td><td>19</td></tr></table></div>
-<h2 id="s7">7. Reshaping</h2>
+<h2 id="s7">7. การเปลี่ยนรูปร่างอาร์เรย์ (Reshaping)</h2>
 <p class="ai-en-heading" lang="en">7. Reshaping</p>
 <p>เปลี่ยนรูปร่าง Array โดยจำนวนสมาชิกต้องเท่าเดิม เหมือนจัดหนังสือ 10 เล่มเป็น 2 แถว แถวละ 5 เล่ม หรือ 5 แถว แถวละ 2 เล่ม</p>
 <p class="ai-en-translation" lang="en">Reshaping changes an array's shape without changing its number of elements. Think of arranging ten books in two rows of five or five rows of two.</p>
