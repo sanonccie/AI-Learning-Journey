@@ -737,4 +737,4 @@ var s=new URLSearchParams(location.search).get('lang');try{s=s||localStorage.get
 document.querySelectorAll('[data-all]').forEach(function(x){x.addEventListener('click',function(){document.querySelectorAll('.qcard details').forEach(function(d){d.open=x.dataset.all==='1'})})});
 document.querySelector('.contents').addEventListener('click',function(e){if(e.target.closest('a'))e.currentTarget.open=false})})()</script>
 <script>(function(){var l=[].slice.call(document.querySelectorAll('.sidetoc a')),t=l.map(function(a){return document.getElementById(a.hash.slice(1))});function u(){var c=0;t.forEach(function(e,i){if(e.getBoundingClientRect().top<=140)c=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c=l.length-1;l.forEach(function(a,i){i===c?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')})}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})()</script>
-</body></html>
+<script src="assets/langswitch.js"></script></body></html>

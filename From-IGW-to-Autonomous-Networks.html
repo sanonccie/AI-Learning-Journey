@@ -708,4 +708,4 @@ b.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.l);try
 var s=new URLSearchParams(location.search).get('lang');try{s=s||sessionStorage.getItem('ntai.index.language')}catch(e){}try{s=s||localStorage.getItem('lang')}catch(e){}set(s==='en'?'en':'th');
 document.querySelector('.contents').addEventListener('click',function(e){if(e.target.closest('a'))e.currentTarget.open=false})})()</script>
 <script src="assets/sidetoc.js"></script>
-</body></html>
+<script src="assets/langswitch.js"></script></body></html>
