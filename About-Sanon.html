@@ -44,7 +44,20 @@ blockquote{margin:2.1rem 0 0;border-left:2px solid #efcf99;padding-left:1.4rem;f
 blockquote .en{margin-top:.65rem}
 .schools .card{display:grid;grid-template-columns:12.5rem 1fr;gap:.25rem 1.2rem;border-top:1px solid #39534a;padding:1.35rem 0;align-items:baseline}
 .schools .card>:not(small){grid-column:2;margin:0}
-.certs{padding-top:1rem;border-top:1px solid #39534a;color:#efcf99}
+.certs{padding-top:1.5rem;border-top:1px solid #39534a}
+.certs h3{font-size:1.55rem;scroll-margin-top:1rem}
+.cert-group{display:grid;grid-template-columns:12.5rem minmax(0,1fr);align-items:baseline;gap:.65rem 1.2rem;padding:1.25rem 0}
+.cert-group+.cert-group{border-top:1px solid #39534a}
+.cert-group h4{margin:0;font:700 1.13rem/1.5 Space,Thai,sans-serif;color:#efcf99}
+.cert-group h4 span{display:block;font:400 .95rem/1.6 Thai,system-ui,sans-serif;color:#c2d6cc}
+.cert-group ul{margin:0;padding:0;list-style:none;line-height:1.55}
+.cert-group li+li{margin-top:.55rem}
+.cert-group .issuer{color:#b5cdc2;font-size:.94rem;line-height:1.5;margin:0 0 .35rem}
+.cert-group ul+.issuer{margin-top:1rem}
+@media(max-width:48rem){
+ .cert-group{grid-template-columns:minmax(0,1fr);padding:1rem 0}
+ .cert-group h4{display:flex;align-items:baseline;gap:.4rem .85rem;flex-wrap:wrap}
+}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.75rem 0}
 .cards a{padding:1.5rem;border:1px solid #416759;background:#16352d;border-radius:.68rem;text-decoration:none}
 .cards a:hover{border-color:#efcf99}
@@ -98,7 +111,52 @@ body[data-lang=en] .th,body[data-lang=th] .en{display:none}
   <p class="th" lang="th">วิศวกรรมศาสตรบัณฑิต สาขาวิศวกรรมคอมพิวเตอร์</p>
   <p class="en" lang="en">B.Eng. in Computer Engineering</p></div>
   <div class="card"><small>Undergraduate studies</small><h3>Khon Kaen University</h3><div class="th" lang="th">ศึกษาหลักสูตร วท.บ. วิทยาการคอมพิวเตอร์ แล้วโอนหน่วยกิตไปเรียนวิศวกรรมปิโตรเลียมที่มหาวิทยาลัยเทคโนโลยีสุรนารี ก่อนเปลี่ยนสาขากลับมาเรียนสายคอมพิวเตอร์ และจบวิศวกรรมคอมพิวเตอร์</div><div class="en" lang="en">I studied computer science at Khon Kaen University, transferred credits to the petroleum engineering program at Suranaree University of Technology, and later switched to computer engineering, where I earned my degree.</div></div></div>
-  <div class="certs"><h3 lang="en" id="certifications">License and Certification</h3><ul style="list-style:none;padding:0;margin:.7rem 0"><li style="padding:.75rem 0;border-bottom:1px solid #39534a"><strong>Modern AI Fluency Specialization</strong><div style="font-size:.92rem;color:#d7e4dc">University of Illinois Urbana-Champaign · Issued Dec 2026 · Credential ID K01S0T1INA1G</div></li><li style="padding:.75rem 0;border-bottom:1px solid #39534a"><strong>Cisco Certified Internetwork Expert Service Provider (CCIE-SP)</strong><div style="font-size:.92rem;color:#d7e4dc">Cisco · Issued Dec 2014 · Credential ID CCIE #30052</div></li><li style="padding:.75rem 0;border-bottom:1px solid #39534a"><strong>Cisco Certified Internetwork Expert Routing and Switching (CCIE-RS)</strong><div style="font-size:.92rem;color:#d7e4dc">Cisco · Issued Sep 2011 · Credential ID CCIE #30052</div></li><li style="padding:.75rem 0;border-bottom:1px solid #39534a"><strong>Cisco Certified Design Professional (CCDP)</strong><div style="font-size:.92rem;color:#d7e4dc">Cisco · Issued Jan 2008</div></li><li style="padding:.75rem 0;border-bottom:1px solid #39534a"><strong>Juniper Networks Certified Internet Professional (JNCIP-E)</strong><div style="font-size:.92rem;color:#d7e4dc">Juniper Networks · Issued Jan 2018</div></li><li style="padding:.75rem 0;border-bottom:1px solid #39534a"><strong>Juniper Networks Certified Associate – Junos (JNCIA-Junos)</strong><div style="font-size:.92rem;color:#d7e4dc">Juniper Networks · Issued Jan 2018</div></li><li style="padding:.75rem 0;border-bottom:1px solid #39534a"><strong>AI Infrastructure and Operations Fundamentals</strong><div style="font-size:.92rem;color:#d7e4dc">NVIDIA · Issued Dec 2026 · Credential ID PTX2HP8ZCZ38</div></li><li style="padding:.75rem 0;border-bottom:1px solid #39534a"><strong>AWS Certified Solutions Architect</strong><div style="font-size:.92rem;color:#d7e4dc">Amazon Web Services (AWS) · Issued Mar 2022</div></li><li style="padding:.75rem 0;border-bottom:1px solid #39534a"><strong>Business Value and Project Management Specialization</strong><div style="font-size:.92rem;color:#d7e4dc">Gies College of Business – University of Illinois Urbana-Champaign · Issued Sep 2026 · Credential ID F7LM43AL2JJE</div></li><li style="padding:.75rem 0;border-bottom:1px solid #39534a"><strong>Strategic Leadership and Management Specialization</strong><div style="font-size:.92rem;color:#d7e4dc">Gies College of Business – University of Illinois Urbana-Champaign · Issued Nov 2025 · Credential ID 7R17V8NKZRVS</div></li><li style="padding:.75rem 0;border-bottom:1px solid #39534a"><strong>Value Chain Management Specialization</strong><div style="font-size:.92rem;color:#d7e4dc">Gies College of Business – University of Illinois Urbana-Champaign · Issued Sep 2025 · Credential ID CHSJHYQA7PHJ</div></li></ul></div></section>
+  <div class="certs" lang="en">
+    <h3 id="certifications">License and Certification</h3>
+    <div class="cert-group">
+      <h4>Cisco <span>CCIE #30052</span></h4>
+      <ul role="list">
+        <li>Cisco Certified Internetwork Expert Service Provider (CCIE-SP)</li>
+        <li>Cisco Certified Internetwork Expert Routing and Switching (CCIE-RS)</li>
+        <li>Cisco Certified Design Professional (CCDP)</li>
+      </ul>
+    </div>
+    <div class="cert-group">
+      <h4>Network</h4>
+      <ul role="list">
+        <li>Juniper Networks Certified Internet Professional (JNCIP-E)</li>
+        <li>Juniper Networks Certified Associate – Junos (JNCIA-Junos)</li>
+      </ul>
+    </div>
+    <div class="cert-group">
+      <h4>AI</h4>
+      <div>
+        <p class="issuer">NVIDIA</p>
+        <ul role="list">
+          <li>AI Infrastructure and Operations Fundamentals</li>
+        </ul>
+        <p class="issuer">University of Illinois Urbana-Champaign</p>
+        <ul role="list">
+          <li>Modern AI Fluency Specialization</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cert-group">
+      <h4>Other</h4>
+      <div>
+        <ul role="list">
+          <li>AWS Certified Solutions Architect</li>
+        </ul>
+        <p class="issuer">Gies College of Business – University of Illinois Urbana-Champaign</p>
+        <ul role="list">
+          <li>Business Value and Project Management Specialization</li>
+          <li>Strategic Leadership and Management Specialization</li>
+          <li>Value Chain Management Specialization</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="projects">
   <small>04 / Articles &amp; projects</small>
