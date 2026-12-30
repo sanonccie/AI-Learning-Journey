@@ -15,7 +15,7 @@
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-padding-top:1.5rem}
 body{margin:0;background:#0d2420;color:#f6f5ed;font:1.05rem/1.78 Thai,system-ui,sans-serif}
 nav,main,footer{width:min(89%,69rem);margin:auto}
-nav,footer,.langs,.links{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+nav,footer,.links{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
 nav,footer{justify-content:space-between;padding:1.3rem 0}
 a,small,.eyebrow,.links a{color:#efcf99}a{text-underline-offset:.25em}
 .brand{letter-spacing:.08em;text-decoration:none;font:700 .95rem Space,sans-serif}
@@ -28,18 +28,13 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Space,Thai,sans-serif;line-height:1.35}
 h1{font-size:clamp(3.5rem,7.3vw,6.45rem);letter-spacing:-.058em;line-height:1.01;margin:.8rem 0 1.6rem}
 .eyebrow,small{font-size:.82rem;letter-spacing:.105em;text-transform:uppercase;font-weight:700}
 p{margin:.68rem 0;color:#e4eee7;text-wrap:pretty}
-body[data-lang=both] .en{color:#b5cdc2}
 .links{gap:1rem 1.5rem;margin-top:1.7rem}
 .cta{padding:.72rem 1.25rem;border-radius:.45rem;font-weight:700;text-decoration:none;display:inline-block}
-body[data-lang=both] a span.en{color:inherit}
-body[data-lang=both] a span.en:before{content:" / ";opacity:.65}
 a:hover{text-decoration:underline}
 section{padding:clamp(2rem,4vw,3.6rem) 0;border-bottom:1px solid #446057}
 h1{overflow-wrap:break-word}section>p,blockquote{max-width:none}
 section p,blockquote{max-width:none;text-wrap:wrap;overflow-wrap:normal;word-break:normal}
 h2{font-size:clamp(1.78rem,3vw,2.45rem);letter-spacing:-.025em;margin:.46rem 0 1.2rem}
-body[data-lang=both] h2.th{margin-bottom:.1rem}
-body[data-lang=both] h2.en{font-size:1.25rem;letter-spacing:0;margin-top:0}
 h3{font-size:1.27rem}
 blockquote{margin:2.1rem 0 0;border-left:2px solid #efcf99;padding-left:1.4rem;font-size:1.16rem}
 blockquote .en{margin-top:.65rem}
@@ -81,9 +76,9 @@ body[data-lang=en] .th,body[data-lang=th] .en{display:none}
 .education-group{margin:1.5rem 0 .75rem;color:#efcf99}.education-group span{display:block}
 </style>
 </head>
-<body data-lang="both">
+<body data-lang="th">
 <nav><a href="https://github.com/sanonccie" class="brand">SANON / CCIE #30052</a>
-<div class="langs" role="group" aria-label="ภาษา / Language" hidden><button data-mode="both" aria-pressed="true">TH + EN</button><button data-mode="th" aria-pressed="false">TH</button><button data-mode="en" aria-pressed="false">EN</button></div></nav>
+<div class="langsw" role="group" aria-label="ภาษา / Language" hidden><button type="button" data-l="th" lang="th" aria-label="ภาษาไทย" aria-pressed="true">TH</button><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div></nav>
 <main>
 <header>
   <div>
@@ -181,15 +176,17 @@ body[data-lang=en] .th,body[data-lang=th] .en{display:none}
 </main>
 <footer><span>© 2026 Sanon Seetiensuk</span><a href="https://github.com/sanonccie">GitHub ↗</a></footer>
 <script>
-const modes = document.querySelectorAll('[data-mode]')
+const modes = document.querySelectorAll('.langsw [data-l]')
 function showLanguage(mode) {
   document.body.dataset.lang = mode
   document.documentElement.lang = mode === 'en' ? 'en' : 'th'
-  for (const button of modes) button.setAttribute('aria-pressed',String(button.dataset.mode===mode))
+  for (const button of modes) button.setAttribute('aria-pressed',String(button.dataset.l===mode))
 }
-for (const button of modes) button.addEventListener('click',()=>showLanguage(button.dataset.mode))
-document.querySelector('.langs').hidden=false
+for (const button of modes) button.addEventListener('click',()=>showLanguage(button.dataset.l))
+showLanguage(new URLSearchParams(location.search).get('lang')==='en'?'en':'th')
+document.querySelector('.langsw').hidden=false
 </script>
+<script src="assets/langswitch.js"></script>
 
 <nav class="journey-return-nav" role="navigation" aria-label="Return to My AI Learning Journey" style="max-width:1100px;margin:24px auto;padding:0 20px;text-align:center"><a href="./" style="display:inline-block;padding:11px 16px;border:1px solid #76b900;border-radius:9px;color:inherit;text-decoration:none;font-weight:600">← Back to My AI Learning Journey <span lang="th">· กลับสู่หน้าหลัก</span></a></nav>
 </body>
