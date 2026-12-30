@@ -49,14 +49,14 @@ blockquote .en{margin-top:.65rem}
 .cert-group{display:grid;grid-template-columns:12.5rem minmax(0,1fr);align-items:baseline;gap:.65rem 1.2rem;padding:1.25rem 0}
 .cert-group+.cert-group{border-top:1px solid #39534a}
 .cert-group h4{margin:0;font:700 1.13rem/1.5 Space,Thai,sans-serif;color:#efcf99}
-.cert-group h4 span{display:block;font:400 .95rem/1.6 Thai,system-ui,sans-serif;color:#c2d6cc}
+.cert-group .track-id{display:inline-block;white-space:nowrap;color:#efcf99;font-size:.92rem}
+.cert-group .track-id::before{content:"· ";color:#b5cdc2}
 .cert-group ul{margin:0;padding:0;list-style:none;line-height:1.55}
 .cert-group li+li{margin-top:.55rem}
 .cert-group .issuer{color:#b5cdc2;font-size:.94rem;line-height:1.5;margin:0 0 .35rem}
 .cert-group ul+.issuer{margin-top:1rem}
 @media(max-width:48rem){
  .cert-group{grid-template-columns:minmax(0,1fr);padding:1rem 0}
- .cert-group h4{display:flex;align-items:baseline;gap:.4rem .85rem;flex-wrap:wrap}
 }
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.75rem 0}
 .cards a{padding:1.5rem;border:1px solid #416759;background:#16352d;border-radius:.68rem;text-decoration:none}
@@ -114,19 +114,20 @@ body[data-lang=en] .th,body[data-lang=th] .en{display:none}
   <div class="certs" lang="en">
     <h3 id="certifications">License and Certification</h3>
     <div class="cert-group">
-      <h4>Cisco <span>CCIE #30052</span></h4>
-      <ul role="list">
-        <li>Cisco Certified Internetwork Expert Service Provider (CCIE-SP)</li>
-        <li>Cisco Certified Internetwork Expert Routing and Switching (CCIE-RS)</li>
-        <li>Cisco Certified Design Professional (CCDP)</li>
-      </ul>
-    </div>
-    <div class="cert-group">
       <h4>Network</h4>
-      <ul role="list">
-        <li>Juniper Networks Certified Internet Professional (JNCIP-E)</li>
-        <li>Juniper Networks Certified Associate – Junos (JNCIA-Junos)</li>
-      </ul>
+      <div>
+        <p class="issuer">Cisco</p>
+        <ul role="list">
+          <li>Cisco Certified Internetwork Expert Service Provider (CCIE-SP) <span class="track-id">CCIE #30052</span></li>
+          <li>Cisco Certified Internetwork Expert Routing and Switching (CCIE-RS) <span class="track-id">CCIE #30052</span></li>
+          <li>Cisco Certified Design Professional (CCDP)</li>
+        </ul>
+        <p class="issuer">Juniper Networks</p>
+        <ul role="list">
+          <li>Juniper Networks Certified Internet Professional (JNCIP-E)</li>
+          <li>Juniper Networks Certified Associate – Junos (JNCIA-Junos)</li>
+        </ul>
+      </div>
     </div>
     <div class="cert-group">
       <h4>AI</h4>
