@@ -9,29 +9,43 @@ header{display:flex;justify-content:space-between;align-items:center;padding-blo
 pre{background:#0d352f;color:#eef8f3;border-radius:.6rem;padding:.9rem 1rem;overflow-x:auto;font-size:.88rem;line-height:1.6}
 summary{cursor:pointer;font-weight:700;color:#13845b;padding:.6rem 0}
 button{font:700 .85rem DM,Thai,sans-serif;border:1px solid #b9cfc4;background:#fff;color:#0d352f;border-radius:.4rem;padding:.35rem .7rem;cursor:pointer}button[aria-pressed=true]{background:#0d352f;color:#fff}
-span.th,span.en{display:block}[data-lang=th] .en,[data-lang=en] .th{display:none}summary span.th,summary span.en{display:inline}[data-lang=both] summary .en{display:none}footer{border-top:1px solid #dbe6e0;padding-block:1.5rem 3rem}h2{margin:2.4rem 0 .6rem;border-top:1px solid #dbe6e0;padding-top:1.4rem}h3{color:#0d352f;margin:1.4rem 0 .3rem;font-size:1.08rem}main img{width:100%;height:auto;border-radius:.6rem;margin:.8rem 0}ol.toc{padding-left:1.2rem}p{overflow-wrap:anywhere}</style></head><body>
+span.th,span.en{display:block}[data-lang=th] .en,[data-lang=en] .th{display:none}summary span.th,summary span.en{display:inline}[data-lang=both] summary .en{display:none}footer{border-top:1px solid #dbe6e0;padding-block:1.5rem 3rem}h2{margin:2.4rem 0 .6rem;border-top:1px solid #dbe6e0;padding-top:1.4rem}h3{color:#0d352f;margin:1.4rem 0 .3rem;font-size:1.08rem}main img{width:100%;height:auto;border-radius:.6rem;margin:.8rem 0}ol.toc{padding-left:1.2rem}p{overflow-wrap:anywhere}</style>
+<style id="ai-bilingual-paragraph-styles">.ai-en-translation{color:#50665f;border-left:3px solid #85b49e;padding-left:1rem;margin:.45rem 0 1.3rem;line-height:1.75;font-size:.98em}.ai-en-heading{font-weight:700;color:#38715f;margin:.15rem 0 1.1rem}@media(max-width:620px){.ai-en-translation{padding-left:.7rem}}</style>
+</head><body>
 <header><a href="./">← AI Learning Journey</a></header>
-<main><h1>อ่านเพิ่มเติมจากที่เรียน SIIT — NumPy</h1><p class="meta">Sanon Seetiensuk · CCIE #30052 · December 26, 2026</p>
+<main><h1>อ่านเพิ่มเติมจากที่เรียน SIIT — NumPy</h1>
+<p class="ai-en-heading" lang="en">Further Notes from My SIIT NumPy Studies</p><p class="meta">Sanon Seetiensuk · CCIE #30052 · December 26, 2026</p>
 <img src="assets/numpy-siit-cover.webp" width="1280" height="720" alt="Python และ NumPy">
-<h3>สารบัญการเรียนรู้</h3><ol class="toc"><li><a href="#s1">เริ่มต้นและติดตั้ง</a></li><li><a href="#s2">การสร้าง Array และชนิดข้อมูล</a></li><li><a href="#s3">มิติ รูปร่าง และหน่วยความจำ</a></li><li><a href="#s4">Indexing, Slicing และ Mask</a></li><li><a href="#s5">การคำนวณและ Broadcasting</a></li><li><a href="#s6">Reshape และการจัดแกน</a></li><li><a href="#s7">สถิติและการลดมิติ</a></li><li><a href="#s8">พีชคณิตเชิงเส้น</a></li><li><a href="#s9">การสุ่มและการจำลอง</a></li><li><a href="#s10">ข้อมูลผิดปกติ การเรียง และไฟล์</a></li><li><a href="#s11">ประสิทธิภาพและข้อควรระวัง</a></li><li><a href="#s12">การประยุกต์กับ AI</a></li><li><a href="#s13">แบบฝึกหัดพร้อมเฉลย</a></li><li><a href="#s14">ตารางคำสั่งและแหล่งอ่านต่อ</a></li><li><a href="#s15">การเรียนรู้ยังไม่จบเพียงเท่านี้</a></li></ol>
+<h3>สารบัญการเรียนรู้</h3>
+<p class="ai-en-heading" lang="en">Learning Contents</p><ol class="toc"><li><a href="#s1">เริ่มต้นและติดตั้ง</a></li><li><a href="#s2">การสร้าง Array และชนิดข้อมูล</a></li><li><a href="#s3">มิติ รูปร่าง และหน่วยความจำ</a></li><li><a href="#s4">Indexing, Slicing และ Mask</a></li><li><a href="#s5">การคำนวณและ Broadcasting</a></li><li><a href="#s6">Reshape และการจัดแกน</a></li><li><a href="#s7">สถิติและการลดมิติ</a></li><li><a href="#s8">พีชคณิตเชิงเส้น</a></li><li><a href="#s9">การสุ่มและการจำลอง</a></li><li><a href="#s10">ข้อมูลผิดปกติ การเรียง และไฟล์</a></li><li><a href="#s11">ประสิทธิภาพและข้อควรระวัง</a></li><li><a href="#s12">การประยุกต์กับ AI</a></li><li><a href="#s13">แบบฝึกหัดพร้อมเฉลย</a></li><li><a href="#s14">ตารางคำสั่งและแหล่งอ่านต่อ</a></li><li><a href="#s15">การเรียนรู้ยังไม่จบเพียงเท่านี้</a></li></ol>
 <p>จากที่ได้เรียนเรื่อง NumPy (Numerical Python) ที่ SIIT วันนี้ผมจึงกลับมาอ่านและศึกษาเพิ่มเติมด้วยตัวเอง เรื่องนี้เป็นเรื่องที่ผมสนใจเป็นพิเศษ เพราะเป็นจุดที่การเขียน Python เริ่มเชื่อมโยงกับคณิตศาสตร์อย่างชัดเจน โดยเฉพาะพีชคณิตเชิงเส้น (Linear Algebra) ซึ่งเป็นรากฐานของ Machine Learning และ Deep Learning</p>
+<p class="ai-en-translation" lang="en">After studying NumPy (Numerical Python) at SIIT, I came home and continued reading and exploring it on my own. I find this subject especially interesting because it clearly connects Python programming to mathematics—particularly linear algebra, a foundation of machine learning and deep learning.</p>
 <p>ต้องยอมรับว่าการอ่านเนื้อหารอบแรกยังไม่ได้ทำให้ผมเข้าใจทุกอย่างดีนัก โดยเฉพาะเรื่องมิติของ Array, Broadcasting และ Matrix Multiplication การอ่านเพียงอย่างเดียวจึงไม่พอสำหรับผม ต้องลองเขียน Python ด้วยตัวเอง ทดลองเปลี่ยนค่าตัวเลข สังเกตผลลัพธ์ และหาหนังสือมาอ่านเพิ่มเติม เพื่อให้เข้าใจว่าการคำนวณแต่ละขั้นตอนเกิดขึ้นได้อย่างไร</p>
+<p class="ai-en-translation" lang="en">I have to admit that one reading did not make everything clear, especially array dimensions, broadcasting, and matrix multiplication. Reading alone is not enough for me. I need to write Python code, change the numbers, inspect the results, and read additional books to understand how each computation works.</p>
 <p>วันนี้ผมได้ติดตั้ง NumPy บน macOS และทดลอง import รวมถึงตรวจสอบเวอร์ชันเรียบร้อยแล้ว นี่เป็นจุดเริ่มต้นเล็ก ๆ ของการเรียนรู้จากการลงมือทำจริง บทความนี้จึงเป็นบันทึกสิ่งที่ผมกำลังศึกษา ไม่ใช่การบอกว่าผมเข้าใจ NumPy ทั้งหมดแล้ว</p>
+<p class="ai-en-translation" lang="en">Today I installed NumPy on macOS, imported it successfully, and checked the version. It is a small but meaningful beginning in hands-on learning. This article records what I am studying, rather than claiming that I have already mastered NumPy.</p>
 <h2 id="s1">01 — เริ่มต้นและติดตั้ง</h2>
+<p class="ai-en-heading" lang="en">01 — Getting Started and Installation</p>
 <p>NumPy (Numerical Python) มีโครงสร้างหลักคือ ndarray ซึ่งจัดเก็บข้อมูลชนิดเดียวกันเป็นอาร์เรย์หลายมิติ และรองรับการคำนวณแบบเวกเตอร์โดยไม่ต้องเขียนลูป Python ทีละสมาชิก</p>
+<p class="ai-en-translation" lang="en">NumPy (Numerical Python) centers on the ndarray structure: a homogeneous, multidimensional array that supports vectorized computations without writing a separate Python loop for every element.</p>
 <h3>ติดตั้งบน macOS</h3>
+<p class="ai-en-heading" lang="en">Installing on macOS</p>
 <pre><code>python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install numpy
 python -c &quot;import numpy as np; print(np.__version__)&quot;</code></pre>
 <p>สำหรับเครื่องที่ติดตั้ง NumPy ไว้แล้ว สามารถเปิด Python และใช้ import numpy as np จากนั้นตรวจสอบ np.__version__ ได้เลย การใช้ virtual environment ช่วยแยกไลบรารีแต่ละโครงการ</p>
+<p class="ai-en-translation" lang="en">If NumPy is already installed, open Python, run import numpy as np, and inspect np.__version__. A virtual environment helps keep dependencies isolated between projects.</p>
 <h3>Python list ต่างจาก NumPy อย่างไร</h3>
+<p class="ai-en-heading" lang="en">How Is a Python List Different from a NumPy Array?</p>
 <pre><code>import numpy as np
 print([1, 2, 3] * 2) # [1, 2, 3, 1, 2, 3]
 a = np.array([1, 2, 3])
 print(a * 2) # [2 4 6]</code></pre>
 <p>ตัวอย่างทุกบทสมมติว่าได้ import numpy as np แล้ว เว้นแต่ระบุเป็นอย่างอื่น</p>
+<p class="ai-en-translation" lang="en">Unless otherwise stated, all examples assume that import numpy as np has already been executed.</p>
 <h2 id="s2">02 — การสร้าง Array และชนิดข้อมูล</h2>
+<p class="ai-en-heading" lang="en">02 — Creating Arrays and Data Types</p>
 <pre><code>a = np.array([1, 2, 3])
 b = np.arange(1, 11, 1)
 c = np.linspace(0, 1, 5)
@@ -42,13 +56,18 @@ g = np.identity(4)
 h = np.diag([1, 2, 3, 4])
 i = np.full((2, 3), 7)</code></pre>
 <p>arange กำหนดช่วงและระยะก้าว โดยไม่รวมปลายทาง ส่วน linspace กำหนดจำนวนจุดและรวมปลายทางตามค่าเริ่มต้น ตัวอย่าง c ให้ [0., 0.25, 0.5, 0.75, 1.]</p>
+<p class="ai-en-translation" lang="en">arange specifies a range and step size but excludes the stop value. linspace specifies the number of points and includes the endpoint by default. Example c produces [0., 0.25, 0.5, 0.75, 1.].</p>
 <p>zeros และ ones สร้างค่าศูนย์และหนึ่ง identity สร้างเมทริกซ์เอกลักษณ์ ส่วน diag เมื่อรับเวกเตอร์จะสร้างเมทริกซ์แนวทแยง</p>
+<p class="ai-en-translation" lang="en">zeros and ones create arrays filled with zeros and ones. identity creates an identity matrix; diag, when given a vector, creates a diagonal matrix.</p>
 <h3>dtype: ชนิดข้อมูล</h3>
+<p class="ai-en-heading" lang="en">dtype: Data Types</p>
 <pre><code>a = np.array([1, 2, 3], dtype=np.float32)
 print(a.dtype) # float32
 print(a.astype(np.int64)) # [1 2 3]</code></pre>
 <p>ชนิดที่พบบ่อยคือ int32, int64, float32, float64, bool และ complex128 การแปลง float เป็น int จะตัดเศษเข้าหาศูนย์ ระวังการล้นของจำนวนเต็มและความคลาดเคลื่อนของเลขทศนิยม</p>
+<p class="ai-en-translation" lang="en">Common data types include int32, int64, float32, float64, bool, and complex128. Converting a float to an integer truncates toward zero. Be mindful of integer overflow and floating-point precision.</p>
 <h2 id="s3">03 — มิติ รูปร่าง และหน่วยความจำ</h2>
+<p class="ai-en-heading" lang="en">03 — Dimensions, Shapes, and Memory</p>
 <pre><code>a = np.array([1, 2, 3, 4])
 b = np.array([[2], [3], [5]])
 c = np.eye(3)
@@ -56,14 +75,19 @@ print(a.ndim, a.shape) # 1 (4,)
 print(b.ndim, b.shape) # 2 (3, 1)
 print(c.ndim, c.shape) # 2 (3, 3)</code></pre>
 <p>ndim คือจำนวนแกน shape คือขนาดแต่ละแกน size คือจำนวนสมาชิก itemsize คือจำนวนไบต์ต่อสมาชิก และ nbytes คือขนาดข้อมูลสมาชิกทั้งหมดเป็นไบต์</p>
+<p class="ai-en-translation" lang="en">ndim is the number of axes; shape gives the length of each axis; size is the total element count; itemsize is bytes per element; and nbytes is the total number of bytes occupied by the array elements.</p>
 <h3>จาก Scalar ไปสู่ Tensor</h3>
+<p class="ai-en-heading" lang="en">From Scalars to Tensors</p>
 <pre><code>scalar = np.array(7) # ()
 vector = np.zeros(4) # (4,)
 matrix = np.zeros((3, 4)) # (3, 4)
 images = np.zeros((8, 32, 32, 3))</code></pre>
 <p>ตัวอย่าง images มี 4 แกน ได้แก่ จำนวนภาพ ความสูง ความกว้าง และช่องสี RGB โดยทั่วไป tensor หมายถึงข้อมูลหลายมิติในบริบทการคำนวณ AI</p>
+<p class="ai-en-translation" lang="en">The images example has four axes: number of images, height, width, and RGB channels. In AI computing, a tensor generally refers to multidimensional data.</p>
 <p>เวกเตอร์ shape (4,) ไม่ใช่เมทริกซ์แถว (1, 4) หรือเมทริกซ์คอลัมน์ (4, 1) แม้มีจำนวนสมาชิกเท่ากัน</p>
+<p class="ai-en-translation" lang="en">A vector with shape (4,) is not the same shape as a row matrix (1, 4) or column matrix (4, 1), even though each contains four elements.</p>
 <h2 id="s4">04 — Indexing, Slicing และ Mask</h2>
+<p class="ai-en-heading" lang="en">04 — Indexing, Slicing, and Masks</p>
 <pre><code>a = np.arange(1, 13).reshape(3, 4)
 # [[ 1 2 3 4]
 # [ 5 6 7 8]
@@ -74,23 +98,29 @@ print(a[0, :]) # [1 2 3 4]
 print(a[-1, -1]) # 12
 print(a[:, 1:3]) # columns 1 and 2</code></pre>
 <p>Index เริ่มที่ 0 ส่วน slicing ใช้ start:stop:step โดยไม่รวม stop เครื่องหมาย : หมายถึงเลือกทั้งแกน และ -1 หมายถึงสมาชิกสุดท้าย</p>
+<p class="ai-en-translation" lang="en">Indices start at zero. Slicing uses start:stop:step, with stop excluded; a colon selects an entire axis, and -1 refers to the last element.</p>
 <h3>Boolean mask และ Fancy indexing</h3>
+<p class="ai-en-heading" lang="en">Boolean Masks and Fancy Indexing</p>
 <pre><code>print(a[a &gt; 8]) # [9 10 11 12]
 print(a[(a &gt; 3) &amp; (a &lt; 7)]) # [4 5 6]
 print(a[[0, 2], :]) # rows 0 and 2
 print(np.where(a &gt; 6, 1, 0))</code></pre>
 <p>ใช้ &amp; และ | สำหรับเงื่อนไขรายสมาชิก พร้อมวงเล็บแต่ละเงื่อนไข ไม่ใช้ and/or กับอาร์เรย์หลายสมาชิก การเลือกด้วย mask หรือ fancy indexing มักคืนสำเนา ส่วน slicing พื้นฐานมักคืน view</p>
+<p class="ai-en-translation" lang="en">Use &amp; and | for element-wise logical conditions, with parentheses around each condition. Do not use Python's and/or with multi-element arrays. Boolean masking and fancy indexing generally return copies, whereas basic slicing generally returns views.</p>
 <h2 id="s5">05 — การคำนวณและ Broadcasting</h2>
+<p class="ai-en-heading" lang="en">05 — Arithmetic and Broadcasting</p>
 <pre><code>a = np.arange(1, 11)
 print(2*a) # [2 4 6 8 10 12 14 16 18 20]
 print(a-2)
 print(a**2)</code></pre>
 <p>การคำนวณกับ scalar ใช้ค่าดังกล่าวกับสมาชิกทุกตัว การคำนวณระหว่างอาร์เรย์ด้วย + - * / เป็นแบบรายสมาชิก (element-wise) เมื่อรูปร่างเข้ากันได้</p>
+<p class="ai-en-translation" lang="en">Operations between a scalar and an array apply the scalar to every element. The operators +, -, *, and / perform element-wise operations between arrays when their shapes are compatible.</p>
 <pre><code>a = np.array([[1, 2], [3, 4]])
 b = np.array([[5, 6], [7, 8]])
 print(a*b) # [[5, 12], [21, 32]]
 print(a@b) # [[19, 22], [43, 50]]</code></pre>
 <h3>Broadcasting</h3>
+<p class="ai-en-heading" lang="en">Broadcasting</p>
 <pre><code>a = np.arange(1, 17).reshape(4, 4)
 b = np.array([0, 1, 2, 3])
 print(a+b)
@@ -99,7 +129,9 @@ print(a+b)
 # [ 9 11 13 15]
 # [13 15 17 19]]</code></pre>
 <p>เปรียบเทียบ shape จากแกนขวาสุด แต่ละคู่ต้องเท่ากันหรือมีขนาดหนึ่งด้านเป็น 1 แกนที่ขาดให้ถือเป็น 1 เช่น (4,4) + (4,) ทำได้ แต่ (4,4) + (3,) ทำไม่ได้ NumPy ไม่ต้องคัดลอกเวกเตอร์ให้ครบทุกแถวจริง ๆ</p>
+<p class="ai-en-translation" lang="en">Compare shapes from the rightmost dimension. Each pair of dimensions must either match or have a size of 1; missing leading dimensions are treated as 1. Thus (4, 4) + (4,) works, while (4, 4) + (3,) does not. NumPy does not have to duplicate the smaller vector into every row.</p>
 <h2 id="s6">06 — Reshape และการจัดแกน</h2>
+<p class="ai-en-heading" lang="en">06 — Reshaping and Reordering Axes</p>
 <pre><code>a = np.arange(1, 11)
 print(a.reshape(2, 5))
 # [[1 2 3 4 5]
@@ -108,6 +140,7 @@ print(a.reshape(5, 2))
 print(a.reshape(10, 1))
 print(a.reshape(-1, 2))</code></pre>
 <p>จำนวนสมาชิกต้องคงเดิม -1 ให้ NumPy คำนวณขนาดแกนนั้นอัตโนมัติ และใช้ได้เพียงหนึ่งแกน</p>
+<p class="ai-en-translation" lang="en">Reshaping must preserve the element count. A single -1 dimension tells NumPy to infer that dimension automatically, and only one dimension may be inferred this way.</p>
 <pre><code>b = np.arange(6).reshape(2, 3)
 print(b.T) # shape (3, 2)
 print(b.ravel()) # flatten when possible as view
@@ -115,12 +148,15 @@ print(b.flatten()) # always copy
 print(b[:, :, None].shape) # (2, 3, 1)
 print(np.squeeze(b[:, :, None]).shape)</code></pre>
 <h3>การรวมและแบ่งข้อมูล</h3>
+<p class="ai-en-heading" lang="en">Combining and Splitting Arrays</p>
 <pre><code>x = np.array([1, 2]); y = np.array([3, 4])
 print(np.concatenate([x, y])) # [1 2 3 4]
 print(np.stack([x, y])) # shape (2, 2)
 print(np.split(np.arange(6), 3))</code></pre>
 <p>concatenate รวมตามแกนเดิม stack สร้างแกนใหม่ transpose สลับแกน และ squeeze ลบแกนขนาด 1</p>
+<p class="ai-en-translation" lang="en">concatenate joins along an existing axis; stack creates a new axis; transpose rearranges axes; and squeeze removes axes of length 1.</p>
 <h2 id="s7">07 — สถิติและการลดมิติ</h2>
+<p class="ai-en-heading" lang="en">07 — Statistics and Reductions</p>
 <pre><code>a = np.array([[1, 2, 3], [4, 5, 6]])
 print(a.sum()) # 21
 print(a.sum(axis=0)) # [5 7 9]
@@ -129,6 +165,7 @@ print(a.mean()) # 3.5
 print(a.max(axis=0)) # [4 5 6]
 print(a.argmax()) # 5</code></pre>
 <p>axis=0 ลดแกนแถว จึงเหลือผลตามคอลัมน์ axis=1 ลดแกนคอลัมน์ จึงเหลือผลตามแถว หากไม่ระบุ axis จะคำนวณรวมทุกสมาชิกสำหรับฟังก์ชันเหล่านี้</p>
+<p class="ai-en-translation" lang="en">axis=0 reduces over rows, leaving a result for each column. axis=1 reduces over columns, leaving a result for each row. For the reduction functions used here, omitting axis computes across all elements.</p>
 <pre><code>print(np.median(a))
 print(np.std(a))
 print(np.var(a, ddof=1))
@@ -136,8 +173,11 @@ print(np.percentile(a, 90))
 print(np.cumsum(a, axis=1))
 print(a.mean(axis=0, keepdims=True).shape)</code></pre>
 <p>std คือส่วนเบี่ยงเบนมาตรฐาน var คือความแปรปรวน ค่าเริ่มต้น ddof=0 ส่วน ddof=1 นิยมใช้ประมาณความแปรปรวนของประชากรจากตัวอย่าง keepdims รักษาแกนที่ถูกลดให้มีขนาด 1 เพื่อใช้ broadcasting ต่อได้</p>
+<p class="ai-en-translation" lang="en">std calculates standard deviation and var calculates variance. The default ddof=0 uses population-style normalization; ddof=1 is commonly used for sample-variance estimation. keepdims retains reduced axes with size 1 to support later broadcasting.</p>
 <h2 id="s8">08 — พีชคณิตเชิงเส้น</h2>
+<p class="ai-en-heading" lang="en">08 — Linear Algebra</p>
 <h3>Dot product และ Matrix multiplication</h3>
+<p class="ai-en-heading" lang="en">Dot Product and Matrix Multiplication</p>
 <pre><code>a = np.array([1, 0, 1, 0, 1])
 b = np.array([1, 2, 3, 4, 5])
 print(np.dot(a, b)) # 9
@@ -147,7 +187,9 @@ print(c @ d)
 # [[ 1 2 3]
 # [14 19 24]]</code></pre>
 <p>Dot product ของเวกเตอร์คือผลรวมของการคูณสมาชิกคู่กัน ส่วนเมทริกซ์ (m,n) @ (n,p) ให้ผล (m,p) โดยคำนวณแถวคูณคอลัมน์ np.dot และ np.matmul ให้ผลเหมือนกันสำหรับเมทริกซ์สองมิติ แต่ต่างกันเมื่อมีหลายแกน</p>
+<p class="ai-en-translation" lang="en">For vectors, the dot product is the sum of corresponding products. For matrices, (m, n) @ (n, p) produces (m, p) through row-by-column multiplication. np.dot and np.matmul agree for two-dimensional matrix multiplication but differ with higher-dimensional arrays.</p>
 <h3>np.linalg</h3>
+<p class="ai-en-heading" lang="en">np.linalg</p>
 <pre><code>A = np.array([[2., 1.], [1., 3.]])
 b = np.array([5., 7.])
 print(np.linalg.solve(A, b)) # [1.6 1.8]
@@ -156,7 +198,9 @@ print(np.linalg.norm(b))
 values, vectors = np.linalg.eigh(A)
 U, S, Vh = np.linalg.svd(A)</code></pre>
 <p>solve แก้ระบบสมการ Ax=b โดยไม่ต้องหา inverse เอง norm วัดขนาดเวกเตอร์ eigh ใช้กับเมทริกซ์สมมาตร และ SVD แยกเมทริกซ์เพื่อใช้ในงานลดมิติหรือประมาณข้อมูล</p>
+<p class="ai-en-translation" lang="en">solve solves Ax=b without explicitly calculating the inverse. norm measures vector magnitude, eigh handles symmetric matrices, and SVD factorizes a matrix for applications such as dimensionality reduction or approximation.</p>
 <h2 id="s9">09 — การสุ่มและการจำลอง</h2>
+<p class="ai-en-heading" lang="en">09 — Random Numbers and Simulation</p>
 <pre><code>rng = np.random.default_rng(42)
 print(rng.random((2, 3)))
 print(rng.integers(1, 7, size=10))
@@ -165,12 +209,16 @@ print(rng.choice([10, 20, 30], size=2,
                  replace=False))
 print(rng.permutation(10))</code></pre>
 <p>default_rng เป็นวิธีสร้างตัวสร้างเลขสุ่มที่แนะนำสำหรับโค้ดใหม่ seed ช่วยให้ทำการทดลองซ้ำได้ภายใต้สภาพแวดล้อมที่สอดคล้องกัน integers ไม่รวมค่าปลายทาง normal รับค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐาน</p>
+<p class="ai-en-translation" lang="en">default_rng is recommended for new random-number-generation code. A seed can make an experiment reproducible in a compatible environment. integers excludes the upper endpoint, and normal takes a mean and standard deviation.</p>
 <h3>ตัวอย่างจำลองการโยนลูกเต๋า</h3>
+<p class="ai-en-heading" lang="en">Example: Simulating Dice Rolls</p>
 <pre><code>rolls = rng.integers(1, 7, size=10000)
 counts = np.bincount(rolls, minlength=7)[1:]
 print(counts / rolls.size)</code></pre>
 <p>ผลควรใกล้ 1/6 ในแต่ละหน้าเมื่อจำนวนครั้งมากขึ้น แต่ไม่จำเป็นต้องเท่ากันทุกครั้ง ตัวสร้างเลขสุ่มนี้ไม่เหมาะกับงานเข้ารหัสลับ</p>
+<p class="ai-en-translation" lang="en">With many dice rolls, each face's frequency should approach 1/6, but the observed frequencies need not be identical. This random-number generator is not suitable for cryptographic security.</p>
 <h2 id="s10">10 — ข้อมูลผิดปกติ การเรียง และไฟล์</h2>
+<p class="ai-en-heading" lang="en">10 — Missing Values, Sorting, and Files</p>
 <pre><code>a = np.array([3., np.nan, 1., np.inf])
 print(np.isnan(a))
 print(np.isfinite(a))
@@ -178,18 +226,22 @@ clean = a[np.isfinite(a)]
 print(clean.mean()) # 2.0
 print(np.nanmean([1., np.nan, 3.])) # 2.0</code></pre>
 <p>NaN แทนค่าที่ไม่ใช่ตัวเลข ส่วน inf คืออนันต์ ฟังก์ชัน nanmean ข้าม NaN แต่ไม่ได้ข้าม inf จึงควรตรวจสอบความหมายของข้อมูลก่อนแทนค่าหรือลบทิ้ง</p>
+<p class="ai-en-translation" lang="en">NaN denotes a value that is not a number, while inf represents infinity. nanmean skips NaNs but does not ignore infinity; inspect what missing or non-finite values mean before replacing or removing them.</p>
 <pre><code>x = np.array([3, 1, 3, 2])
 print(np.sort(x)) # [1 2 3 3]
 print(np.argsort(x))
 print(np.unique(x, return_counts=True))
 print(np.clip(x, 1, 2))</code></pre>
 <h3>การอ่านและบันทึก</h3>
+<p class="ai-en-heading" lang="en">Reading and Saving Data</p>
 <pre><code>np.save(&quot;data.npy&quot;, x)
 y = np.load(&quot;data.npy&quot;, allow_pickle=False)
 np.savetxt(&quot;data.csv&quot;, x, delimiter=&quot;,&quot;)
 z = np.loadtxt(&quot;data.csv&quot;, delimiter=&quot;,&quot;)</code></pre>
 <p>ไฟล์ .npy รักษา shape และ dtype ส่วน CSV เป็นข้อความที่แลกเปลี่ยนกับโปรแกรมอื่นได้ง่าย สำหรับข้อมูลตารางที่มีชนิดหลากหลายอาจใช้ pandas และไม่ควรเปิด pickle จากแหล่งที่ไม่น่าเชื่อถือ</p>
+<p class="ai-en-translation" lang="en">The .npy format preserves array shape and dtype. CSV is text and is easy to exchange with other programs. For tables containing mixed data types, pandas may be more suitable. Never load untrusted pickle files.</p>
 <h2 id="s11">11 — ประสิทธิภาพและข้อควรระวัง</h2>
+<p class="ai-en-heading" lang="en">11 — Performance and Caveats</p>
 <pre><code>a = np.arange(5)
 b = a[1:3] # view
 b[0] = 99
@@ -197,24 +249,32 @@ print(a) # [0 99 2 3 4]
 c = a.copy()
 print(np.shares_memory(a, c)) # False</code></pre>
 <p>View ใช้หน่วยความจำร่วมกับต้นฉบับ การแก้ไขจึงอาจกระทบข้อมูลเดิม ใช้ copy เมื่อจำเป็นต้องแยกข้อมูล reshape อาจคืน view หรือ copy ตามการจัดหน่วยความจำ</p>
+<p class="ai-en-translation" lang="en">A view shares memory with its source, so changes can affect the original data. Use copy when independent storage is necessary. Depending on memory layout, reshape may return a view or a copy.</p>
 <h3>Vectorization และหน่วยความจำ</h3>
+<p class="ai-en-heading" lang="en">Vectorization and Memory</p>
 <pre><code>a = np.arange(100000, dtype=np.float32)
 b = a * 2 + 1
 print(a.nbytes) # 400000
 print(a.flags.c_contiguous)</code></pre>
 <p>การคำนวณแบบเวกเตอร์ลด overhead ของลูป Python แต่บางนิพจน์สร้างอาร์เรย์ชั่วคราวขนาดใหญ่ ใช้ dtype ที่เหมาะสม และวัดเวลาจริงด้วย timeit ก่อนปรับประสิทธิภาพ</p>
+<p class="ai-en-translation" lang="en">Vectorized calculations reduce Python-loop overhead, but some expressions create large temporary arrays. Choose an appropriate dtype and benchmark with timeit before making performance optimizations.</p>
 <pre><code>out = np.empty_like(a)
 np.multiply(a, 2, out=out)
 np.add(out, 1, out=out)</code></pre>
 <p>empty ไม่ได้กำหนดค่าเริ่มต้น ต้องเขียนค่าก่อนอ่าน NumPy โดยทั่วไปทำงานบน CPU หากต้องการ GPU ให้พิจารณา CuPy, PyTorch หรือ JAX ตามลักษณะงาน</p>
+<p class="ai-en-translation" lang="en">empty leaves elements uninitialized; assign values before reading them. NumPy generally runs on the CPU. For GPU workloads, consider CuPy, PyTorch, or JAX according to the task.</p>
 <h2 id="s12">12 — การประยุกต์กับ AI</h2>
+<p class="ai-en-heading" lang="en">12 — Applications to AI</p>
 <h3>Feature scaling</h3>
+<p class="ai-en-heading" lang="en">Feature Scaling</p>
 <pre><code>X = np.array([[1., 10.], [2., 20.], [3., 30.]])
 mu = X.mean(axis=0)
 sigma = X.std(axis=0)
 X_scaled = (X - mu) / np.where(sigma == 0, 1, sigma)</code></pre>
 <p>Standardization ทำให้แต่ละ feature มีค่าเฉลี่ยใกล้ 0 และส่วนเบี่ยงเบนมาตรฐานใกล้ 1 สำหรับคอลัมน์ที่ไม่คงที่ ในงานจริงให้คำนวณ mu และ sigma จาก training set เท่านั้น แล้วนำไปใช้กับ validation/test</p>
+<p class="ai-en-translation" lang="en">Standardization makes each nonconstant feature approximately zero-mean and unit-standard-deviation. In production workflows, calculate mu and sigma from the training set only, then reuse those values for validation and test data.</p>
 <h3>Neural network forward pass</h3>
+<p class="ai-en-heading" lang="en">Neural Network Forward Pass</p>
 <pre><code>X = np.array([[1., 2., 3.], [4., 5., 6.]])
 W = np.array([[.1, .2], [.3, .4], [.5, .6]])
 b = np.array([.1, -.2])
@@ -224,12 +284,17 @@ print(H)
 # [[2.3 2.6]
 # [5.0 6.2]]</code></pre>
 <p>X มี shape (2,3), W มี shape (3,2), b มี shape (2,) ผลลัพธ์ H มี shape (2,2) การคูณเมทริกซ์รวมกับ broadcasting เป็นแกนหลักของ dense layer</p>
+<p class="ai-en-translation" lang="en">X has shape (2, 3), W has shape (3, 2), and b has shape (2,). The resulting H has shape (2, 2). Matrix multiplication combined with broadcasting is central to a dense neural-network layer.</p>
 <h3>Softmax ที่ลดปัญหา overflow</h3>
+<p class="ai-en-heading" lang="en">Overflow-Safe Softmax</p>
 <pre><code>e = np.exp(Z - Z.max(axis=1, keepdims=True))
 P = e / e.sum(axis=1, keepdims=True)</code></pre>
 <p>NumPy ช่วยให้เข้าใจสมการเบื้องหลัง AI แต่ไม่ได้มี automatic differentiation และ GPU training แบบเฟรมเวิร์ก Deep Learning โดยตรง</p>
+<p class="ai-en-translation" lang="en">NumPy helps explain the mathematics behind AI, but it does not directly provide the automatic differentiation and GPU-training capabilities available in deep-learning frameworks.</p>
 <h2 id="s13">13 — แบบฝึกหัดพร้อมเฉลย</h2>
+<p class="ai-en-heading" lang="en">13 — Worked Exercises</p>
 <h3>1. สร้างเมทริกซ์ขอบเป็น 1 ด้านในเป็น 0</h3>
+<p class="ai-en-heading" lang="en">1. Border Matrix (Ones Around, Zeros Inside)</p>
 <pre><code>n = int(input(&quot;n: &quot;))
 if n &lt; 1:
     raise ValueError(&quot;n must be positive&quot;)
@@ -239,7 +304,9 @@ print(a)
 # n=4: [[1 1 1 1], [1 0 0 1],
 # [1 0 0 1], [1 1 1 1]]</code></pre>
 <p>สร้างอาร์เรย์หนึ่งทั้งหมด แล้วเลือกพื้นที่ภายในด้วย slicing เพื่อเปลี่ยนเป็นศูนย์</p>
+<p class="ai-en-translation" lang="en">Start with an all-ones array, then use slicing to set its interior elements to zero.</p>
 <h3>2. Sieve of Eratosthenes</h3>
+<p class="ai-en-heading" lang="en">2. Sieve of Eratosthenes</p>
 <pre><code>from math import isqrt
 n = int(input(&quot;n: &quot;))
 if n &lt; 2:
@@ -252,23 +319,39 @@ for p in range(2, isqrt(n)+1):
 print(np.flatnonzero(prime))
 # n=20: [2 3 5 7 11 13 17 19]</code></pre>
 <p>คัดพหุคูณของจำนวนเฉพาะออกโดยเริ่มจาก p*p เพราะพหุคูณที่ต่ำกว่านั้นถูกคัดด้วยตัวประกอบก่อนหน้าแล้ว</p>
+<p class="ai-en-translation" lang="en">Eliminate multiples of each prime starting at p*p, because smaller multiples have already been eliminated by earlier factors.</p>
 <h2 id="s14">14 — ตารางคำสั่งและแหล่งอ่านต่อ</h2>
+<p class="ai-en-heading" lang="en">14 — Command Reference and Further Reading</p>
 <p>สร้างข้อมูล: array, arange, linspace, zeros, ones, full, eye, identity, diag</p>
+<p class="ai-en-translation" lang="en">Array creation: array, arange, linspace, zeros, ones, full, eye, identity, diag.</p>
 <p>ตรวจสอบ: ndim, shape, size, dtype, itemsize, nbytes</p>
+<p class="ai-en-translation" lang="en">Inspection: ndim, shape, size, dtype, itemsize, nbytes.</p>
 <p>จัดรูปร่าง: reshape, transpose, squeeze, expand_dims, ravel, flatten, concatenate, stack, split</p>
+<p class="ai-en-translation" lang="en">Reshaping and organizing: reshape, transpose, squeeze, expand_dims, ravel, flatten, concatenate, stack, split.</p>
 <p>คำนวณ: add, subtract, multiply, divide, power, sqrt, exp, log, abs, maximum, minimum, clip</p>
+<p class="ai-en-translation" lang="en">Computation: add, subtract, multiply, divide, power, sqrt, exp, log, abs, maximum, minimum, clip.</p>
 <p>สถิติ: sum, mean, median, std, var, min, max, argmin, argmax, percentile, cumsum</p>
+<p class="ai-en-translation" lang="en">Statistics: sum, mean, median, std, var, min, max, argmin, argmax, percentile, cumsum.</p>
 <p>เลือกและตรวจข้อมูล: where, nonzero, isnan, isfinite, unique, sort, argsort</p>
+<p class="ai-en-translation" lang="en">Selection and validation: where, nonzero, isnan, isfinite, unique, sort, argsort.</p>
 <p>พีชคณิตเชิงเส้น: dot, matmul, linalg.solve, linalg.norm, linalg.det, linalg.eigh, linalg.svd</p>
+<p class="ai-en-translation" lang="en">Linear algebra: dot, matmul, linalg.solve, linalg.norm, linalg.det, linalg.eigh, linalg.svd.</p>
 <p>หัวข้อเพิ่มเติมสำหรับศึกษาต่อ: np.fft สำหรับการแปลงฟูเรียร์, np.einsum สำหรับการหดแกนของ tensor, np.polynomial สำหรับพหุนาม, structured arrays และ memory mapping</p>
+<p class="ai-en-translation" lang="en">Further topics to explore: np.fft for Fourier transforms; np.einsum for tensor contractions; np.polynomial for polynomial operations; structured arrays; and memory mapping.</p>
 <h3>แหล่งอ่านต่อ</h3>
+<p class="ai-en-heading" lang="en">Further Reading</p>
 <p>NumPy User Guide: <a href="https://numpy.org/doc/stable/user/">https://numpy.org/doc/stable/user/</a></p>
 <p>NumPy API Reference: <a href="https://numpy.org/doc/stable/reference/">https://numpy.org/doc/stable/reference/</a></p>
 <p>ที่มาของขอบเขต: สไลด์ NumPy ที่ผู้เรียนส่งมา (การสร้างอาร์เรย์ มิติ การคำนวณ broadcasting reshape และโจทย์สองข้อ) ร่วมกับคำอธิบายและตัวอย่างเพิ่มเติมที่เรียบเรียงใหม่ คู่มือนี้ครอบคลุมแนวคิดหลัก ไม่ใช่รายการ API ทุกฟังก์ชัน</p>
+<p class="ai-en-translation" lang="en">Scope and provenance: the NumPy lecture slides supplied by the learner (array creation, dimensions, arithmetic, broadcasting, reshaping, and two exercises), together with newly written explanations and examples. This guide covers core concepts, not every NumPy API.</p>
 <h2 id="s15">การเรียนรู้ยังไม่จบเพียงเท่านี้</h2>
+<p class="ai-en-heading" lang="en">Learning Does Not End Here</p>
 <p>ถึงตอนนี้ผมก็ยังอยากอ่านเพิ่มเติมอยู่ดี ยิ่งได้ลองเขียนโค้ด ยิ่งพบว่ามีรายละเอียดทางคณิตศาสตร์และการจัดการข้อมูลอีกมากที่อยากทำความเข้าใจ หลังปีใหม่ดูท่าทางคงต้องหาเวลาเดินเข้าร้านหนังสือสักหน่อย หรือไม่ก็ลองหา eBook เพิ่มเติม โดยเฉพาะหนังสือที่เชื่อมโยง Python, NumPy และ Linear Algebra เข้าด้วยกัน</p>
+<p class="ai-en-translation" lang="en">I still want to read more. The more code I write, the more mathematical and data-handling details I discover that I want to understand. After the New Year, I may have to visit a bookstore—or find more eBooks—especially books that connect Python, NumPy, and linear algebra.</p>
 <p>สำหรับผม เป้าหมายไม่ใช่เพียงการจำคำสั่งให้ได้ แต่คือการเข้าใจว่าทำไม AI จึงต้องอาศัยการคำนวณเหล่านี้ และจะนำความรู้นี้ไปต่อยอดกับ Machine Learning, Deep Learning และ AI Infrastructure ได้อย่างไร</p>
+<p class="ai-en-translation" lang="en">My goal is not simply to memorize commands. I want to understand why AI relies on these calculations and how this knowledge can support further study of machine learning, deep learning, and AI infrastructure.</p>
 <p>แต่สำหรับเย็นนี้ ขอพักจาก Array, Matrix และ Tensor สักหน่อย แล้วออกไปเที่ยวบ้างครับ หนังสือและ Python ยังรออยู่ พรุ่งนี้ค่อยกลับมาเรียนรู้กันต่อ 😊</p>
+<p class="ai-en-translation" lang="en">For this evening, though, I will take a short break from arrays, matrices, and tensors and go enjoy some time away. My books and Python will still be there tomorrow! 😊</p>
 <p class="meta">My AI Learning Journey • Python / NumPy / Linear Algebra</p></main>
 <footer><a href="./">AI Learning Journey</a> · <a href="About-Sanon.html">Sanon Seetiensuk</a></footer>
 <nav class="journey-return-nav" role="navigation" aria-label="Return to My AI Learning Journey" style="max-width:1100px;margin:24px auto;padding:0 20px;text-align:center"><a href="./" style="display:inline-block;padding:11px 16px;border:1px solid #76b900;border-radius:9px;color:inherit;text-decoration:none;font-weight:600">← Back to My AI Learning Journey <span lang="th">· กลับสู่หน้าหลัก</span></a></nav>
