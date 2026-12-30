@@ -46,19 +46,23 @@ blockquote .en{margin-top:.65rem}
 .schools .card{display:grid;grid-template-columns:12.5rem 1fr;gap:.25rem 1.2rem;border-top:1px solid #39534a;padding:1.35rem 0;align-items:baseline}
 .schools .card>:not(small){grid-column:2;margin:0}
 .certs{padding-top:1.5rem;border-top:1px solid #39534a}
-.certs h3{font-size:1.55rem;scroll-margin-top:1rem}
-.cert-group{display:grid;grid-template-columns:12.5rem minmax(0,1fr);align-items:baseline;gap:.65rem 1.2rem;padding:1.25rem 0}
-.cert-group+.cert-group{border-top:1px solid #39534a}
-.cert-group h4{margin:0;font:700 1.13rem/1.5 Space,Thai,sans-serif;color:#efcf99}
-.cert-group .track-id{display:inline-block;white-space:nowrap;color:#efcf99;font-size:.92rem}
-.cert-group .track-id::before{content:"· ";color:#b5cdc2}
-.cert-group ul{margin:0;padding:0;list-style:none;line-height:1.55}
-.cert-group li+li{margin-top:.55rem}
-.cert-group .issuer{color:#b5cdc2;font-size:.94rem;line-height:1.5;margin:0 0 .35rem}
-.cert-group ul+.issuer{margin-top:1rem}
-@media(max-width:48rem){
- .cert-group{grid-template-columns:minmax(0,1fr);padding:1rem 0}
-}
+.certs h3{font-size:1.55rem;scroll-margin-top:1rem;margin-bottom:1.2rem}
+.certs ul{margin:0;padding:0;list-style:none;line-height:1.5}
+.certs li+li{margin-top:.5rem}
+.certs h4,.certs h5{margin:0;font-family:Space,Thai,sans-serif;line-height:1.4}
+.certs h4{font-size:1.35rem;color:#efcf99}
+.certs h5{font-size:.95rem;color:#b5cdc2;margin:0 0 .5rem}
+.certs ul+h5{margin-top:1.2rem}
+.cert-panel{border:1px solid #416759;background:#16352d;border-radius:.68rem;padding:1.6rem}
+.cert-panel>h4{margin-bottom:1rem}
+.cert-expert{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 2.2rem;padding-bottom:1.4rem;margin-bottom:1.4rem;border-bottom:1px solid #416759}
+.cert-expert .num{font:700 clamp(2.2rem,5vw,3.4rem)/1.1 Space,sans-serif;letter-spacing:-.035em;white-space:nowrap}
+.cert-expert ul{display:flex;flex-wrap:wrap;gap:.3rem 1.8rem}
+.cert-expert li+li{margin-top:0}
+.cert-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem 1.8rem}
+.cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
+@media(max-width:60rem){.cert-levels{grid-template-columns:repeat(2,minmax(0,1fr))}.cert-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:30rem){.cert-levels{grid-template-columns:minmax(0,1fr)}.cert-panel{padding:1.25rem}}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.75rem 0}
 .cards a{padding:1.5rem;border:1px solid #416759;background:#16352d;border-radius:.68rem;text-decoration:none}
 .cards a:hover{border-color:#efcf99}
@@ -117,62 +121,29 @@ body[data-lang=en] .th,body[data-lang=th] .en{display:none}
   <div class="card"><small>Computer Science</small><h3>Khon Kaen University</h3><div class="th" lang="th">ศึกษาหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิทยาการคอมพิวเตอร์ ก่อนโอนหน่วยกิตไปยังสาขาวิศวกรรมปิโตรเลียม มหาวิทยาลัยเทคโนโลยีสุรนารี และย้ายสาขาจนสำเร็จการศึกษาด้านวิศวกรรมคอมพิวเตอร์</div><div class="en" lang="en">Undergraduate coursework in Computer Science. Credits transferred to the Petroleum Engineering program at Suranaree University of Technology, followed by a change of major to Computer Engineering and completion of the B.Eng. degree.</div></div></div>
   <div class="certs" lang="en">
     <h3 id="certifications">License and Certification</h3>
-    <div class="cert-group">
+    <div class="cert-panel">
       <h4>Network</h4>
-      <div>
-        <p class="issuer">Cisco</p>
-        <ul role="list">
-          <li>Cisco Certified Internetwork Expert Service Provider (CCIE-SP) <span class="track-id">CCIE #30052</span></li>
-          <li>Cisco Certified Internetwork Expert Routing and Switching (CCIE-RS) <span class="track-id">CCIE #30052</span></li>
-          <li>Cisco Certified Design Professional (CCDP)</li>
-          <li>Cisco Certified Design Associate (CCDA)</li>
-          <li>Cisco Certified Network Associate (CCNA)</li>
-          <li>CCNA Routing and Switching</li>
-          <li>CCNP Enterprise</li>
-          <li>CCNP Routing and Switching</li>
-          <li>Cisco Certified Specialist – Enterprise Advanced Infrastructure Implementation</li>
-          <li>Cisco Certified Specialist – Enterprise Core</li>
-          <li>Cisco Certified Specialist – Enterprise Design</li>
-        </ul>
-        <p class="issuer">Juniper Networks</p>
-        <ul role="list">
-          <li>Juniper Networks Certified Professional – Service Provider (JNCIP-SP)</li>
-          <li>Juniper Networks Certified Specialist – Service Provider (JNCIS-SP)</li>
-          <li>Juniper Networks Certified Associate – Junos (JNCIA-Junos)</li>
-        </ul>
+      <div class="cert-expert">
+        <div class="num">CCIE #30052</div>
+        <ul role="list"><li>Service Provider (CCIE-SP)</li><li>Routing and Switching (CCIE-RS)</li></ul>
+      </div>
+      <div class="cert-levels">
+        <div><h5>Cisco Professional</h5><ul role="list"><li>CCDP</li><li>CCNP Enterprise</li><li>CCNP Routing and Switching</li></ul></div>
+        <div><h5>Cisco Specialist</h5><ul role="list"><li>Enterprise Core</li><li>Enterprise Design</li><li>Enterprise Advanced Infrastructure Implementation</li></ul></div>
+        <div><h5>Cisco Associate</h5><ul role="list"><li>CCDA</li><li>CCNA</li><li>CCNA Routing and Switching</li></ul></div>
+        <div><h5>Juniper Networks</h5><ul role="list"><li>JNCIP-SP</li><li>JNCIS-SP</li><li>JNCIA-Junos</li></ul></div>
       </div>
     </div>
-    <div class="cert-group">
-      <h4>Cloud Computing</h4>
-      <div><p class="issuer">Amazon Web Services (AWS)</p><ul role="list">
-      <li>AWS Certified Solutions Architect – Associate</li>
-      <li>AWS Certified Developer – Associate</li>
-      <li>AWS Certified Cloud Practitioner</li>
-      </ul></div>
-    </div>
-    <div class="cert-group">
-      <h4>AI</h4>
-      <div>
-        <p class="issuer">NVIDIA</p>
-        <ul role="list">
-          <li>AI Infrastructure and Operations Fundamentals</li>
-        </ul>
-        <p class="issuer">University of Illinois Urbana-Champaign</p>
-        <ul role="list">
-          <li>Modern AI Fluency Specialization</li>
-        </ul>
+    <div class="cert-grid">
+      <div class="cert-panel"><h4>Cloud Computing</h4>
+        <h5>Amazon Web Services (AWS)</h5><ul role="list"><li>Solutions Architect – Associate</li><li>Developer – Associate</li><li>Cloud Practitioner</li></ul>
       </div>
-    </div>
-    <div class="cert-group">
-      <h4>Other</h4>
-      <div>
-        
-        <p class="issuer">University of Illinois Urbana-Champaign – Gies College of Business</p>
-        <ul role="list">
-          <li>Business Value and Project Management Specialization</li>
-          <li>Strategic Leadership and Management Specialization</li>
-          <li>Value Chain Management Specialization</li>
-        </ul>
+      <div class="cert-panel"><h4>AI</h4>
+        <h5>NVIDIA</h5><ul role="list"><li>AI Infrastructure and Operations Fundamentals</li></ul>
+        <h5>University of Illinois Urbana-Champaign</h5><ul role="list"><li>Modern AI Fluency Specialization</li></ul>
+      </div>
+      <div class="cert-panel"><h4>Other</h4>
+        <h5>Gies College of Business, University of Illinois Urbana-Champaign</h5><ul role="list"><li>Business Value and Project Management</li><li>Strategic Leadership and Management</li><li>Value Chain Management</li></ul>
       </div>
     </div>
   </div>
