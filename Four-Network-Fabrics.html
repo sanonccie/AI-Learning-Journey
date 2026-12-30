@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why Do AI Data Centers Need Four Separate Network Fabrics? | Network to AI</title>
+<title>Why Does NVIDIA DGX SuperPOD Use Four Network Fabrics? | Network to AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -125,7 +125,7 @@ body.en [data-en]{display:revert}
 <section class="hero" id="top"><div class="hero-in">
   <div>
     <span class="tag">AI Networking</span>
-    <h1><span data-th>ทำไม AI Data Center ต้องมี <span>4 Network Fabric</span> แยกกัน?</span><span data-en>Why Do AI Data Centers Need <span>Four Separate</span> Network Fabrics?</span></h1>
+    <h1><span data-th>ทำไม NVIDIA DGX SuperPOD จึงใช้ <span>4 Network Fabrics</span>?</span><span data-en>Why Does NVIDIA DGX SuperPOD Use <span>Four Network Fabrics</span>?</span></h1>
     <div class="meta"><span class="dash"></span><b>Sanon Seetiensuk</b><span>|</span><span class="cc">CCIE #30052</span></div>
   </div>
   <div class="hero-art">
@@ -301,8 +301,8 @@ body.en [data-en]{display:revert}
 <section id="official-references">
   <h2 data-th>เอกสารอ้างอิงทางการ</h2>
   <h2 data-en>Official References</h2>
-  <p data-th>สถาปัตยกรรม DGX SuperPOD ของ NVIDIA แบ่งเครือข่ายหลักเป็น Compute, Storage, In-Band Management และ Out-of-Band Management แต่การแยกทางกายภาพหรือทางตรรกะต้องพิจารณาตาม Workload, Security, Failure Domain และต้นทุนของแต่ละระบบ</p>
-  <p data-en>NVIDIA DGX SuperPOD uses compute, storage, in-band management, and out-of-band management fabrics. Physical and logical separation choices should reflect the workload, security, failure domains, and cost of each deployment.</p>
+  <p data-th>สถาปัตยกรรม NVIDIA DGX SuperPOD H200 ใช้เครือข่าย 4 ส่วน ได้แก่ Compute, Storage, In-Band Management และ Out-of-Band Management แต่ NVIDIA HGX AI Factory แบบ Enterprise Reference Architecture ระบุ 3 เครือข่ายทางกายภาพ ได้แก่ Compute (East/West), CPU Converged (North/South ซึ่งรวม Storage และ In-Band Management) และ Out-of-Band Management ดังนั้น 4 Fabrics ไม่ใช่ข้อกำหนดตายตัวสำหรับ AI Data Center ทุกแห่ง การออกแบบต้องพิจารณา Workload, Security, Failure Domain และต้นทุน</p>
+  <p data-en>The NVIDIA DGX SuperPOD H200 reference architecture uses four fabrics: compute, storage, in-band management, and out-of-band management. By contrast, the NVIDIA HGX AI Factory Enterprise Reference Architecture specifies three physical networks: compute (East/West), CPU converged (North/South, combining storage and in-band management), and out-of-band management. Four fabrics are therefore not a universal requirement for every AI data center; physical and logical separation should reflect workload, security, failure domains, and cost.</p>
   <ul>
     <li><a href="https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-h200/latest/network-fabrics.html" target="_blank" rel="noopener noreferrer">NVIDIA DGX SuperPOD H200 — Network Fabrics</a></li>
     <li><a href="https://docs.nvidia.com/reference-architectures/hgx-ai-factory/networking-physical-topologies/" target="_blank" rel="noopener noreferrer">NVIDIA HGX AI Factory — Networking Physical Topologies</a></li>
