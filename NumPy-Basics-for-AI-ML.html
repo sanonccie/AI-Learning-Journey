@@ -137,13 +137,18 @@ print(a)</code></pre>
 <p class="ai-en-heading" lang="en">Example 2: Sieve of Eratosthenes</p>
 <p>ค้นหาจำนวนเฉพาะโดยคัดพหุคูณของจำนวนเฉพาะออก</p>
 <p class="ai-en-translation" lang="en">Find prime numbers by eliminating multiples of previously identified prime numbers.</p>
-<pre><code>n = int(input(&quot;Enter n: &quot;))
+<pre><code>from math import isqrt
+n = int(input(&quot;Enter n: &quot;))
+if n &lt; 0:
+    raise ValueError(&quot;n must be non-negative&quot;)
 prime = np.ones(n + 1, dtype=bool)
 prime[:2] = False
-for p in range(2, int(n**0.5) + 1):
+for p in range(2, isqrt(n) + 1):
     if prime[p]:
         prime[p*p::p] = False
 print(np.where(prime)[0])</code></pre>
+<p>ตัวอย่างนี้รับจำนวนเต็มที่ไม่ติดลบ เมื่อ n เป็น 0 หรือ 1 จะไม่มีจำนวนเฉพาะ และใช้ math.isqrt เพื่อหารากที่สองจำนวนเต็มอย่างแม่นยำโดยไม่ต้องคำนวณผ่านทศนิยม</p>
+<p class="ai-en-translation" lang="en">This example accepts non-negative integers. For n = 0 or 1, it returns no primes. The math.isqrt function computes the exact integer square root without floating-point arithmetic.</p>
 <p>ผลลัพธ์เมื่อ n = 50</p>
 <p class="ai-en-translation" lang="en">Output when n = 50.</p>
 <p class="flow">2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47</p>
@@ -160,7 +165,7 @@ print(np.where(prime)[0])</code></pre>
 <p class="ai-en-translation" lang="en">NumPy is not merely another Python library; it is a foundation for learning the mathematics behind AI systems.</p>
 <p><strong>แหล่งอ้างอิงการเรียนรู้:</strong> Prof.Dr.Cholwich Nattee วิชา ICT631 การเขียนโปรแกรมพื้นฐานด้วย Python สำหรับ AI สถาบันเทคโนโลยีนานาชาติสิรินธร มหาวิทยาลัยธรรมศาสตร์</p>
 <p class="ai-en-translation" lang="en">Learning source: Prof. Dr. Cholwich Nattee, ICT631, Fundamentals of Python Programming for AI, Sirindhorn International Institute of Technology, Thammasat University.</p>
-<p class="meta">My AI Learning Journey • Python &amp; Linear Algebra</p><section id="official-technical-references" aria-label="Technical references" style="max-width:46rem;margin:1rem auto;padding:1.1rem;border-top:1px solid #dbe6e0"><h2>เอกสารอ้างอิงทางเทคนิค</h2><p class="ai-en-heading" lang="en">Technical References</p><p>เอกสารทางการสำหรับการสร้าง Array, Broadcasting และการคูณเมทริกซ์ที่อธิบายไว้ในบทความ</p><p class="ai-en-translation" lang="en">Official documentation for the array creation, broadcasting, and matrix operations discussed in this article.</p><ul><li><a href="https://numpy.org/doc/stable/user/quickstart.html">NumPy User Guide — Quickstart</a></li><li><a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">NumPy — Broadcasting</a></li><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.matmul.html">NumPy — matmul</a></li><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.dot.html">NumPy — dot</a></li></ul></section>
+<p class="meta">My AI Learning Journey • Python &amp; Linear Algebra</p><section id="official-technical-references" aria-label="Technical references" style="max-width:46rem;margin:1rem auto;padding:1.1rem;border-top:1px solid #dbe6e0"><h2>เอกสารอ้างอิงทางเทคนิค</h2><p class="ai-en-heading" lang="en">Technical References</p><p>เอกสารทางการสำหรับการสร้าง Array, Broadcasting และการคูณเมทริกซ์ที่อธิบายไว้ในบทความ</p><p class="ai-en-translation" lang="en">Official documentation for the array creation, broadcasting, and matrix operations discussed in this article.</p><ul><li><a href="https://numpy.org/doc/stable/user/quickstart.html">NumPy User Guide — Quickstart</a></li><li><a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">NumPy — Broadcasting</a></li><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.matmul.html">NumPy — matmul</a></li><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.dot.html">NumPy — dot</a></li><li><a href="https://docs.python.org/3/library/math.html#math.isqrt">Python — math.isqrt</a></li></ul></section>
 </main>
 <footer><a href="./">AI Learning Journey</a> · <a href="About-Sanon.html">Sanon Seetiensuk</a></footer>
 <nav class="journey-return-nav" role="navigation" aria-label="Return to My AI Learning Journey" style="max-width:1100px;margin:24px auto;padding:0 20px;text-align:center"><a href="./" style="display:inline-block;padding:11px 16px;border:1px solid #76b900;border-radius:9px;color:inherit;text-decoration:none;font-weight:600">← Back to My AI Learning Journey <span lang="th">· กลับสู่หน้าหลัก</span></a></nav>
