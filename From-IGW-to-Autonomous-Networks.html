@@ -707,4 +707,5 @@ addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
 b.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.l);try{sessionStorage.setItem('ntai.index.language',x.dataset.l)}catch(e){}try{localStorage.setItem('lang',x.dataset.l)}catch(e){}})});
 var s=new URLSearchParams(location.search).get('lang');try{s=s||sessionStorage.getItem('ntai.index.language')}catch(e){}try{s=s||localStorage.getItem('lang')}catch(e){}set(s==='en'?'en':'th');
 document.querySelector('.contents').addEventListener('click',function(e){if(e.target.closest('a'))e.currentTarget.open=false})})()</script>
+<script src="assets/sidetoc.js"></script>
 </body></html>

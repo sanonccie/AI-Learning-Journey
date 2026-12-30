@@ -768,4 +768,5 @@ b.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.l);try
 var s=new URLSearchParams(location.search).get('lang');try{s=s||localStorage.getItem('py9.lang')}catch(e){}set(s==='th'||s==='en'?s:'both');
 document.querySelectorAll('[data-all]').forEach(function(x){x.addEventListener('click',function(){document.querySelectorAll('.qcard details').forEach(function(d){d.open=x.dataset.all==='1'})})});
 document.querySelector('.contents').addEventListener('click',function(e){if(e.target.closest('a'))e.currentTarget.open=false})})()</script>
+<script src="assets/sidetoc.js"></script>
 </body></html>
