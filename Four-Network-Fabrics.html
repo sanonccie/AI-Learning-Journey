@@ -31,7 +31,7 @@ a{color:var(--green);text-decoration:none}
 #prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),var(--accent));z-index:99}
 /* hero */
 .hero{background:linear-gradient(180deg,var(--mint) 0%,#f6fbf7 100%);border-bottom:1px solid var(--line)}
-.hero-in{max-width:1080px;margin:auto;padding:56px 24px 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.hero-in{max-width:1080px;margin:auto;padding:56px 24px 48px;display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:center}
 .tag{display:inline-block;background:var(--mint2);color:var(--green-d);font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px;margin-bottom:16px}
 .hero h1{font-size:clamp(30px,4.4vw,48px);font-weight:700;letter-spacing:-.5px}
 .hero h1 span{color:var(--green)}
@@ -39,7 +39,7 @@ a{color:var(--green);text-decoration:none}
 .meta .dash{width:28px;height:2px;background:var(--green)}
 .meta b{color:var(--ink)}
 .meta .cc{color:var(--green);font-weight:700}
-.hero-art svg{width:100%;height:auto}
+.hero-art img{width:100%;height:auto;display:block;border-radius:14px}
 /* layout */
 .wrap{max-width:1080px;margin:auto;padding:40px 24px 80px;display:grid;grid-template-columns:230px 1fr;gap:48px}
 .toc{position:sticky;top:84px;align-self:start;font-size:14px}
@@ -128,26 +128,7 @@ body.en [data-en]{display:revert}
     <h1><span data-th>ทำไม NVIDIA DGX SuperPOD จึงใช้ <span>4 Network Fabrics</span>?</span><span data-en>Why Does NVIDIA DGX SuperPOD Use <span>Four Network Fabrics</span>?</span></h1>
     <div class="meta"><span class="dash"></span><b>Sanon Seetiensuk</b><span>|</span><span class="cc">CCIE #30052</span></div>
   </div>
-  <div class="hero-art">
-    <svg viewBox="0 0 420 300" fill="none">
-      <rect x="150" y="110" width="120" height="90" rx="14" fill="#fff" stroke="#13795b" stroke-width="3"/>
-      <text x="210" y="162" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#0b4d3a">GPU</text>
-      <g stroke-width="4" stroke-linecap="round">
-        <path d="M150 130 C100 130 90 70 60 60" stroke="#13795b"/>
-        <path d="M270 130 C320 130 330 70 360 60" stroke="#2a7de1"/>
-        <path d="M150 180 C100 180 90 240 60 250" stroke="#7b5cd6"/>
-        <path d="M270 180 C320 180 330 240 360 250" stroke="#d9822b"/>
-      </g>
-      <circle cx="60" cy="60" r="26" fill="#13795b"/><circle cx="360" cy="60" r="26" fill="#2a7de1"/>
-      <circle cx="60" cy="250" r="26" fill="#7b5cd6"/><circle cx="360" cy="250" r="26" fill="#d9822b"/>
-      <g font-family="Space Grotesk" font-weight="700" font-size="20" fill="#fff" text-anchor="middle">
-        <text x="60" y="67">1</text><text x="360" y="67">2</text><text x="60" y="257">3</text><text x="360" y="257">4</text>
-      </g>
-      <g font-family="DM Sans" font-size="13" fill="#4a5f55" text-anchor="middle">
-        <text x="60" y="104">Compute</text><text x="360" y="104">Storage</text>
-        <text x="60" y="296">In-Band</text><text x="360" y="296">Out-of-Band</text>
-      </g>
-    </svg>
+  <div class="hero-art"><img class="cover3d" src="assets/four-fabrics-cover-3d.webp" width="1920" height="1200" alt="Four Network Fabrics cover">
   </div>
 </div></section>
 
