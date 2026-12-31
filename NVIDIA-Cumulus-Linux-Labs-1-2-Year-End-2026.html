@@ -1,0 +1,122 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NVIDIA Cumulus Linux Labs 1–2 — Year-End 2026</title><meta name="description" content="A bilingual year-end engineering essay on NVIDIA Cumulus Linux Labs 1–2, BGP unnumbered, VRFs and AI infrastructure."><style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#081723;color:#e6f3f1;font:17px/1.85 system-ui,-apple-system,'Noto Sans Thai',sans-serif}header{padding:90px max(6vw,20px) 70px;background:radial-gradient(ellipse at 80% 0%,#18666d,#0a2434 55%,#06131e);border-bottom:1px solid #3e6e74}header h1{font-size:clamp(36px,6vw,72px);line-height:1.1;max-width:900px}small{color:#8de1cf;letter-spacing:.1em}main{max-width:940px;padding:40px 24px;margin:auto}p{padding:0 0 15px;border-bottom:1px solid #203847;overflow-wrap:anywhere}p:nth-child(odd){color:#b7d8db}a{color:#8de1cf}footer{padding:40px;text-align:center;color:#a4bdc7}</style></head><body><header><small>MY AI LEARNING JOURNEY · 31 DECEMBER 2026</small><h1>NVIDIA Cumulus Linux<br>Labs 1–2</h1><p>จาก Network Engineer สู่ AI Infrastructure</p><p>By CCIE #30052</p><a href="./index.html">← Back to My AI Learning Journey</a></header><main><p>สถานะหลักฐาน ณ 31 ธันวาคม 2026: ตรวจพบคู่มือ Workshop 5.16.1 ที่มีตัวอย่างคำสั่งและ output แต่ยังไม่พบภาพผลรันจาก session ของผู้เขียนที่ยืนยันตัวตนได้ในไฟล์ที่เข้าถึงได้ จึงไม่ใช้ output ตัวอย่างเป็นหลักฐานความสำเร็จส่วนบุคคล บทความนี้พร้อมอ่านในฐานะบทวิเคราะห์ แต่ยังไม่พร้อมรับรองผล Lab 1–2 ของผู้เขียน</p>
+<p>Evidence status, 31 December 2026: The available Workshop 5.16.1 guide contains example commands and output, but no independently identifiable screenshots of the author’s own session were found among accessible files. Example output is not presented as personal success evidence. This is a complete technical narrative, not a verified personal lab report.</p>
+<p>บทความฉบับร่าง: บันทึกประสบการณ์และคำอธิบายทางเทคนิค ยังไม่ได้แนบหลักฐานการรันแล็บจริง</p>
+<p>Working draft: narrative and technical interpretation; original lab execution evidence is not yet attached.</p>
+<p>← My AI Learning Journey</p>
+<p>สารบัญ</p>
+<p>Contents</p>
+<p>กลับมาจับ CLI อีกครั้งBack at the CLILab 1 — พื้นฐานต้องแน่นLab 1 — Fundamentals FirstLab 2 — BGP ที่คุ้นเคยในบริบทใหม่Lab 2 — Familiar BGP, New Contextทำไมเรื่องนี้สำคัญกับ AI FactoryWhy This Matters for AI Factoriesหลักฐานจริงต้องแยกจากคู่มือSeparate Evidence from Examplesส่งท้ายปี 2026Closing 2026อ่านผลให้เป็น ไม่ใช่แค่รันคำสั่งInterpret the Evidence, Not Just the Commandsจาก BGP Neighbor ไปสู่ Data PlaneFrom BGP Neighbors to the Data PlaneEvidence Matrix — อะไรพิสูจน์อะไรEvidence Matrix — What Proves Whatข้อจำกัดของ Lab 1–2What Labs 1–2 Do Not Proveวิธีตรวจสอบ Lab 1 อย่างเป็นระบบA Systematic Lab 1 Verification MethodBGP Unnumbered: เหตุผลที่น่าสนใจWhy BGP Unnumbered MattersVRF และขอบเขตการแยกเส้นทางVRFs and Routing Isolationแนวทางเก็บหลักฐานแบบวิศวกรAn Engineer's Evidence Standardจาก Neighbor Up ไปสู่เส้นทางที่ใช้งานได้จริงFrom Neighbor Up to a Usable RouteECMP และข้อจำกัดของ TracerouteECMP and the Limits of TracerouteFailure Domain: ลิงก์ล่มแล้วเกิดอะไรขึ้นFailure Domains: What Happens When a Link Failsบทเรียนของเสือเฒ่า: หลักการเดิม แต่ขนาดปัญหาใหม่An Old-School Engineer’s Lesson: Same Principles, New Scaleผล Lab 1–2 ที่บันทึกไว้Recorded Lab 1–2 Resultsหมายเหตุด้านหลักฐานEvidence and integrity</p>
+<p>ผลที่บันทึกจากการทำ Lab 1–2 ของผม</p>
+<p>Results Recorded During My Labs 1–2</p>
+<p>ระหว่างทำแล็บ ผมส่งผลให้ Andy ดูและปรึกษาการตีความเป็นช่วง ๆ บันทึกจากบทสนทนาระบุผลต่อไปนี้ ซึ่งเป็นข้อมูลที่รายงานจากการทำจริง ไม่ใช่ output ตัวอย่างในคู่มือ อย่างไรก็ตาม ณ เวลาจัดทำฉบับนี้ยังไม่มีไฟล์ภาพหน้าจอต้นฉบับให้ฝังและตรวจทานซ้ำ จึงต้องแยก “ผลที่บันทึกไว้” ออกจาก “หลักฐานภาพที่ตรวจสอบได้”</p>
+<p>During the labs, I shared results with Andy and discussed their interpretation step by step. Our conversation record describes the following observations from my own work, not sample output from the workshop guide. However, the original screenshots are not currently available for embedding or independent re-checking, so recorded observations must be distinguished from image-backed evidence.</p>
+<p>Lab 1 — Ansible Play Recap: 7 devices; unreachable=0; failed=0.</p>
+<p>Lab 2 — มีบันทึก packet loss 0%, traceroute ระหว่าง server01 และ server02 และผล MAC-learning table</p>
+<p>BGP Unnumbered — บันทึกสถานะ Established บน leaf01, leaf02 และ spine01</p>
+<p>Routing — บันทึกตารางเส้นทางที่มี 5 prefixes โดยยังไม่ยืนยันว่าทั้งหมดติดตั้งใน FIB</p>
+<p>Lab 1 — Ansible Play Recap: 7 devices; unreachable=0; failed=0.</p>
+<p>Lab 2 — Recorded packet loss of 0%, a traceroute between server01 and server02, and a MAC-learning table.</p>
+<p>BGP Unnumbered — Established state was recorded on leaf01, leaf02, and spine01.</p>
+<p>Routing — A routing-table view with 5 prefixes was recorded; FIB installation for all five is not independently verified.</p>
+<p>การอ่านผลต้องไม่เกินหลักฐาน: unreachable=0 และ failed=0 หมายถึงงาน Ansible ที่รายงานไม่ล้มเหลว ไม่ได้พิสูจน์ end-to-end reachability ทุกเส้นทาง; packet loss 0% เป็นผลเฉพาะการทดสอบนั้น ไม่ใช่ SLA; Established ยืนยัน session ไม่ใช่ทุก prefix หรือ forwarding path</p>
+<p>Interpretation must stay within the evidence: Ansible unreachable=0 and failed=0 mean the reported play did not fail, not that every end-to-end path works; 0% packet loss describes that particular probe, not an SLA; and Established confirms a BGP session, not every prefix or forwarding path.</p>
+<p>กลับมาจับ CLI อีกครั้ง</p>
+<p>Back at the CLI</p>
+<p>ตั้งแต่ปี 2017 ผมแทบไม่ได้ลงมือคอนฟิกเครือข่ายด้วยตัวเองอย่างจริงจัง งานเปลี่ยนจากการพิมพ์คำสั่งทีละบรรทัดไปสู่การออกแบบ ดูแลทีม และตัดสินใจเชิงสถาปัตยกรรม แต่พอได้กลับมาทำ NVIDIA Cumulus Linux Lab 1–2 ความรู้สึกเดิมก็กลับมาอีกครั้ง สิ่งที่น่าสนใจไม่ใช่แค่คำสั่งใหม่ แต่คือการเห็นหลักการเดิมของ Networking ถูกนำไปใช้ในโลก AI Infrastructure</p>
+<p>I had barely configured networks hands-on since 2017. My work had shifted from entering commands to architecture, leadership, and technical decisions. NVIDIA Cumulus Linux Labs 1–2 brought back that familiar feeling. What interested me was not just a new CLI, but seeing enduring networking principles applied to AI infrastructure.</p>
+<p>Lab 1 — พื้นฐานต้องแน่น</p>
+<p>Lab 1 — Fundamentals First</p>
+<p>Lab 1 เป็นโอกาสกลับมาทบทวน loopback, bond, bridge, VLAN, SVI และการตรวจสอบการเชื่อมต่อ หลักคิดสำคัญคืออย่าดูแค่สถานะว่า interface up แต่ต้องตรวจเส้นทางและพฤติกรรม forwarding ด้วย Traceroute ช่วยให้เห็นเส้นทาง Layer 3 ขณะที่ MAC table ช่วยอธิบายการเรียนรู้ปลายทางใน Layer 2</p>
+<p>Lab 1 revisits loopbacks, bonds, bridges, VLANs, SVIs, and connectivity verification. An interface being up is not proof that forwarding works. Traceroute helps reveal the Layer 3 path, while the MAC table provides evidence of Layer 2 learning.</p>
+<p>Lab 2 — BGP ที่คุ้นเคยในบริบทใหม่</p>
+<p>Lab 2 — Familiar BGP, New Context</p>
+<p>เมื่อมาถึง BGP unnumbered และการประกาศเส้นทาง ผมรู้สึกเหมือนกลับไปเจอเพื่อนเก่า สิ่งที่ต้องแยกให้ออกคือการตั้ง neighbor ได้ การสร้าง session สำเร็จ และการติดตั้ง route ลง forwarding table ไม่ใช่เรื่องเดียวกัน การตรวจ BGP summary จึงเป็นเพียงจุดเริ่มต้น ต้องตามต่อด้วย route และการทดสอบจากปลายทางจริง รวมถึงพฤติกรรมของ VRF</p>
+<p>BGP unnumbered and route advertisement felt familiar. But neighbor configuration, session establishment, route installation, and actual forwarding are different checkpoints. A BGP summary is only the beginning; route tables, endpoint tests, and VRF behavior complete the picture.</p>
+<p>ทำไมเรื่องนี้สำคัญกับ AI Factory</p>
+<p>Why This Matters for AI Factories</p>
+<p>AI workloads ต้องการเครือข่ายที่คาดเดาพฤติกรรมได้ ตรวจสอบได้ และแก้ปัญหาอย่างมีหลักฐาน ความเข้าใจเรื่อง underlay routing, ECMP, segmentation และ telemetry จึงเป็นฐานสำคัญ แม้ Lab 1–2 จะยังไม่ใช่การทดสอบประสิทธิภาพ GPU cluster แต่ช่วยฝึกวิธีคิดในการพิสูจน์เส้นทางและแยกปัญหาอย่างเป็นระบบ</p>
+<p>AI workloads depend on predictable, observable networks. Underlay routing, ECMP, segmentation, and telemetry are foundational. These two labs are not GPU-cluster performance benchmarks; they exercise the discipline of proving paths and isolating faults.</p>
+<p>หลักฐานจริงต้องแยกจากคู่มือ</p>
+<p>Separate Evidence from Examples</p>
+<p>ตัวอย่างคำสั่งและ output ในคู่มือ NVIDIA เป็นข้อมูลประกอบการเรียน ไม่ใช่หลักฐานว่าผมรันคำสั่งเหล่านั้นสำเร็จด้วยตัวเอง ก่อนเผยแพร่ฉบับสมบูรณ์ ต้องแนบภาพจาก session จริงของผม พร้อมระบุอุปกรณ์ คำสั่ง ผลลัพธ์ และข้อสังเกตอย่างชัดเจน</p>
+<p>Commands and sample output in the NVIDIA workshop guide are instructional material, not proof of my own execution. Before final publication, actual session screenshots must be attached with the device, command, observed result, and interpretation.</p>
+<p>ส่งท้ายปี 2026</p>
+<p>Closing 2026</p>
+<p>บางครั้งการเรียนเทคโนโลยีใหม่ไม่ใช่การทิ้งสิ่งเก่า แต่เป็นการกลับไปหยิบพื้นฐานที่เราสั่งสมมา แล้วถามตัวเองว่าจะนำมันไปใช้กับโจทย์ใหม่ได้อย่างไร จากโลก Telco สู่ AI Infrastructure ผมยังเชื่อเหมือนเดิมว่า engineer ที่ดีต้องอ่านผลจริงให้เป็น และไม่อ้างว่าอะไรสำเร็จจนกว่าจะพิสูจน์ได้</p>
+<p>Learning a new technology does not mean abandoning the old. It means bringing hard-earned fundamentals to a new problem. From telco networks to AI infrastructure, my rule remains the same: read the evidence, and never claim success before proving it.</p>
+<p>อ่านผลให้เป็น ไม่ใช่แค่รันคำสั่ง</p>
+<p>Interpret the Evidence, Not Just the Commands</p>
+<p>สิ่งที่ผมอยากย้ำกับวิศวกรรุ่นใหม่คือคำว่า “ผ่าน” ต้องมีความหมายเชิงเทคนิคที่ตรวจสอบซ้ำได้ สำหรับ Layer 2 การเห็น MAC address บนพอร์ตที่คาดหวังช่วยยืนยันการเรียนรู้ MAC แต่ไม่ได้พิสูจน์ว่าการสื่อสาร Layer 3 ทำงานครบถ้วน ส่วน traceroute แสดง hop ที่ตอบสนองต่อ probe ตามกลไกของเครื่องมือ ไม่ใช่แผนผังทางกายภาพทั้งหมดของ fabric และ latency จาก probe จำนวนน้อยก็ไม่ใช่ benchmark ประสิทธิภาพระบบ</p>
+<p>My message to the next generation is simple: “passed” must mean something reproducible. At Layer 2, a MAC entry on the expected interface supports a learning claim, but does not establish end-to-end Layer 3 reachability. Traceroute reveals hops that respond to its probes, not the full physical fabric topology. A handful of probe timings is not a performance benchmark.</p>
+<p>จาก BGP Neighbor ไปสู่ Data Plane</p>
+<p>From BGP Neighbors to the Data Plane</p>
+<p>ผมแยกการตรวจสอบออกเป็นสี่ชั้น: หนึ่ง ตรวจว่าคอนฟิกถูกนำไปใช้จริง สอง ตรวจว่า BGP session อยู่ในสถานะที่คาดหวัง สาม ตรวจว่า prefix ที่ต้องการถูกเรียนรู้และเลือกเป็นเส้นทางใช้งาน และสี่ ตรวจว่าทราฟฟิกจากต้นทางถึงปลายทางได้จริง ในระบบที่มี VRF ต้องระบุด้วยว่าคำสั่งกำลังอ่าน routing table ของ VRF ใด การเห็น Established อย่างเดียวไม่รับประกันว่า application traffic จะไปถึงปลายทาง</p>
+<p>I use four verification layers: confirm the intended configuration is applied; confirm BGP session state; confirm the required prefixes are learned and selected; and finally test forwarding between actual endpoints. With VRFs, the routing context of each command matters. An Established session alone does not guarantee application reachability.</p>
+<p>Evidence Matrix — อะไรพิสูจน์อะไร</p>
+<p>Evidence Matrix — What Proves What</p>
+<p>ตัวอย่างจากคู่มือแล็บระบุคำสั่ง nv show interface lo สำหรับตรวจ loopback, nv show bridge domain br_default mac-table สำหรับ MAC learning และ sudo vtysh -c "show ip bgp summary" สำหรับภาพรวม BGP ทั้งหมดนี้เป็นรายการตรวจที่ควรนำมาเทียบกับผลการรันจริง ไม่ใช่ผลการรันของผมโดยอัตโนมัติ ก่อนลงบทความฉบับเผยแพร่ ผมจะต้องจับคู่ภาพต้นฉบับกับ hostname, timestamp (ถ้ามี), command, expected state, observed state และข้อสรุปที่หลักฐานรองรับ โดยไม่เติมตัวเลขที่ไม่ปรากฏในภาพ</p>
+<p>The supplied workshop guide includes nv show interface lo for loopback inspection, nv show bridge domain br_default mac-table for MAC learning, and sudo vtysh -c "show ip bgp summary" for BGP overview. These are verification candidates, not automatically my execution results. Each original screenshot needs a hostname, timestamp if available, command, expected state, observed state, and a conclusion limited to what the evidence actually proves.</p>
+<p>ข้อจำกัดของ Lab 1–2</p>
+<p>What Labs 1–2 Do Not Prove</p>
+<p>แม้ Lab 1–2 จะเป็นรากฐานที่ดีของ Ethernet networking แต่ไม่ควรนำไปสรุปว่าได้ทดสอบ throughput, packet loss ภายใต้โหลดสูง, RoCE congestion control, GPU-to-GPU collective communication หรือเวลาฝึกโมเดลจริงแล้ว หัวข้อเหล่านี้ต้องมีเครื่องมือ วัตถุประสงค์ และหลักฐานการทดสอบแยกต่างหาก การรักษาขอบเขตของข้อสรุปคือส่วนหนึ่งของความเป็นมืออาชีพ</p>
+<p>These labs establish useful Ethernet networking fundamentals. They do not, by themselves, measure throughput, loss under load, RoCE congestion behavior, GPU collective communication, or model training time. Those claims require separate test plans and evidence. Respecting the limits of a result is part of engineering rigor.</p>
+<p>วิธีตรวจสอบ Lab 1 อย่างเป็นระบบ</p>
+<p>A Systematic Lab 1 Verification Method</p>
+<p>ผมจะไม่เริ่มด้วยการสรุปว่าแล็บผ่าน แต่เริ่มจากคำถามว่าเรากำลังพิสูจน์อะไร: loopback ใช้เป็นตัวตนที่เสถียรของอุปกรณ์หรือไม่, bond มีสมาชิกและสถานะตามที่ออกแบบหรือไม่, bridge แยก VLAN ถูกต้องหรือไม่ และ SVI เชื่อมเครือข่าย Layer 2 เข้าสู่ Layer 3 อย่างไร จากนั้นจึงเทียบ expected state กับ observed state ของแต่ละอุปกรณ์ การดู MAC table ต้องตรวจทั้ง VLAN และ interface เพราะ MAC address เพียงอย่างเดียวไม่ได้บอกว่าทราฟฟิกวิ่งถูกเส้นทาง และหาก traceroute เห็นสอง hop ก็สรุปได้เพียงว่า probe ได้รับคำตอบจาก hop เหล่านั้น ไม่ใช่การรับรองว่าไม่มีเส้นทางอื่นใน fabric</p>
+<p>Rather than announcing that a lab passed, I start with the assertion being tested: Is the loopback stable? Does the bond have the intended members and state? Is VLAN membership correct? Does the SVI provide the intended Layer 3 boundary? I then compare expected and observed states per device. A MAC table needs VLAN and interface context; a MAC address alone does not establish the forwarding path. A two-hop traceroute shows responding hops for those probes, not the absence of alternate fabric paths.</p>
+<p>BGP Unnumbered: เหตุผลที่น่าสนใจ</p>
+<p>Why BGP Unnumbered Matters</p>
+<p>ในเครือข่าย leaf–spine ที่มีลิงก์ point-to-point จำนวนมาก การใช้ BGP unnumbered ช่วยลดภาระการจัดสรร IPv4 address ให้กับแต่ละลิงก์ได้ในรูปแบบการออกแบบที่รองรับ โดยยังต้องมีการค้นพบเพื่อนบ้านและการสร้างเซสชันตามเงื่อนไขของแพลตฟอร์มและการตั้งค่า เราต้องตรวจ local AS, remote AS, interface neighbor, address family, prefix advertisement และ policy แยกกัน การลดจำนวน IP ที่ต้องดูแลไม่ได้ทำให้ความจำเป็นในการตรวจ route และ forwarding ลดลง</p>
+<p>In a leaf–spine network with many point-to-point links, BGP unnumbered can reduce per-link IPv4 address administration in supported designs. Neighbor discovery and session establishment still depend on platform behavior and configuration. Local and remote ASNs, interface neighbors, address families, advertised prefixes, and policy remain distinct verification points. Less address management does not mean less routing validation.</p>
+<p>VRF และขอบเขตการแยกเส้นทาง</p>
+<p>VRFs and Routing Isolation</p>
+<p>VRF ทำให้ระบบหนึ่งมี routing context มากกว่าหนึ่งชุดได้ แต่การมี VRF RED ไม่ได้แปลว่าเกิดการรั่วไหลหรือการเชื่อมข้าม VRF โดยอัตโนมัติ ต้องตรวจว่าคำสั่งแสดงตารางของ VRF ใด มี route ที่คาดหวังหรือไม่ และมี route leaking หรือบริการที่อนุญาตข้าม VRF ตามการออกแบบจริงหรือเปล่า เมื่อทดสอบ ping หรือ traceroute ต้องระบุต้นทางและ VRF ให้ตรงกับสมมติฐาน มิฉะนั้นอาจตีความผลผิด</p>
+<p>A VRF creates a distinct routing context; creating VRF RED does not automatically enable inter-VRF reachability. Verification must name the VRF being queried, check the expected routes, and establish whether any route leaking or cross-VRF service is intentionally configured. Ping and traceroute tests must use the intended source and routing context or their conclusions can be misleading.</p>
+<p>แนวทางเก็บหลักฐานแบบวิศวกร</p>
+<p>An Engineer's Evidence Standard</p>
+<p>สำหรับภาพจาก session จริงแต่ละภาพ ผมจะบันทึกชื่ออุปกรณ์, เวอร์ชันซอฟต์แวร์ (เมื่อเห็นในหลักฐาน), คำสั่ง, เวลาที่รัน (หากมี), ผลที่คาดหวัง, ผลที่สังเกต และข้อสรุปที่พิสูจน์ได้ หากภาพไม่มี timestamp จะระบุว่าไม่ปรากฏ ไม่เติมเอง หากคำสั่งสำเร็จแต่ไม่มีการทดสอบ end-to-end ก็จะเขียนว่าพิสูจน์ได้เฉพาะ configuration หรือ control plane ไม่ใช่ยืนยัน application delivery</p>
+<p>Each original session image should be captioned with device name, software version when visible, command, timestamp when present, expected state, observed state, and the narrow conclusion supported. Missing timestamps stay missing. Successful configuration or control-plane checks must not be represented as proof of end-to-end application delivery.</p>
+<p>จาก Neighbor Up ไปสู่เส้นทางที่ใช้งานได้จริง</p>
+<p>From Neighbor Up to a Usable Route</p>
+<p>สถานะ Established ของ BGP บอกเพียงว่าเซสชันทำงานและแลกเปลี่ยนข้อความได้ ไม่ได้รับรองว่า prefix ที่ต้องการถูกส่ง ถูกยอมรับ ถูกเลือกเป็น best path และติดตั้งลง FIB แล้ว การพิสูจน์ที่ดีจึงเดินตามลำดับ: neighbor → advertised/received prefixes → RIB → next-hop resolution → FIB → probe จากต้นทางที่ถูกต้อง หากตรวจพบ route ใน RIB แต่ไม่อยู่ใน FIB ต้องแยกปัญหาการเลือกเส้นทางออกจากการโปรแกรม forwarding และห้ามสรุปว่าแค่ BGP up ก็ทำให้ทราฟฟิกผ่าน</p>
+<p>BGP Established proves a working session, not that the desired prefix was advertised, accepted, selected as best, resolved, and installed in the FIB. A disciplined sequence is neighbor → advertised/received prefixes → RIB → next-hop resolution → FIB → a probe from the intended source. A route present in the RIB but absent from the FIB requires a different diagnosis from a failed BGP session. “BGP is up” is not equivalent to “traffic is delivered.”</p>
+<p>ECMP และข้อจำกัดของ Traceroute</p>
+<p>ECMP and the Limits of Traceroute</p>
+<p>ใน Leaf–Spine หลายเส้นทางอาจมีต้นทุนเท่ากันและถูกเลือกผ่าน hash ตาม flow การรัน traceroute ครั้งเดียวจึงอาจเห็นเพียงหนึ่งในหลายเส้นทาง และ ICMP response อาจถูก rate-limit หรือถูกจัดการต่างจากแพ็กเก็ตข้อมูลจริง การตรวจ ECMP ต้องเทียบ routing/forwarding state กับการทดสอบหลาย flow และตรวจ counter หรือ telemetry ของ interface ที่เกี่ยวข้อง จึงจะพูดถึงการกระจายโหลดได้อย่างมีเหตุผล</p>
+<p>In a leaf–spine fabric, equal-cost next hops may be selected by a per-flow hash. One traceroute can expose only one path among several; ICMP responses may be rate-limited or handled differently from production traffic. ECMP validation therefore needs routing and forwarding state, multiple test flows, and relevant interface counters or telemetry before drawing conclusions about load distribution.</p>
+<p>Failure Domain: ลิงก์ล่มแล้วเกิดอะไรขึ้น</p>
+<p>Failure Domains: What Happens When a Link Fails</p>
+<p>การมีเส้นทางสำรองบนแผนภาพไม่ใช่หลักฐานว่า failover ทำงานจริง ต้องระบุ failure injection ที่ปลอดภัยและได้รับอนุญาต เช่น shutdown ลิงก์ทดสอบหนึ่งเส้น แล้วเก็บสถานะก่อนและหลัง ทั้ง BGP, next-hop, route selection, interface counters และ packet loss ระหว่างเปลี่ยนเส้นทาง ผลลัพธ์ต้องแยก convergence ของ control plane ออกจากเวลาที่บริการกลับมาใช้งานได้จริง และไม่ควรอ้างตัวเลข convergence หากไม่มี timestamp หรือการวัดที่รองรับ</p>
+<p>A redundant diagram does not prove successful failover. An authorized, controlled link shutdown can be paired with before-and-after BGP, next-hop, route-selection, interface-counter, and packet-loss evidence. Control-plane convergence must be distinguished from service restoration. Do not report convergence numbers without timestamps and a defensible measurement method.</p>
+<p>บทเรียนของเสือเฒ่า: หลักการเดิม แต่ขนาดปัญหาใหม่</p>
+<p>An Old-School Engineer’s Lesson: Same Principles, New Scale</p>
+<p>ตอนกลับมาจับ CLI หลังไม่ได้คอนฟิก BGP ด้วยมือตั้งแต่ปี 2017 สิ่งที่คุ้นเคยที่สุดไม่ใช่ syntax แต่เป็นวินัยในการพิสูจน์สมมติฐาน เราเคยดู adjacency, route, label และ interface counter ในเครือข่ายผู้ให้บริการ วันนี้ชื่ออุปกรณ์และเครื่องมืออาจเปลี่ยน แต่คำถามยังเหมือนเดิม: control plane เชื่ออะไร, forwarding plane ทำอะไร และหลักฐานชิ้นไหนยืนยันสิ่งนั้นได้จริง นี่คือเหตุผลที่ผมมอง Cumulus Linux Labs เป็นการกลับไปทบทวนรากฐานก่อนก้าวเข้าสู่ AI Infrastructure ไม่ใช่ใบรับรองว่าได้พิสูจน์ประสิทธิภาพ GPU fabric แล้ว</p>
+<p>Returning to the CLI after not personally configuring BGP since 2017, the most familiar part was not the syntax; it was the discipline of testing assumptions. In service-provider networks, we inspected adjacencies, routes, labels, and interface counters. Today, platforms and tooling may differ, but the questions remain: What does the control plane believe? What does the forwarding plane actually do? Which evidence supports that claim? These Cumulus Linux labs are a return to fundamentals before moving deeper into AI infrastructure—not proof that a GPU fabric has been performance-validated.</p>
+<p>ตารางตรวจหลักฐานก่อนเผยแพร่</p>
+<p>Pre-publication Evidence Checklist</p>
+<p>Loopback / Bond / Bridge: ภาพสถานะจริงและชื่ออุปกรณ์ต้องตรงกับข้อสรุป</p>
+<p>MAC learning: ยืนยัน VLAN, interface และ MAC จาก session จริง</p>
+<p>BGP: ตรวจ neighbor state, prefixes, RIB/FIB และทดสอบ data plane แยกกัน</p>
+<p>VRF RED: ตรวจ route ใน context ที่ถูกต้อง และทดสอบข้าม VRF ตามนโยบายจริง</p>
+<p>Loopback / Bond / Bridge: Original state captures must match the device and claim.</p>
+<p>MAC learning: Verify VLAN, interface, and MAC against the real session.</p>
+<p>BGP: Verify neighbor state, prefixes, RIB/FIB, and data-plane tests separately.</p>
+<p>VRF RED: Query the intended routing context and test cross-VRF behavior against the actual policy.</p>
+<p>ช่องสำหรับหลักฐานจากแล็บจริง (รอภาพต้นฉบับ)Original lab evidence (screenshots pending)</p>
+<p>ต้องตรวจภาพ session ของ Lab 1 และ Lab 2 ก่อนแทรก ไม่ใช้ sample output ในคู่มือเป็นผลทดสอบส่วนตัว</p>
+<p>Verify original Lab 1 and Lab 2 session screenshots before insertion. Workshop sample outputs are not personal test results.</p>
+<p>Editorial integrity: illustrative commands and workshop guide output are educational references only. Personal configuration, command execution, test pass/fail, and screenshots require original session evidence before publication as a verified lab report.</p>
+<p>เอกสารอ้างอิง</p>
+<p>References</p>
+<p>NVIDIA Cumulus Linux 5.16.1 Workshop — Lab Walkthrough Guide (provided source copy; illustrative commands and output).</p>
+<p>NVIDIA Networking Documentation Portal</p>
+<p>NVIDIA Networking Documentation</p>
+<p>Editorial note: verify version-specific links and claims before publication.</p>
+<p>Source methodology: NVIDIA workshop guide excerpts are instructional examples; no user-executed lab output has been asserted as verified.</p>
+<p>Primary working source: NVIDIA Cumulus Linux Workshop Lab Walkthrough Guide, version 5.16.1 (May 2026), bilingual EN–TH working copy supplied for this project. Technical statements should be checked against the official NVIDIA Networking documentation for the deployed version.</p>
+<p>หมายเหตุด้านหลักฐานและความซื่อสัตย์ทางวิศวกรรม</p>
+<p>Evidence and Engineering Integrity</p>
+<p>บทความนี้เป็นบันทึกประสบการณ์และบทวิเคราะห์ทางเทคนิคจากการทำ NVIDIA Cumulus Linux Labs 1–2 ในปี 2026 โดยใช้ผลที่ผู้เขียนส่งมาปรึกษาระหว่างการทำงานจริงตามบันทึกบทสนทนา ตัวเลขและสถานะที่กล่าวถึงเป็นผลที่บันทึกไว้ในบทสนทนา ไม่ใช่การตรวจสอบภาพหน้าจอต้นฉบับซ้ำในขั้นตอนจัดทำบทความ จึงไม่อ้างว่ามีหลักฐานภาพสำหรับทุกคำสั่ง และไม่สร้างภาพจำลองให้ดูเหมือนเป็น output จริง</p>
+<p>This essay combines a first-person account of NVIDIA Cumulus Linux Labs 1–2 in 2026 with technical analysis. Reported values and states come from observations the author shared during the original lab discussions. They have not been independently re-verified against the original screenshots during publication preparation. The article therefore makes no claim to include image evidence for every command, and no synthetic output is presented as an authentic session capture.</p>
+<p>ขอบเขตสำคัญ: Ansible ที่ไม่มี failed/unreachable ไม่เท่ากับการพิสูจน์ทุก data path; BGP Established ไม่เท่ากับ route ทุกเส้นติดตั้งลง FIB; packet loss 0% ใช้ได้เฉพาะช่วงและวิธีทดสอบที่รายงาน และ Labs นี้ไม่ได้เป็นการวัดสมรรถนะ GPU, RDMA หรือ RoCE</p>
+<p>Important limits: Ansible without failed/unreachable tasks does not validate every data path; BGP Established does not prove that every route reached the FIB; 0% packet loss applies only to the reported probe; and these labs are not GPU, RDMA, or RoCE performance benchmarks.</p></main><footer>Engineering integrity: recorded observations are not represented as independently reverified screenshots.</footer></body></html>
