@@ -33,6 +33,13 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#103e36;color:#f6fff7
 details{max-width:900px;margin:6px auto 35px;padding:16px 22px;border-radius:12px;background:#f1f7f4}summary{cursor:pointer;font-weight:700;color:var(--ink)}.toc{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;margin-top:12px}.toc a{display:flex;gap:10px;align-items:baseline;text-decoration:none;border-top:1px solid #d9e6df;padding:8px 0;font-size:14px;line-height:1.55}.toc a:hover{text-decoration:underline}.toc b{font-size:12px;color:#57756a}
 footer{font-size:15px;padding-bottom:75px}footer li{margin:8px 0}footer ul{padding-left:18px}footer>a{display:inline-block;margin-top:24px;font-weight:700}#s8{border-top:3px solid #187654}
 @media(max-width:680px){body{font-size:16px}.bar{font-size:13px}.bar a{line-height:1.25}header{padding:30px 0 10px}.cover{aspect-ratio:1.6;border-radius:11px}.labgrid,.toc{grid-template-columns:1fr}.labgrid{gap:4px}details{padding:14px 16px}section{padding:26px 0 20px}th,td{font-size:13px;padding:9px 5px}button{padding:9px 13px}.by{font-size:13px}pre{font-size:13px;padding:14px}}
+/* Desktop: chapter contents stay on the left, as in the other articles */
+@media screen and (min-width:1000px){.bar,header,main{width:min(94%,1200px)}
+main{display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:44px;align-items:start}main>section,main>footer{grid-column:2;width:100%;max-width:820px;margin:0}#s1{border-top:0}
+#contents{grid-column:1;grid-row:1/span 19;position:sticky;top:80px;max-height:calc(100vh - 96px);overflow-y:auto;margin:24px 0 0;padding:0 14px 0 0;background:none;border-radius:0;border-right:1px solid var(--line)}
+#contents summary{list-style:none;pointer-events:none;padding:0 8px;font-size:15px}#contents summary::-webkit-details-marker{display:none}
+#contents .toc{display:block}#contents .toc a{border:0;border-radius:10px;padding:8px;font-size:13.5px;line-height:1.45;color:#4a5f57}#contents .toc a:hover{background:#f3f9f4;text-decoration:none}#contents .toc a[aria-current]{background:#e6f3e9;color:var(--ink);font-weight:700}}
+.toc b{flex:none;min-width:20px}th:first-child{white-space:nowrap;overflow-wrap:normal}
 </style></head>
 <body id="top"><nav><div class="bar"><a href="./">← My AI Learning Journey</a><div class="switch"><button type="button" id="th" aria-pressed="true" lang="th">TH</button><button type="button" id="en" aria-pressed="false" lang="en">EN</button></div></div></nav>
 <header><div class="tag">AI Networking &nbsp; / &nbsp; 31 Dec 2026</div><h1>NVIDIA Cumulus Linux Labs 1–2</h1>
@@ -91,4 +98,21 @@ function setLanguage(lang){
 }
 for(const code of ['th','en'])document.getElementById(code).onclick=()=>setLanguage(code);
 try{if(sessionStorage.getItem('ntai.index.language')==='en')setLanguage('en')}catch{}
+/* left contents: open on desktop, collapsed on small screens, current chapter highlighted */
+(function(){
+  const box=document.getElementById('contents'),wide=matchMedia('screen and (min-width:1000px)');
+  const links=[...box.querySelectorAll('.toc a')],parts=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+  let cur=-1;
+  const fit=()=>{box.open=wide.matches;wide.matches?box.firstElementChild.setAttribute('tabindex','-1'):box.firstElementChild.removeAttribute('tabindex')};
+  function spy(){
+    let c=0;parts.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<=140)c=i});
+    if(c===cur)return;cur=c;
+    links.forEach((a,i)=>i===c?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+    if(!wide.matches)return;
+    const r=links[c].getBoundingClientRect(),s=box.getBoundingClientRect();
+    if(r.bottom>s.bottom)box.scrollTop+=r.bottom-s.bottom+8;else if(r.top<s.top)box.scrollTop-=s.top-r.top+8;
+  }
+  fit();wide.addEventListener('change',fit);
+  addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
+})();
 </script></body></html>
