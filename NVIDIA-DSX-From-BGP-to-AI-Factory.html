@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="th"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#103f36">
+<meta name="author" content="Sanon Seetiensuk">
+<meta name="description" content="จากแล็บ BGP สู่ NVIDIA DSX ลองเลือกเซิร์ฟเวอร์ให้ GPU 4 ตัว ดูเส้นทางผ่าน Leaf และ Spine แล้วคำนวณว่าควรเริ่มงานเลยหรือรอคิว">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="My AI Learning Journey">
+<meta property="og:title" content="Ping ผ่านแล้ว ทำไม GPU ยังต้องรอ? | NVIDIA DSX">
+<meta property="og:description" content="จากแล็บ BGP สู่ NVIDIA DSX ลองเลือกเซิร์ฟเวอร์ให้ GPU 4 ตัว ดูเส้นทางผ่าน Leaf และ Spine แล้วคำนวณว่าควรเริ่มงานเลยหรือรอคิว">
+<link rel="canonical" href="https://sanonccie.github.io/AI-Learning-Journey/NVIDIA-DSX-From-BGP-to-AI-Factory.html">
+<link rel="preload" href="assets/nvidia-dsx/cover.webp" as="image">
+<meta property="og:url" content="https://sanonccie.github.io/AI-Learning-Journey/NVIDIA-DSX-From-BGP-to-AI-Factory.html">
+<meta property="og:locale" content="th_TH">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2027-01-01">
+<meta property="og:image" content="https://sanonccie.github.io/AI-Learning-Journey/assets/nvidia-dsx/cover.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1881">
+<meta property="og:image:height" content="836">
+<meta property="og:image:alt" content="An AI data hall and its digital twin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sanonccie.github.io/AI-Learning-Journey/assets/nvidia-dsx/cover.webp">
+<title>Ping ผ่านแล้ว ทำไม GPU ยังต้องรอ? | NVIDIA DSX · CCIE #30052</title>
+<style>@font-face{font-family:Space;src:url(assets/space-bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:DM;src:url(assets/dm-regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(assets/dm-bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Thai;src:url(assets/thai-regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Thai;src:url(assets/thai-bold.woff) format("woff");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#0c352d;--copy:#223f3a;--accent:#046346;--muted:#45675d;--line:#d6e3dc;--light:#f1f7f3;--lime:#c6f58b;--paper:#fff;--copper:#a34b08;--sans:DM,Thai,system-ui,sans-serif;--head:Space,Thai,system-ui,sans-serif;scroll-padding-top:88px;color-scheme:light}
+html[lang=th] .en,html[lang=en] .th,.narrow{display:none!important}
+body{margin:0;background:var(--paper);color:var(--copy);font-family:var(--sans);font-size:18px;line-height:1.86;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+html[lang=en] body{line-height:1.72}
+a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px;color:#0c462d}
+b,strong{color:var(--ink);font-weight:700}
+a,button,input,label,summary{touch-action:manipulation}
+button,input,summary,label{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #cb701b;outline-offset:4px}
+button{border:0;cursor:pointer;background:transparent;padding:0}
+img{display:block;max-width:100%;height:auto}
+.skip,.sr,.visradio{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{height:auto;width:auto;clip-path:none;position:fixed;top:2px;left:2px;background:white;z-index:99;padding:.6em}
+.rail{position:sticky;top:0;z-index:12;background:white;border-bottom:1px solid var(--line)}
+.bar,.hero{width:min(1060px,100% - 56px);margin:auto}
+.bar,.home,.switch,summary,.by,.kicker,.figtitle,.tracklabel,.queuecontrol,.scale,.key,.key span,.pathline{display:flex;align-items:center}
+.bar{height:66px;position:relative;line-height:1.45;font-weight:700;font-size:15px;gap:24px}
+.bar a{text-decoration:none;color:var(--ink)}
+.home{gap:10px;margin-right:auto;font-family:var(--head);font-size:17px;letter-spacing:-.02em}
+.switch{padding:3px;border:1px solid var(--line);border-radius:30px;gap:3px}
+.switch button{font:700 13px/1.3 DM,sans-serif;padding:8px 14px;border-radius:30px}
+.switch button[aria-pressed=true]{background:var(--ink);color:white}
+details summary{list-style:none;cursor:pointer;gap:8px;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+#toc>div{position:absolute;top:calc(100% + 8px);right:0;padding:12px 18px;max-height:72vh;overflow:auto;width:min(410px,100%);border-radius:12px;background:white;border:1px solid var(--line);box-shadow:0 15px 50px #0a382421}
+#toc a{display:flex;gap:16px;padding:12px 2px}
+#toc a+a{border-top:1px solid var(--line)}
+#toc b{color:var(--accent);font:700 14px/1.5 var(--head)}
+#toc a:hover{color:var(--accent);text-decoration:underline}
+.hero{padding:56px 0 0}
+.kicker{font:700 13px/1.4 var(--head);color:var(--accent);letter-spacing:.105em;gap:14px}
+.kicker i{height:4px;width:4px;border-radius:99px;background:#ce7d3d}
+h1,h2,h3{color:var(--ink);font-family:var(--head);text-wrap:balance}
+h1{font-size:clamp(2.1rem,5vw,4.05rem);line-height:1.3;letter-spacing:-.032em;margin:16px 0 12px}
+html[lang=en] h1{line-height:1.1;font-size:clamp(2.65rem,5vw,4.3rem);max-width:20ch;letter-spacing:-.044em}
+em{color:#067154;font-style:normal}
+.dek{color:var(--muted);font-size:clamp(18px,2.2vw,24px);line-height:1.55;margin:0 0 18px;max-width:890px}
+.by{font-size:15px;color:var(--muted);gap:12px;line-height:1.6}
+.by a{text-decoration:none;font-weight:700;color:var(--ink)}
+.by span{border-left:1px solid #9daea9;padding-left:12px}
+.cover{width:100%;margin-top:28px;border-radius:16px;background:#08231e}
+main{width:min(790px,100% - 56px);margin:auto}
+section{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+section:last-child{border:0}
+h2{display:flex;align-items:baseline;gap:16px;font-size:clamp(26px,3.5vw,36px);line-height:1.35;letter-spacing:-.02em;margin:0 0 24px}
+.num{font:700 17px/1.5 var(--head);letter-spacing:.04em;color:var(--accent);border-bottom:3px solid #98d968;padding-bottom:2px;flex:none}
+h3{font-size:1.35em;letter-spacing:-.015em;margin:34px 0 10px;line-height:1.45}
+p{margin:0 0 18px;text-wrap:pretty}
+.lead{font-size:1.12em;color:var(--ink);line-height:1.7}
+sup{font-size:11.5px;line-height:0;white-space:nowrap;vertical-align:super}
+sup a{font-weight:700;text-decoration:none;margin-left:3px}
+code{font:500 .88em ui-monospace,SFMono-Regular,Consolas,monospace;color:#0f4831;background:#eff4ef;border-radius:4px;padding:.1em .22em;overflow-wrap:anywhere}
+figure{margin:28px 0}
+figcaption{font-size:14px;color:#46675f;margin-top:11px;line-height:1.65}
+.shot{margin:22px 0 26px}
+.enlarge{display:block;cursor:zoom-in;width:100%;border-radius:9px;overflow:hidden;background:#000;padding:10px}
+.enlarge img{width:100%}
+.zoom{font-size:13px;color:var(--accent);white-space:nowrap;margin-left:9px;font-weight:700}
+dialog{padding:0 14px 16px;background:#061514;border:1px solid #60716c;color:white;max-width:95vw;width:max-content;max-height:88vh;border-radius:14px}
+dialog::backdrop{background:#051512c9}
+dialog form{text-align:right}
+#close{margin:5px 0;padding:5px 12px;font-weight:bold;font-size:15px}
+.imagewindow,.expanded{overflow:auto}
+.imagewindow img,.expanded img{width:1060px;max-width:none}
+blockquote{margin:30px 0 18px;padding:4px 8px 4px 24px;border-left:4px solid #81c864;color:var(--ink);font:700 clamp(22px,3vw,29px)/1.52 var(--head);letter-spacing:-.01em;text-wrap:pretty}
+.note{border-top:1px solid #b5daca;border-bottom:1px solid #b5daca;background:#f1f8f5;padding:19px 23px;margin:28px 0;font-size:.95em}
+.coffee,.experiment,.queue{border:1px solid var(--line);border-radius:16px;padding:26px 28px 20px;background:white;line-height:1.55}
+.coffee{background:#f7faf8}
+.shoprow,.outputs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.shoprow>div,.outputs b{display:flex;flex-direction:column;align-items:center;line-height:1.35;font-weight:700;font-size:15px;gap:6px}
+.shoprow svg{color:var(--accent)}
+.shoprow b{font:700 31px/1.06 var(--head)}
+.shoprow>div:after,.outputs b:before{content:"";width:2px;height:17px;background:#7aab96}
+.outputs b{display:flex;flex-flow:row wrap;justify-content:center;color:var(--muted);gap:5px 8px}
+.outputs b:before{content:"";width:100%;background:linear-gradient(to right,transparent calc(50% - 1px),#7aab96 calc(50% - 1px),#7aab96 calc(50% + 1px),transparent calc(50% + 1px))}
+.outputs b span{font:700 24px/1.3 var(--head);color:var(--accent)}
+.sum{background:var(--ink);display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;padding:14px 16px;gap:6px 14px;border-radius:10px;color:#fff;font-size:15px;text-align:center}
+.sum b{color:var(--lime);font:700 clamp(20px,3vw,26px)/1.3 var(--head);letter-spacing:.015em}
+.coffee figcaption,.experiment figcaption,.queue figcaption{padding-top:14px;border-top:1px solid var(--line);margin:18px 0 0}
+.figtitle{gap:12px;font-size:17px;justify-content:space-between;flex-wrap:wrap}
+.figtitle>span{font-weight:bold;color:var(--accent);font-size:14px}
+.figtitle>b{font-size:17px}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+.options{display:flex;gap:9px;margin:16px 0 12px}
+.options label{width:50%;text-align:center;border:1px solid #91aca3;padding:9px;border-radius:9px;color:var(--muted);font-size:16px;font-weight:700;cursor:pointer}
+.options small{font-size:14px;margin-left:6px;font-weight:400}
+#cross:checked ~ .options label:first-child,#same:checked ~ .options label:last-child{color:white;border-color:var(--ink);background:var(--ink)}
+#cross:checked ~ .options label:first-child small,#same:checked ~ .options label:last-child small{color:var(--lime)}
+#cross:focus-visible ~ .options label:first-child,#same:focus-visible ~ .options label:last-child{outline:3px solid #cb701b;outline-offset:2px}
+#cross:checked ~ .paircharts .near,#same:checked ~ .paircharts .far{display:none}
+.network{display:block;width:100%;max-width:590px;height:auto;margin:16px auto 12px}
+.pathline{background:var(--light);border-radius:9px;gap:6px 14px;flex-wrap:wrap;justify-content:space-between;padding:12px 16px;font-size:16px}
+.pathline b{color:var(--copper)}
+.routeinfo{margin:13px 0 0;font-size:16px}
+.queuecontrol,.tracklabel,.scale,.key{justify-content:space-between;font-size:16px;gap:8px}
+.queuecontrol{font-weight:bold;margin-top:21px;padding-top:16px;border-top:1px solid var(--line)}
+output{color:var(--accent);font-size:21px;white-space:nowrap}
+#wait{width:100%;height:32px;display:block;margin:2px 0;accent-color:var(--accent);cursor:pointer}
+.scale{font-size:13px;color:var(--muted)}
+.tracklabel{margin:20px 0 7px}
+.tracklabel strong{color:var(--accent);white-space:nowrap}
+.track{display:flex;height:31px;border-radius:6px;overflow:hidden;background:#edf2ef}
+.track div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden}
+.runtime{background:#14674f;color:#fff}
+#delay{background:#f8c07e;color:#442a12}
+.key{justify-content:center;gap:18px;margin:15px 0;font-size:14px}
+.key>span:before{content:"";width:11px;height:11px;display:inline-block;background:#f8c07e;border-radius:2px;margin-right:6px}
+.key .en:before{display:none}
+.key>span:last-child:before{background:#14674f}
+.result{padding:14px 16px;background:#eff7ec;color:var(--ink);font-size:17px;font-weight:bold;border-radius:8px}
+.midphoto img{width:100%;border-radius:12px}
+.compare{margin:22px 0;overflow:auto}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:16px;line-height:1.55}
+thead{background:var(--ink);color:white}
+th,td{padding:15px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th:first-child{width:24%}
+tbody th{color:var(--ink)}
+tbody tr:nth-child(even){background:#f2f7f4}
+.dsx{margin:18px 0 32px;padding:0;border-top:2px solid #7aa692}
+.dsx div{display:grid;grid-template-columns:minmax(190px,28%) 1fr;gap:18px;padding:19px 0;border-bottom:1px solid var(--line)}
+dt{font-size:15px;color:var(--muted);line-height:1.5}
+dt strong{font-family:var(--head);display:block;margin:1px 0 4px;font-size:19px;color:var(--accent)}
+dd{margin:0;font-size:17px;line-height:1.75}
+.energy{display:grid;grid-template-columns:1fr 1fr;gap:1px;border-radius:10px;background:var(--line);overflow:hidden;margin:24px 0}
+.energy>div{background:#f1f6f4;padding:19px 20px;display:grid;gap:4px;line-height:1.55}
+.energy>div+div{background:#e9f7dd}
+.energy b{font-size:16px;font-weight:400}
+.energy strong{font:700 clamp(18px,2.5vw,23px)/1.5 var(--head)}
+.energy span{color:var(--muted);font-size:14px;font-weight:700}
+.check{list-style:none;padding:0;margin:20px 0 22px;counter-reset:steps}
+.check li{counter-increment:steps;padding:0 0 16px 48px;position:relative}
+.check li:before{content:counter(steps);display:grid;place-content:center;position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:#def1db;color:var(--accent);font:700 16px/1 var(--head)}
+.check li strong{font-size:1.07em}
+.check p{margin:4px 0 0}
+.sign{font:700 22px/1.5 var(--head);color:#105742;margin:32px 0 14px}
+.sign>span:last-child{display:block;font:400 15px/1.6 var(--sans);margin-top:4px;color:var(--muted)}
+.listrefs{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 30px;padding:0;margin:0 0 20px;font-size:15px;line-height:1.5}
+.listrefs li{display:flex;align-items:baseline;gap:8px;scroll-margin-top:15px}
+.listrefs li:target{outline:2px solid #70aa84;outline-offset:4px;background:#f5fced}
+.listrefs b{color:#49736a;font-weight:400;font-size:13px;min-width:25px}
+.listrefs small{display:block;font-weight:700;color:var(--muted);font-size:13px}
+.listrefs a{color:var(--accent);text-decoration:none}
+.listrefs a:hover{text-decoration:underline}
+footer{background:#f1f6f2;border-top:1px solid var(--line)}
+footer .bar{justify-content:space-between;min-height:85px;gap:10px}
+footer .bar a:last-child{white-space:nowrap}
+@media(max-width:750px){
+.bar,.hero,main{width:calc(100% - 36px)}
+.bar{height:59px;gap:13px;font-size:14px}
+.home{font-size:15px;gap:6px}
+.home svg{width:25px;height:25px}
+.wide{display:none}.narrow{display:inline}
+.switch button{padding:7px 11px}
+summary{gap:5px}
+.hero{padding-top:32px}
+.kicker{font-size:11px;gap:9px;letter-spacing:.07em}
+h1{line-height:1.27;letter-spacing:-.02em}
+h1 em{display:block}
+html[lang=en] h1{font-size:clamp(33px,7vw,46px)}
+.by{gap:9px;font-size:14px}
+.cover{margin-top:21px;border-radius:10px}
+section{padding:34px 0 20px}
+h2{gap:11px;margin-bottom:17px}
+.num{font-size:15px}
+body{font-size:17px;line-height:1.8}
+figure{margin:22px 0}
+blockquote{padding-left:16px;line-height:1.53}
+.note{padding:15px 16px}
+.coffee,.experiment,.queue{padding:17px 15px;margin:22px -4px}
+.outputs b,.shoprow>div{font-size:14px;gap:4px}
+.shoprow,.outputs{gap:5px}
+.shoprow svg{width:32px;height:30px}
+.sum{padding:12px 8px;font-size:14px}
+.outputs b span{font-size:20px}
+.enlarge{padding:5px;border-radius:6px}
+.figtitle{font-size:15px;align-items:baseline;gap:3px 10px}
+.figtitle>b{font-size:15px}
+.options label{padding:8px 4px;font-size:15px}
+.options small{display:block;margin-left:0;font-size:13px}
+.pathline{font-size:14px;gap:5px;padding:10px 12px}
+.routeinfo,.result,.queuecontrol,.tracklabel{font-size:15px}
+.result{padding:12px}
+output{font-size:18px}
+.dsx div{display:block;padding:15px 0}
+dt{margin-bottom:7px}dt strong{display:inline-block;margin-right:9px;font-size:18px}
+table{font-size:15px}
+th,td{padding:11px 8px}
+.energy>div{padding:15px 12px}
+.energy b{font-size:14px}
+.check li{padding-left:40px}
+.check li:before{width:29px;height:29px}
+.listrefs{grid-template-columns:1fr;gap:15px}
+footer .bar{font-size:13px}
+}
+@media(max-width:520px){
+.compare table,.compare tbody,.compare thead{display:block}
+.compare tr{display:grid;grid-template-columns:1fr 1fr}
+.compare th:first-child{grid-column:1/-1}
+.compare thead th:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.compare thead th{border:0;padding:12px 10px}
+.compare tbody th{background:#edf4ef;padding:8px 10px}
+.compare td{background:white;padding:12px 10px 16px}
+.compare td+td{border-left:1px solid var(--line)}
+.energy{grid-template-columns:1fr}
+.energy>div{padding:12px 18px}
+.energy b{font-size:16px}
+}
+@media(max-width:390px){
+.bar{gap:10px}.home{font-size:14px}
+.home svg{display:none}summary svg{display:none}
+.bar{font-size:13px}
+.kicker{font-size:10px;letter-spacing:.04em;gap:6px}
+.switch button{padding:7px 10px}
+h1{font-size:30px}
+footer .bar{font-size:12px}
+}
+@page{size:A4;margin:17mm 16mm}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body,html[lang=en] body{font-size:11pt;line-height:1.55}
+main,.hero,.bar{width:100%;max-width:none}
+.skip,.rail,.zoom,.options,#wait,.scale,dialog{display:none!important}
+.hero{padding-top:0}
+h1,html[lang=en] h1{font-size:29pt;max-width:none}
+h2{font-size:20pt}h3{font-size:15pt}
+h1,h2,h3,.dek{break-after:avoid}
+section{padding:18px 0}
+figure,blockquote,.note,.dsx div,.check li,.listrefs li,table,.energy{break-inside:avoid}
+p{orphans:3;widows:3}
+#cross:checked ~ .paircharts .near,#same:checked ~ .paircharts .far{display:block}
+.paircharts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pathline,.routeinfo,figcaption,dd,table{font-size:10pt}
+.coffee,.experiment,.queue{padding:14px}
+.cover{width:100%;height:auto}
+.midphoto{display:none}
+footer .bar{height:45px;min-height:45px}
+}
+html[lang=th] h1,html[lang=th] h2,html[lang=th] h3,html[lang=th] blockquote{letter-spacing:0}
+html:not(.live) .switch,html:not(.live) .zoom,html:not(.live) input[type=range],html:not(.live) .scale{display:none}
+html:not(.live) .enlarge{cursor:auto}
+html:not(.live) .options{display:none}
+html:not(.live) #cross:checked ~ .paircharts .near,html:not(.live) #same:checked ~ .paircharts .far{display:block}
+</style>
+<!-- Embedded typefaces from Sanon's My AI Learning Journey
+Space Grotesk. Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+DM Sans. Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+Noto Sans Thai. Copyright 2016 Google Inc. All Rights Reserved.
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+==========================================================-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+==========================================================-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting == in part or in whole == any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</head>
+<body id="top">
+<a class="skip" href="#routes"><span lang="th" class="th">ข้ามไปอ่านบทความ</span><span lang="en" class="en">Skip to article</span></a>
+<nav class="rail" aria-label="My AI Learning Journey"><div class="bar">
+<a class="home" href="https://sanonccie.github.io/AI-Learning-Journey/" aria-label="Back to My AI Learning Journey"><svg width="31" height="31" viewBox="0 0 34 34" aria-hidden="true"><path fill="#103f34" d="M0 23 17 14l17 9-17 9z"/><path fill="#49c77e" stroke="white" stroke-width="1.2" d="M0 17 17 8l17 9-17 9z"/><path fill="#bded66" stroke="#16533a" stroke-width="1.4" d="M1 11 17 2l16 9-16 8.6z"/></svg><span><span class="wide">My AI Learning Journey</span><span class="narrow">Network to AI</span></span></a>
+<details id="toc"><summary><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg><span lang="th" class="th">สารบัญ</span><span lang="en" class="en">Contents</span></summary><div><a href="#routes"><b>01</b><span lang="th" class="th">จาก 0 Prefix ถึง 5 Routes</span><span lang="en" class="en">From zero prefixes to five routes</span></a><a href="#coffee"><b>02</b><span lang="th" class="th">ร้านกาแฟ 4 สาขากับ GPU 4 ตัว</span><span lang="en" class="en">Four coffee shops, four GPUs</span></a><a href="#path"><b>03</b><span lang="th" class="th">เลือกเครื่องแล้วลองไล่เส้นทาง</span><span lang="en" class="en">Pick two servers and trace the path</span></a><a href="#placement"><b>04</b><span lang="th" class="th">รอเครื่องใกล้กัน คุ้มไหม?</span><span lang="en" class="en">Is it worth waiting for closer servers?</span></a><a href="#dsx"><b>05</b><span lang="th" class="th">NVIDIA DSX เกี่ยวอะไรกับเรื่องนี้?</span><span lang="en" class="en">Where does NVIDIA DSX fit in?</span></a><a href="#proof"><b>06</b><span lang="th" class="th">ถ้าพรุ่งนี้มีคนบอกว่าเทรนช้า</span><span lang="en" class="en">If someone tells me training is slow</span></a><a href="#sources"><b>07</b><span lang="th" class="th">แหล่งอ้างอิงและแล็บต้นเรื่อง</span><span lang="en" class="en">Sources and original labs</span></a></div></details>
+<div class="switch" role="group" aria-label="ภาษา / Language"><button type="button" id="th" lang="th" aria-pressed="true" aria-label="ภาษาไทย">TH</button><button type="button" id="en" lang="en" aria-pressed="false" aria-label="English">EN</button></div>
+</div></nav>
+<header class="hero">
+<div class="kicker">AI NETWORKING <i></i> NVIDIA DSX <i></i> <time datetime="2027-01-01">01 JAN 2027</time></div>
+<h1><span lang="th" class="th">Ping ผ่านแล้ว <em>ทำไม GPU ยังต้องรอ?</em></span><span lang="en" class="en">Ping works. <em>Why are the GPUs still waiting?</em></span></h1>
+<p class="dek"><span lang="th" class="th">จาก Data Center สู่ AI Factory เมื่อคนทำ BGP ลองเลือกเครื่องให้ทีมเทรน AI</span><span lang="en" class="en">From a data center to an AI factory. A network engineer picks the servers for a training job.</span></p>
+
+<div class="by"><a href="https://sanonccie.github.io/AI-Learning-Journey/About-Sanon.html">Sanon Seetiensuk</a><span>By CCIE #30052</span></div>
+<img alt="An AI data hall transitioning into its digital twin. Concept illustration." src="assets/nvidia-dsx/cover.webp" width="1881" height="836" class="cover" fetchpriority="high">
+</header>
+<main><article>
+<section id="routes"><h2><span class="num" aria-hidden="true">01</span><span lang="th" class="th">จาก 0 Prefix ถึง 5 Routes</span><span lang="en" class="en">From zero prefixes to five routes</span></h2>
+<p class="lead"><span lang="th" class="th">วันที่ 2 กันยายน 2011 ผมได้หมายเลข CCIE #30052 ผ่านมา 15 ปีกว่า พอถึงวันสิ้นปี 2026 ผมก็กลับมานั่งพิมพ์คำสั่งบนสวิตช์อีกครั้ง หลังจากวางมือจากงานคอนฟิกไปตั้งแต่ปี 2017</span><span lang="en" class="en">I got my CCIE number, 30052, on September 2, 2011. More than 15 years later, on New Year’s Eve 2026, I was back at a switch prompt for the first time since 2017.</span></p>
+<p class=""><span lang="th" class="th">ผมถึงกับแซวตัวเองว่า “เสือเฒ่ากลับมาแล้วครับ” ลองดูหน้าจอ NVIDIA Air ตอนทำ <a href="https://sanonccie.github.io/AI-Learning-Journey/NVIDIA-Cumulus-Linux-Lab-3-BGP-VRF.html#s4" rel="noopener noreferrer" target="_blank">Lab 3</a> ครับ ผมพิมพ์ <code>show ip bgp summary</code> บน <code>spine01</code> เห็นเพื่อนบ้านสองตัวคุยกันมาเกินสองนาทีแล้ว ลองอ่านต่อไปทางขวาอีกช่องครับ</span><span lang="en" class="en">“The old tiger is back,” I joked. Take a look at my NVIDIA Air session in <a href="https://sanonccie.github.io/AI-Learning-Journey/NVIDIA-Cumulus-Linux-Lab-3-BGP-VRF.html#s4" rel="noopener noreferrer" target="_blank">Lab 3</a>. I ran <code>show ip bgp summary</code> on <code>spine01</code>. Both neighbors had been up for over two minutes. Now look one column to the right.</span></p>
+<figure class="shot"><button class="enlarge" type="button" aria-haspopup="dialog"><img src="assets/cumulus-lab3/02.webp" width="1060" height="163" alt="spine01, FRRouting. Both neighbors report zero prefixes received and sent."></button>
+    <figcaption><span lang="th" class="th">ภาพจริงจาก Lab 3 บน spine01 ทั้งสองแถวมีค่า State/PfxRcd เท่ากับ 0</span><span lang="en" class="en">My Lab 3 session on spine01. Both rows show 0 under State/PfxRcd.</span> <span class="zoom" aria-hidden="true">↗ <span lang="th" class="th">ขยายภาพ</span><span lang="en" class="en">Enlarge</span></span></figcaption></figure><p class=""><span lang="th" class="th">เลขศูนย์สองตัวนั้นบอกว่า BGP Session ขึ้นแล้ว แต่ Spine ยังไม่ได้รับเส้นทางจาก Leaf ทั้งสองตัว พอประกาศเครือข่ายแล้ว ผมกลับมาดูตาราง BGP อีกที คราวนี้เห็น 5 เส้นทาง ลองนับดูครับ แต่ละ Leaf ส่งมา 2 ส่วนอีก 1 เป็น Loopback ของ Spine เอง</span><span lang="en" class="en">Those two zeros meant the BGP sessions were established, but the spine had received no prefixes from either leaf. After I advertised the networks, I checked the BGP table again. Five routes. Two came from each leaf, and the fifth was the spine’s own loopback.</span></p>
+<figure class="shot"><button class="enlarge" type="button" aria-haspopup="dialog"><img src="assets/cumulus-lab3/03.webp" width="1060" height="343" alt="spine01 BGP table with two routes via swp1, two via swp2, and one local loopback."></button>
+    <figcaption><span lang="th" class="th">ภาพจริงหลังประกาศเครือข่าย ดูคอลัมน์ Next Hop แล้วจะนับได้ 2 + 2 + 1<sup><a href="#r1" aria-label="Ref. 1">[1]</a></sup></span><span lang="en" class="en">My BGP table after the advertisements. Follow the Next Hop column to get 2 + 2 + 1.<sup><a href="#r1" aria-label="Ref. 1">[1]</a></sup></span> <span class="zoom" aria-hidden="true">↗ <span lang="th" class="th">ขยายภาพ</span><span lang="en" class="en">Enlarge</span></span></figcaption></figure><p class=""><span lang="th" class="th">แล้วจะรู้ได้อย่างไรว่าแพ็กเก็ตวิ่งผ่าน Spine จริง? ผมลอง <a href="https://sanonccie.github.io/AI-Learning-Journey/NVIDIA-Cumulus-Linux-Lab-3-BGP-VRF.html#s8" rel="noopener noreferrer" target="_blank">traceroute จาก server01</a> ไปที่ <code>10.0.20.102</code> คราวนี้ hop ที่สองขึ้น <code>10.255.255.101</code> ซึ่งก็คือ <code>spine01</code> ตัวเดิมครับ</span><span lang="en" class="en">Did the traffic actually cross the spine? I ran <a href="https://sanonccie.github.io/AI-Learning-Journey/NVIDIA-Cumulus-Linux-Lab-3-BGP-VRF.html#s8" rel="noopener noreferrer" target="_blank">traceroute from server01</a> to <code>10.0.20.102</code>. There it was at the second hop, <code>10.255.255.101</code>, the address of <code>spine01</code>.</span></p>
+<p class=""><span lang="th" class="th">เวลา <strong>ping ผ่าน</strong> ผมรู้ว่าแพ็กเก็ตทดสอบไปถึงและมีคำตอบกลับมา แต่ถ้าให้ GPU หลายตัวแลกข้อมูลกันทุกครั้งที่ปรับโมเดล จะต้องรอกันกี่มิลลิวินาที? คำสั่ง ping เพียงอย่างเดียวตอบข้อนี้ไม่ได้<sup><a href="#r2" aria-label="Ref. 2">[2]</a></sup></span><span lang="en" class="en">A successful <strong>ping</strong> tells me my probe got a reply. How many milliseconds will the GPUs spend waiting for one another as they exchange data for a model update? Ping alone can’t tell me that.<sup><a href="#r2" aria-label="Ref. 2">[2]</a></sup></span></p>
+<p class=""><span lang="th" class="th">ตอนทำแล็บผมรู้ว่าเครื่องต้นทางกับปลายทางคือใคร หน้าที่ผมคือทำให้สองเครื่องนั้นคุยกันได้ พอมาอ่านเรื่อง NVIDIA DSX แพลตฟอร์มสำหรับออกแบบ จำลอง และดูแล AI Factory ผมลองถอยกลับไปหนึ่งขั้น<sup><a href="#r3" aria-label="Ref. 3">[3]</a></sup></span><span lang="en" class="en">In that lab I already knew the source and destination. My job was to get them talking. NVIDIA DSX, a platform for designing, simulating, and operating AI factories, got me thinking about an earlier decision.<sup><a href="#r3" aria-label="Ref. 3">[3]</a></sup></span></p>
+<blockquote><span lang="th" class="th">ถ้าเรายังไม่ได้เลือกปลายทางล่ะครับ? ในเมื่อมี GPU ว่างหลายเครื่อง เราจะเลือกคู่ไหนมาทำงานด้วยกันดี?</span><span lang="en" class="en">What if we haven’t picked the destination yet? If several servers have idle GPUs, which two should work together?</span></blockquote>
+</section><section id="coffee"><h2><span class="num" aria-hidden="true">02</span><span lang="th" class="th">ร้านกาแฟ 4 สาขากับ GPU 4 ตัว</span><span lang="en" class="en">Four coffee shops, four GPUs</span></h2>
+<p class=""><span lang="th" class="th">สมมติว่าผมมีร้านกาแฟ 4 สาขา ถ้าลูกค้าถามสาขา A ว่าเช้านี้ขายลาเต้ได้กี่แก้ว พนักงานเปิดเครื่องคิดเงินแล้วตอบได้เลย ต่อให้เน็ตที่สาขา D ล่ม สาขา A ก็ยังตอบได้ เพราะมีข้อมูลอยู่ที่ร้าน</span><span lang="en" class="en">Say I run four coffee shops. If I ask shop A how many lattes it sold this morning, the barista can check the local register. Shop D could be offline and A could still give me an answer.</span></p>
+<p class=""><span lang="th" class="th">ทีนี้ผมเปลี่ยนโจทย์นิดเดียวครับ ขอให้ทั้ง 4 สาขาขึ้นยอดรวมของทุกร้านบนจอของตัวเองเมื่อสิ้นสุดแต่ละรอบ ถ้าสาขา D ยังไม่ส่งตัวเลข อีกสามร้านก็ยังขึ้นยอดสุดท้ายไม่ได้</span><span lang="en" class="en">Now I want every shop to display the combined total at the end of each round. Until D contributes its number, none of the other three can display the final total.</span></p>
+<figure class="coffee"><div class="shoprow"><div><svg width="40" height="33" viewBox="0 0 50 41" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.1" aria-hidden="true"><path d="M7 18v19h36V18M4 14l5-10h32l5 10"/><path d="M4 14q0 8 7 4 4 4 9 0 5 4 10 0 5 4 9 0 7 4 7-4Z" fill="#d5edcb"/><path d="M14 37V25h9v12m6-12h8v6h-8zM2 37h46"/></svg><span><span lang="th" class="th">สาขา</span><span lang="en" class="en">Shop</span> A</span><b>2</b></div><div><svg width="40" height="33" viewBox="0 0 50 41" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.1" aria-hidden="true"><path d="M7 18v19h36V18M4 14l5-10h32l5 10"/><path d="M4 14q0 8 7 4 4 4 9 0 5 4 10 0 5 4 9 0 7 4 7-4Z" fill="#d5edcb"/><path d="M14 37V25h9v12m6-12h8v6h-8zM2 37h46"/></svg><span><span lang="th" class="th">สาขา</span><span lang="en" class="en">Shop</span> B</span><b>3</b></div><div><svg width="40" height="33" viewBox="0 0 50 41" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.1" aria-hidden="true"><path d="M7 18v19h36V18M4 14l5-10h32l5 10"/><path d="M4 14q0 8 7 4 4 4 9 0 5 4 10 0 5 4 9 0 7 4 7-4Z" fill="#d5edcb"/><path d="M14 37V25h9v12m6-12h8v6h-8zM2 37h46"/></svg><span><span lang="th" class="th">สาขา</span><span lang="en" class="en">Shop</span> C</span><b>5</b></div><div><svg width="40" height="33" viewBox="0 0 50 41" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.1" aria-hidden="true"><path d="M7 18v19h36V18M4 14l5-10h32l5 10"/><path d="M4 14q0 8 7 4 4 4 9 0 5 4 10 0 5 4 9 0 7 4 7-4Z" fill="#d5edcb"/><path d="M14 37V25h9v12m6-12h8v6h-8zM2 37h46"/></svg><span><span lang="th" class="th">สาขา</span><span lang="en" class="en">Shop</span> D</span><b>6</b></div></div><div class="sum"><b>2 + 3 + 5 + 6 = 16</b><span lang="th" class="th">รวมยอดแล้วส่งผลให้ทุกสาขา</span><span lang="en" class="en">Sum the counts and share the result</span></div><div class="outputs"><b>A <span>16</span></b><b>B <span>16</span></b><b>C <span>16</span></b><b>D <span>16</span></b></div><figcaption><span lang="th" class="th">ทุกสาขาเห็นยอดรวม 16 แก้ว ถ้าขาด D เรารู้เพียงยอดย่อย 10 แก้ว</span><span lang="en" class="en">All four shops get 16. Without D, we only know the subtotal of 10.</span></figcaption></figure><p class=""><span lang="th" class="th">การรวมค่าแล้วให้ทุกฝ่ายได้ผลเดียวกันแบบนี้เรียกว่า <strong>AllReduce</strong> ตัวอย่างนี้เราเลือกใช้การบวก ในงานจริงทำกับตัวเลขเป็นชุด และระบบมีหลายวิธีในการส่งต่อข้อมูลให้ได้ผลเดียวกัน<sup><a href="#r4" aria-label="Ref. 4">[4]</a></sup></span><span lang="en" class="en">That pattern is called <strong>AllReduce</strong>. We chose addition. Real implementations operate on arrays and can move the data in different ways to produce the same result for every participant.<sup><a href="#r4" aria-label="Ref. 4">[4]</a></sup></span></p>
+<p class=""><span lang="th" class="th">ลองแทนร้านแต่ละสาขาด้วย GPU หนึ่งตัว เวลาเทรนแบบแบ่งข้อมูล แต่ละตัวอ่านตัวอย่างคนละชุดแล้วคำนวณ <strong>gradient</strong> หรือค่าที่ช่วยบอกว่าจะปรับโมเดลไปทางไหน ใน PyTorch DistributedDataParallel แบบปกติ ทุกฝ่ายใช้ค่าเฉลี่ยร่วมกัน ถ้าแต่ละตัวมีน้ำหนักเท่ากันและได้ตัวเลขข้างบน ค่าเฉลี่ยก็คือ <strong>16 ÷ 4 = 4</strong></span><span lang="en" class="en">Replace each shop with a GPU. In data-parallel training, each GPU works on different examples and computes gradients that guide the model update. In a typical PyTorch DistributedDataParallel run, the workers use averaged gradients. With equally weighted contributions like the four numbers above, that gives each worker <strong>16 ÷ 4 = 4</strong>.</span></p>
+<p class=""><span lang="th" class="th">ระหว่างรอข้อมูลบางส่วน GPU อาจคำนวณส่วนอื่นต่อได้ แต่ถ้าถึงจังหวะที่ต้องใช้ผลรวมแล้วข้อมูลยังมาไม่ครบ งานก็ต้องรอ ส่วนที่รอจริงตรงนี้แหละครับที่ผมอยากวัด<sup><a href="#r5" aria-label="Ref. 5">[5]</a></sup></span><span lang="en" class="en">GPUs can do other work while some data is in flight. Once the next update needs a result that hasn’t arrived, the job has to wait. That exposed wait is what I want to measure.<sup><a href="#r5" aria-label="Ref. 5">[5]</a></sup></span></p>
+</section><section id="path"><h2><span class="num" aria-hidden="true">03</span><span lang="th" class="th">เลือกเครื่องแล้วลองไล่เส้นทาง</span><span lang="en" class="en">Pick two servers and trace the path</span></h2>
+<p class=""><span lang="th" class="th">ผมขอยืมโครงข่ายแบบ Leaf–Spine จากแล็บมาวาดเป็นตัวอย่างง่าย ๆ ครับ <strong>Leaf</strong> คือสวิตช์ที่ต่อกับเซิร์ฟเวอร์โดยตรง ส่วน <strong>Spine</strong> เชื่อม Leaf ทั้งสองตัวเข้าหากัน ในรูปนี้ไม่มีสายเชื่อม Leaf ถึงกันโดยตรง</span><span lang="en" class="en">I borrowed the leaf–spine layout from my lab and simplified it. A <strong>leaf</strong> is the switch a server plugs into. The <strong>spine</strong> connects the two leaves. In this drawing the leaves have no direct link.</span></p>
+<p class=""><span lang="th" class="th">สมมติว่าแต่ละเครื่องมี GPU 2 ตัว งานนี้ต้องใช้ 4 ตัว ผมเลือก A1 ไว้แล้ว เหลืออีกเครื่องเดียว ลองสลับระหว่าง B1 กับ A2 แล้วตามเส้นสีส้มดูครับ</span><span lang="en" class="en">Each of our four servers has two GPUs. The job needs four GPUs, so we need two servers. I’ve picked A1. Switch its partner between B1 and A2 and follow the orange line.</span></p>
+<figure class="experiment">
+<div class="figtitle"><span><span lang="th" class="th">แบบจำลอง</span><span lang="en" class="en">Illustration</span></span><b><span lang="th" class="th">หนึ่งงาน · 2 เครื่อง · 4 GPU</span><span lang="en" class="en">One job · 2 servers · 4 GPUs</span></b></div>
+<fieldset><legend class="sr"><span lang="th" class="th">เลือกเครื่องที่สอง</span><span lang="en" class="en">Choose the second server</span></legend>
+<input class="visradio" id="cross" type="radio" name="where" checked>
+<input class="visradio" id="same" type="radio" name="where">
+<div class="options"><label for="cross"><span lang="th" class="th">คนละ Leaf</span><span lang="en" class="en">Across leaves</span> <small>A1 + B1</small></label><label for="same"><span lang="th" class="th">Leaf เดียวกัน</span><span lang="en" class="en">Same leaf</span> <small>A1 + A2</small></label></div>
+<div class="paircharts"><div class="view far"><svg class="network" viewBox="0 0 624 328" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A1 → Leaf A → Spine → Leaf B → B1"><title>A1 → Leaf A → Spine → Leaf B → B1</title><g text-anchor="middle" font-size="25" font-weight="700" font-family="DM,Arial,sans-serif"><path d="M270 66 V78 Q270 88 260 88 H166 Q156 88 156 98 V114" stroke-width="6.5" stroke="#cb631d" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M354 66 V78 Q354 88 364 88 H458 Q468 88 468 98 V114" stroke-width="6.5" stroke="#cb631d" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M116 172 V190 Q116 200 106 200 H88 Q78 200 78 210 V228" stroke-width="6.5" stroke="#cb631d" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M196 172 V190 Q196 200 206 200 H224 Q234 200 234 210 V228" stroke-width="3" stroke="#cdd8d5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M428 172 V190 Q428 200 418 200 H400 Q390 200 390 210 V228" stroke-width="6.5" stroke="#cb631d" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M508 172 V190 Q508 200 518 200 H536 Q546 200 546 210 V228" stroke-width="3" stroke="#cdd8d5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><g><rect x="230" y="8" width="164" height="58" fill="#0c4137" rx="8" stroke="#609982" stroke-width="1.6"/>
+        <text x="309" y="39" fill="#ffffff">Spine</text>
+        <rect x="255" y="47" width="10" height="5" rx="1" fill="#609982"/><rect x="270" y="47" width="10" height="5" rx="1" fill="#609982"/><rect x="285" y="47" width="10" height="5" rx="1" fill="#609982"/><rect x="300" y="47" width="10" height="5" rx="1" fill="#609982"/><rect x="315" y="47" width="10" height="5" rx="1" fill="#609982"/><rect x="330" y="47" width="10" height="5" rx="1" fill="#609982"/><rect x="345" y="47" width="10" height="5" rx="1" fill="#609982"/><rect x="360" y="47" width="10" height="5" rx="1" fill="#609982"/><circle cx="378" cy="31" r="4.4" fill="#b6ef79"/></g><g><rect x="74" y="114" width="164" height="58" fill="#0c4137" rx="8" stroke="#609982" stroke-width="1.6"/>
+        <text x="153" y="145" fill="#ffffff">Leaf A</text>
+        <rect x="99" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="114" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="129" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="144" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="159" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="174" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="189" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="204" y="153" width="10" height="5" rx="1" fill="#609982"/><circle cx="222" cy="137" r="4.4" fill="#b6ef79"/></g><g><rect x="386" y="114" width="164" height="58" fill="#0c4137" rx="8" stroke="#609982" stroke-width="1.6"/>
+        <text x="465" y="145" fill="#ffffff">Leaf B</text>
+        <rect x="411" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="426" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="441" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="456" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="471" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="486" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="501" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="516" y="153" width="10" height="5" rx="1" fill="#609982"/><circle cx="534" cy="137" r="4.4" fill="#b6ef79"/></g><g><rect x="13" y="228" width="130" height="86" rx="9" stroke="#137452" stroke-width="2.3" fill="#e3f6e5"/><text x="78" y="260" fill="#113d33">A1</text><g fill="#1e7553"><rect x="44" y="274" width="26" height="23" rx="3"/><path d="M52 273v-4m10 0v4m-10 25v4m10 0v-4M44 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#1e7553" stroke-width="2.6"/><rect x="51" y="280" width="12" height="11" rx="1" fill="#e3f6e5"/></g><g fill="#1e7553"><rect x="86" y="274" width="26" height="23" rx="3"/><path d="M94 273v-4m10 0v4m-10 25v4m10 0v-4M86 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#1e7553" stroke-width="2.6"/><rect x="93" y="280" width="12" height="11" rx="1" fill="#e3f6e5"/></g></g><g><rect x="169" y="228" width="130" height="86" rx="9" stroke="#c4d2cc" stroke-width="2.3" fill="#f5f7f7"/><text x="234" y="260" fill="#516962">A2</text><g fill="#afbfba"><rect x="200" y="274" width="26" height="23" rx="3"/><path d="M208 273v-4m10 0v4m-10 25v4m10 0v-4M200 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#afbfba" stroke-width="2.6"/><rect x="207" y="280" width="12" height="11" rx="1" fill="#f5f7f7"/></g><g fill="#afbfba"><rect x="242" y="274" width="26" height="23" rx="3"/><path d="M250 273v-4m10 0v4m-10 25v4m10 0v-4M242 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#afbfba" stroke-width="2.6"/><rect x="249" y="280" width="12" height="11" rx="1" fill="#f5f7f7"/></g></g><g><rect x="325" y="228" width="130" height="86" rx="9" stroke="#137452" stroke-width="2.3" fill="#e3f6e5"/><text x="390" y="260" fill="#113d33">B1</text><g fill="#1e7553"><rect x="356" y="274" width="26" height="23" rx="3"/><path d="M364 273v-4m10 0v4m-10 25v4m10 0v-4M356 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#1e7553" stroke-width="2.6"/><rect x="363" y="280" width="12" height="11" rx="1" fill="#e3f6e5"/></g><g fill="#1e7553"><rect x="398" y="274" width="26" height="23" rx="3"/><path d="M406 273v-4m10 0v4m-10 25v4m10 0v-4M398 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#1e7553" stroke-width="2.6"/><rect x="405" y="280" width="12" height="11" rx="1" fill="#e3f6e5"/></g></g><g><rect x="481" y="228" width="130" height="86" rx="9" stroke="#c4d2cc" stroke-width="2.3" fill="#f5f7f7"/><text x="546" y="260" fill="#516962">B2</text><g fill="#afbfba"><rect x="512" y="274" width="26" height="23" rx="3"/><path d="M520 273v-4m10 0v4m-10 25v4m10 0v-4M512 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#afbfba" stroke-width="2.6"/><rect x="519" y="280" width="12" height="11" rx="1" fill="#f5f7f7"/></g><g fill="#afbfba"><rect x="554" y="274" width="26" height="23" rx="3"/><path d="M562 273v-4m10 0v4m-10 25v4m10 0v-4M554 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#afbfba" stroke-width="2.6"/><rect x="561" y="280" width="12" height="11" rx="1" fill="#f5f7f7"/></g></g></g></svg><div class="pathline"><strong>A1 → Leaf A → Spine → Leaf B → B1</strong><b><span lang="th" class="th">ผ่านสวิตช์ 3 ตัว</span><span lang="en" class="en">3 switches</span></b></div><div class="routeinfo"><span lang="th" class="th">A1 กับ B1 อยู่คนละ Leaf ข้อมูลระหว่างสองเครื่องต้องขึ้นไปที่ Spine แล้วลงอีกฝั่ง</span><span lang="en" class="en">A1 and B1 sit under different leaves. Their traffic has to go up to the spine and down the other side.</span></div></div><div class="view near"><svg class="network" viewBox="0 0 624 328" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A1 → Leaf A → A2"><title>A1 → Leaf A → A2</title><g text-anchor="middle" font-size="25" font-weight="700" font-family="DM,Arial,sans-serif"><path d="M270 66 V78 Q270 88 260 88 H166 Q156 88 156 98 V114" stroke-width="3" stroke="#cdd8d5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M354 66 V78 Q354 88 364 88 H458 Q468 88 468 98 V114" stroke-width="3" stroke="#cdd8d5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M116 172 V190 Q116 200 106 200 H88 Q78 200 78 210 V228" stroke-width="6.5" stroke="#cb631d" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M196 172 V190 Q196 200 206 200 H224 Q234 200 234 210 V228" stroke-width="6.5" stroke="#cb631d" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M428 172 V190 Q428 200 418 200 H400 Q390 200 390 210 V228" stroke-width="3" stroke="#cdd8d5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M508 172 V190 Q508 200 518 200 H536 Q546 200 546 210 V228" stroke-width="3" stroke="#cdd8d5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><g><rect x="230" y="8" width="164" height="58" fill="#eef2f1" rx="8" stroke="#a3b4ae" stroke-width="1.6"/>
+        <text x="309" y="39" fill="#586d68">Spine</text>
+        <rect x="255" y="47" width="10" height="5" rx="1" fill="#a3b4ae"/><rect x="270" y="47" width="10" height="5" rx="1" fill="#a3b4ae"/><rect x="285" y="47" width="10" height="5" rx="1" fill="#a3b4ae"/><rect x="300" y="47" width="10" height="5" rx="1" fill="#a3b4ae"/><rect x="315" y="47" width="10" height="5" rx="1" fill="#a3b4ae"/><rect x="330" y="47" width="10" height="5" rx="1" fill="#a3b4ae"/><rect x="345" y="47" width="10" height="5" rx="1" fill="#a3b4ae"/><rect x="360" y="47" width="10" height="5" rx="1" fill="#a3b4ae"/><circle cx="378" cy="31" r="4.4" fill="#8ba39a"/></g><g><rect x="74" y="114" width="164" height="58" fill="#0c4137" rx="8" stroke="#609982" stroke-width="1.6"/>
+        <text x="153" y="145" fill="#ffffff">Leaf A</text>
+        <rect x="99" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="114" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="129" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="144" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="159" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="174" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="189" y="153" width="10" height="5" rx="1" fill="#609982"/><rect x="204" y="153" width="10" height="5" rx="1" fill="#609982"/><circle cx="222" cy="137" r="4.4" fill="#b6ef79"/></g><g><rect x="386" y="114" width="164" height="58" fill="#eef2f1" rx="8" stroke="#a3b4ae" stroke-width="1.6"/>
+        <text x="465" y="145" fill="#586d68">Leaf B</text>
+        <rect x="411" y="153" width="10" height="5" rx="1" fill="#a3b4ae"/><rect x="426" y="153" width="10" height="5" rx="1" fill="#a3b4ae"/><rect x="441" y="153" width="10" height="5" rx="1" fill="#a3b4ae"/><rect x="456" y="153" width="10" height="5" rx="1" fill="#a3b4ae"/><rect x="471" y="153" width="10" height="5" rx="1" fill="#a3b4ae"/><rect x="486" y="153" width="10" height="5" rx="1" fill="#a3b4ae"/><rect x="501" y="153" width="10" height="5" rx="1" fill="#a3b4ae"/><rect x="516" y="153" width="10" height="5" rx="1" fill="#a3b4ae"/><circle cx="534" cy="137" r="4.4" fill="#8ba39a"/></g><g><rect x="13" y="228" width="130" height="86" rx="9" stroke="#137452" stroke-width="2.3" fill="#e3f6e5"/><text x="78" y="260" fill="#113d33">A1</text><g fill="#1e7553"><rect x="44" y="274" width="26" height="23" rx="3"/><path d="M52 273v-4m10 0v4m-10 25v4m10 0v-4M44 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#1e7553" stroke-width="2.6"/><rect x="51" y="280" width="12" height="11" rx="1" fill="#e3f6e5"/></g><g fill="#1e7553"><rect x="86" y="274" width="26" height="23" rx="3"/><path d="M94 273v-4m10 0v4m-10 25v4m10 0v-4M86 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#1e7553" stroke-width="2.6"/><rect x="93" y="280" width="12" height="11" rx="1" fill="#e3f6e5"/></g></g><g><rect x="169" y="228" width="130" height="86" rx="9" stroke="#137452" stroke-width="2.3" fill="#e3f6e5"/><text x="234" y="260" fill="#113d33">A2</text><g fill="#1e7553"><rect x="200" y="274" width="26" height="23" rx="3"/><path d="M208 273v-4m10 0v4m-10 25v4m10 0v-4M200 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#1e7553" stroke-width="2.6"/><rect x="207" y="280" width="12" height="11" rx="1" fill="#e3f6e5"/></g><g fill="#1e7553"><rect x="242" y="274" width="26" height="23" rx="3"/><path d="M250 273v-4m10 0v4m-10 25v4m10 0v-4M242 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#1e7553" stroke-width="2.6"/><rect x="249" y="280" width="12" height="11" rx="1" fill="#e3f6e5"/></g></g><g><rect x="325" y="228" width="130" height="86" rx="9" stroke="#c4d2cc" stroke-width="2.3" fill="#f5f7f7"/><text x="390" y="260" fill="#516962">B1</text><g fill="#afbfba"><rect x="356" y="274" width="26" height="23" rx="3"/><path d="M364 273v-4m10 0v4m-10 25v4m10 0v-4M356 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#afbfba" stroke-width="2.6"/><rect x="363" y="280" width="12" height="11" rx="1" fill="#f5f7f7"/></g><g fill="#afbfba"><rect x="398" y="274" width="26" height="23" rx="3"/><path d="M406 273v-4m10 0v4m-10 25v4m10 0v-4M398 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#afbfba" stroke-width="2.6"/><rect x="405" y="280" width="12" height="11" rx="1" fill="#f5f7f7"/></g></g><g><rect x="481" y="228" width="130" height="86" rx="9" stroke="#c4d2cc" stroke-width="2.3" fill="#f5f7f7"/><text x="546" y="260" fill="#516962">B2</text><g fill="#afbfba"><rect x="512" y="274" width="26" height="23" rx="3"/><path d="M520 273v-4m10 0v4m-10 25v4m10 0v-4M512 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#afbfba" stroke-width="2.6"/><rect x="519" y="280" width="12" height="11" rx="1" fill="#f5f7f7"/></g><g fill="#afbfba"><rect x="554" y="274" width="26" height="23" rx="3"/><path d="M562 273v-4m10 0v4m-10 25v4m10 0v-4M554 281h-4m0 9h4m26 0h4m0-9h-4" fill="none" stroke="#afbfba" stroke-width="2.6"/><rect x="561" y="280" width="12" height="11" rx="1" fill="#f5f7f7"/></g></g></g></svg><div class="pathline"><strong>A1 → Leaf A → A2</strong><b><span lang="th" class="th">ผ่านสวิตช์ 1 ตัว</span><span lang="en" class="en">1 switch</span></b></div><div class="routeinfo"><span lang="th" class="th">A1 กับ A2 ต่อเข้า Leaf A ทั้งคู่ สวิตช์ตัวนี้ส่งข้อมูลระหว่างสองเครื่องได้โดยตรง</span><span lang="en" class="en">A1 and A2 both connect to Leaf A. Their traffic can stay on that switch.</span></div></div></div>
+</fieldset>
+<figcaption><span lang="th" class="th">สีเขียวคืออุปกรณ์ที่ใช้ เส้นสีส้มคือทางที่ข้อมูลวิ่งระหว่างสองเครื่อง สัญลักษณ์ชิปแต่ละอันแทน GPU 1 ตัว</span><span lang="en" class="en">Green marks the devices in use. Orange traces the inter-server path. Each chip icon represents one GPU.</span></figcaption>
+</figure><p class=""><span lang="th" class="th">เปลี่ยนแค่เครื่องที่รับงาน จากผ่านสวิตช์ 3 ตัวก็เหลือ 1 ตัว ทั้งที่ไม่ได้แก้ BGP สักบรรทัด ตัวเลขนี้นับสวิตช์ในภาพ จำนวน hop ที่เห็นจาก <code>traceroute</code> อาจต่างออกไป อย่างที่ผมเจอใน <a href="https://sanonccie.github.io/AI-Learning-Journey/NVIDIA-Cumulus-Linux-Labs-1-2-Year-End-2026.html#s7" rel="noopener noreferrer" target="_blank">Lab 2</a> ครับ</span><span lang="en" class="en">Changing just the second server takes the path from three switches to one. I didn’t touch BGP. These are physical switches in the drawing. The hops visible in <code>traceroute</code> can tell a different story, as I saw in <a href="https://sanonccie.github.io/AI-Learning-Journey/NVIDIA-Cumulus-Linux-Labs-1-2-Year-End-2026.html#s7" rel="noopener noreferrer" target="_blank">Lab 2</a>.</span></p>
+<aside class="note"><span lang="th" class="th"><strong>แล้วจะเร็วขึ้นสามเท่าไหม?</strong> ผมยังตอบไม่ได้ครับ สิ่งที่รู้คือคู่นี้ไม่ต้องใช้ลิงก์ขึ้น Spine ถ้าลิงก์เดิมมีแบนด์วิดท์เหลือเฟือ หรือ GPU ใช้เวลาเกือบทั้งหมดไปกับการคำนวณ เวลาเทรนก็อาจแทบเท่าเดิม</span><span lang="en" class="en"><strong>Does that make training three times faster?</strong> We can’t tell from the diagram. What we know is that this pair can avoid the spine uplinks. If those links had plenty of capacity or the job spent most of its time computing, training time could barely change.</span></aside><h3><span lang="th" class="th">ใครเป็นคนเลือกเครื่อง?</span><span lang="en" class="en">Who picks the servers?</span></h3><p class=""><span lang="th" class="th">BGP ช่วยให้เราเรียนรู้เส้นทางไปยังปลายทาง ถ้ามีทางต้นทุนเท่ากันหลายทาง ระบบส่งต่ออาจใช้ ECMP กระจายทราฟฟิก ส่วนหน้าที่เลือกว่างานจะไปอยู่บน A2 หรือ B1 เป็นของ <strong>Scheduler</strong> ซึ่งเป็นซอฟต์แวร์จัดสรรงานให้เครื่องที่พร้อม<sup><a href="#r6" aria-label="Ref. 6">[6]</a></sup></span><span lang="en" class="en">BGP helps us learn routes to a destination. Where several equal-cost paths exist, the forwarding system can use ECMP to spread traffic. A different piece of software, the <strong>scheduler</strong>, decides whether the job gets A2 or B1.<sup><a href="#r6" aria-label="Ref. 6">[6]</a></sup></span></p>
+<p class=""><span lang="th" class="th">ในชุดเครื่องมือของ NVIDIA มี <strong>Topograph</strong> ที่อ่านข้อมูลการเชื่อมต่อแล้วส่งให้ระบบจัดคิวใช้ เช่น ติดป้ายบน Kubernetes ว่า A1 กับ A2 อยู่ใต้ Leaf เดียวกัน จากนั้น KAI Scheduler ใช้ป้ายนี้ประกอบการจัดกลุ่มได้ ส่วน Slurm ก็รับข้อมูลโครงข่ายในรูปแบบที่ตัวเองใช้ได้เช่นกัน<sup><a href="#r7" aria-label="Ref. 7">[7]</a></sup></span><span lang="en" class="en">NVIDIA <strong>Topograph</strong> translates connectivity information into a form schedulers can use. In Kubernetes, for instance, A1 and A2 can carry the same leaf label. KAI Scheduler can use it to group workers. Topograph can also generate topology configuration for Slurm.<sup><a href="#r7" aria-label="Ref. 7">[7]</a></sup></span></p>
+</section><section id="placement"><h2><span class="num" aria-hidden="true">04</span><span lang="th" class="th">รอเครื่องใกล้กัน คุ้มไหม?</span><span lang="en" class="en">Is it worth waiting for closer servers?</span></h2>
+<p class=""><span lang="th" class="th">คราวนี้สมมติว่า A2 ยังติดงานคนอื่น ส่วน B1 ว่างพอดี ผมมีทางเลือกสองทาง เริ่มข้าม Leaf ตอนนี้แล้วรัน 50 นาที หรือรอ A2 เพื่อรันให้จบใน 42 นาที ถ้าเป็นคุณจะเลือกแบบไหนครับ?</span><span lang="en" class="en">Now A2 is busy and B1 is free. I can start across leaves and run for 50 minutes, or wait for A2 and run for 42. Which one would you pick?</span></p>
+<figure class="queue">
+<div class="figtitle"><span><span lang="th" class="th">ตัวเลขสมมติ</span><span lang="en" class="en">Illustration</span></span><b><span lang="th" class="th">เวลาตั้งแต่ส่งงานจนเสร็จ</span><span lang="en" class="en">Time from submission to completion</span></b></div>
+<div class="queuecontrol"><label for="wait"><span lang="th" class="th">รอ A2 อีกกี่นาที?</span><span lang="en" class="en">How long until A2 is free?</span></label><output id="minutes" for="wait">12 <span lang="th" class="th">นาที</span><span lang="en" class="en">min</span></output></div>
+<input id="wait" type="range" min="0" max="20" step="1" value="12">
+<div class="scale"><span>0</span><span>10</span><span>20</span></div>
+<div class="tracklabel"><b>A1 + B1 · <span lang="th" class="th">เริ่มทันที</span><span lang="en" class="en">Start now</span></b><strong>50 <span lang="th" class="th">นาที</span><span lang="en" class="en">min</span></strong></div>
+<div class="track" aria-hidden="true"><div class="runtime" style="width:80.64516%">50</div></div>
+<div class="tracklabel"><b>A1 + A2 · <span lang="th" class="th">รอคิว</span><span lang="en" class="en">Wait</span></b><strong><span id="total">54</span> <span lang="th" class="th">นาที</span><span lang="en" class="en">min</span></strong></div>
+<div class="track" aria-hidden="true"><div id="delay" style="width:19.35484%">12</div><div class="runtime" style="width:67.74194%">42</div></div>
+<div class="key"><span><span lang="th" class="th">เวลารอคิว</span><span lang="en" class="en">Queue time</span></span><span><span lang="th" class="th">เวลารันงาน</span><span lang="en" class="en">Run time</span></span></div>
+<div class="result" role="status" aria-live="polite"><span class="th" lang="th" id="resTh">รอ 12 + รัน 42 = 54 นาที เริ่มด้วย B1 จะเสร็จก่อน 4 นาที</span><span class="en" lang="en" id="resEn">12 + 42 = 54 minutes. Starting with B1 finishes 4 minutes earlier.</span></div>
+<figcaption><span lang="th" class="th">ลองเลื่อนจาก 12 ลงมาที่ 8 แล้วเลื่อนต่อไปที่ 5 นาที ตัวเลขทั้งหมดตั้งขึ้นเพื่ออธิบายการตัดสินใจ</span><span lang="en" class="en">Move the slider from 12 to 8, then to 5 minutes. All times are hypothetical and illustrate the decision.</span><br><a href="assets/nvidia-dsx/gpu-placement-th.png" target="_blank" rel="noopener"><span class="th" lang="th">ดูภาพสรุปเส้นทางและเวลารอทั้งสองแบบ ↗</span><span class="en" lang="en">View both paths and wait times side by side (Thai) ↗</span></a></figcaption>
+</figure><p class=""><span lang="th" class="th">ส่วนต่างของเวลารันคือ 50 − 42 = <strong>8 นาที</strong> ถ้ารอ 8 นาทีพอดี ทั้งคู่จะเสร็จพร้อมกัน ถ้ารอแค่ 5 นาที เราใช้เวลารวม 47 นาที ประหยัดได้ 3 นาที แต่ถ้ารอถึง 12 นาที ผมเลือกเริ่มเลยครับ</span><span lang="en" class="en">The difference in run time is 50 − 42 = <strong>8 minutes</strong>. At an eight-minute wait, both options finish together. A five-minute wait gives a total of 47 minutes and saves three. If the wait is 12 minutes, I’d start right away.</span></p>
+<p class=""><span lang="th" class="th">นี่คือเหตุผลที่ผมชอบคำว่า <strong>preferred</strong> ในการตั้งนโยบายจัดคิว ถ้าเครื่องใกล้กันว่างก็ให้เลือกก่อน ส่วน <strong>required</strong> คือเงื่อนไขบังคับ ถ้าจัดตามนั้นไม่ได้ งานก็อาจต้องรอ ตัวเลข 8 นาทีเป็นจุดตัดในโจทย์นี้เท่านั้น ระบบจะใช้กติกาอะไรขึ้นอยู่กับนโยบายที่เราตั้ง<sup><a href="#r7" aria-label="Ref. 7">[7]</a></sup></span><span lang="en" class="en">That’s why I pay attention to the difference between a <strong>preferred</strong> placement and a <strong>required</strong> one. A preference favors nearby machines when feasible. A requirement can hold the job in the queue. Eight minutes is the break-even point in this example alone. The scheduler follows the policy we configure.<sup><a href="#r7" aria-label="Ref. 7">[7]</a></sup></span></p>
+<h3><span lang="th" class="th">แล้วถ้าขยายเป็น 1,024 GPU ล่ะ?</span><span lang="en" class="en">What about 1,024 GPUs?</span></h3><p class=""><span lang="th" class="th">สมมติว่ามี 128 เครื่อง เครื่องละ 8 GPU งานขอ 64 GPU แบบใช้เต็มเครื่อง ผมต้องหาให้ได้ 8 เครื่อง ถ้าขยายรูปเดิมแล้วเหลือเครื่องว่างฝั่งละ 4 เครื่อง ผมมี GPU ครบแต่ต้องข้าม Leaf อยู่ดี ก่อนเลือกผมจะดูด้วยว่าตัวไหนเชื่อมกันผ่าน NVLink และการ์ดเครือข่ายแต่ละใบต่อไปทางไหน เพราะคลัสเตอร์จริงอาจมีหลายเส้นทางต่อเครื่อง<sup><a href="#r8" aria-label="Ref. 8">[8]</a></sup></span><span lang="en" class="en">Assume 128 servers with eight GPUs each. A 64-GPU job using whole servers needs eight machines. Scale up our drawing and put four free machines on each side. We have enough GPUs, but we still need both leaves. I’d also check which GPUs share NVLink connectivity and where each network adapter connects. A real server can have several paths into the fabric.<sup><a href="#r8" aria-label="Ref. 8">[8]</a></sup></span></p>
+</section><section id="dsx"><h2><span class="num" aria-hidden="true">05</span><span lang="th" class="th">NVIDIA DSX เกี่ยวอะไรกับเรื่องนี้?</span><span lang="en" class="en">Where does NVIDIA DSX fit in?</span></h2>
+<p class=""><span lang="th" class="th">ตอนนี้เราหาเครื่องว่างเจอแล้ว แต่ถ้าตู้ที่จะใช้รับโหลดเพิ่มได้อีกแค่ 6 กิโลวัตต์ แล้วงานใหม่คาดว่าจะกินไฟเพิ่ม 8 กิโลวัตต์ล่ะครับ? ต่อให้สายครบ เส้นทางถูก และ GPU ว่าง ผมก็ยังต้องหาทางจัดโหลดใหม่ให้เหลือกำลังไฟพอ หรือย้ายงานไปตู้ที่พร้อมกว่า</span><span lang="en" class="en">We’ve found free servers. Now suppose their rack has 6 kW of headroom and the new job is expected to draw another 8 kW. The cables are in place, the routes work, and the GPUs are free. I still need to free up power or find another rack.</span></p>
+<p class=""><span lang="th" class="th">ตรงนี้เองที่ผมเข้าใจคำว่า <strong>AI Factory</strong> ของ NVIDIA ชัดขึ้น เวลาวางแผนเปิดบริการ เราต้องคิดพร้อมกันทั้งไฟฟ้า ระบบระบายความร้อน เครื่องประมวลผล เครือข่าย และซอฟต์แวร์จัดงาน <strong>DSX</strong> คือแพลตฟอร์มที่รวมแบบอ้างอิง เครื่องมือจำลอง และซอฟต์แวร์สำหรับออกแบบและดูแลระบบเหล่านี้<sup><a href="#r3" aria-label="Ref. 3">[3]</a><a href="#r9" aria-label="Ref. 9">[9]</a></sup></span><span lang="en" class="en">That’s where NVIDIA’s term <strong>AI factory</strong> clicked for me. Power, cooling, compute, networking, and workload management all affect what we can put into service. <strong>DSX</strong> brings together reference designs, simulation tools, and software for designing and operating that infrastructure.<sup><a href="#r3" aria-label="Ref. 3">[3]</a><a href="#r9" aria-label="Ref. 9">[9]</a></sup></span></p>
+<figure class="midphoto"><img src="assets/nvidia-dsx/fabric.webp" width="1858" height="846" alt="Concept illustration of fiber patch cables and liquid-cooled server racks." loading="lazy"><figcaption><span lang="th" class="th">จากพอร์ตบนสวิตช์ไปถึงท่อน้ำหล่อเย็น ทุกส่วนมีผลต่อจำนวนเครื่องที่เปิดใช้งานได้จริง · ภาพประกอบแนวคิด</span><span lang="en" class="en">From switch ports to cooling pipes, each part affects how much capacity can come online. Concept illustration.</span></figcaption></figure><h3><span lang="th" class="th">มองจากงานสองแบบในศูนย์ข้อมูลเดียวกัน</span><span lang="en" class="en">Two workloads in the same data center</span></h3><div class="compare"><table><thead><tr><th scope="col"><span lang="th" class="th">คำถาม</span><span lang="en" class="en">Question</span></th><th scope="col"><span lang="th" class="th">เว็บเช็กคำสั่งซื้อ</span><span lang="en" class="en">Order lookup</span></th><th scope="col"><span lang="th" class="th">เทรน AI แบบแบ่งข้อมูล</span><span lang="en" class="en">Data-parallel training</span></th></tr></thead><tbody><tr><th scope="row"><span lang="th" class="th">งานที่รับเข้ามา</span><span lang="en" class="en">Unit of work</span></th><td><span lang="th" class="th">ลูกค้าแต่ละคนเปิดดูรายการสั่งซื้อของตัวเอง</span><span lang="en" class="en">Each customer looks up an order.</span></td><td><span lang="th" class="th">ทีมเดียวกันใช้หลาย GPU เทรนโมเดลร่วมกัน</span><span lang="en" class="en">Many GPUs train one model together.</span></td></tr><tr><th scope="row"><span lang="th" class="th">ถ้าเครื่องหนึ่งช้า</span><span lang="en" class="en">One slow machine</span></th><td><span lang="th" class="th">คำขออื่นที่ไม่พึ่งเครื่องนั้นยังตอบได้</span><span lang="en" class="en">Independent requests on other servers can finish.</span></td><td><span lang="th" class="th">การอัปเดตที่ต้องใช้ผลจากทุกเครื่องอาจล่าช้า</span><span lang="en" class="en">An update that needs every contribution can stall.</span></td></tr><tr><th scope="row"><span lang="th" class="th">เลือกเครื่องจากอะไร</span><span lang="en" class="en">Placement</span></th><td><span lang="th" class="th">เครื่องที่พร้อมรับคำขอและเข้าถึงข้อมูลได้</span><span lang="en" class="en">Available capacity and access to the data.</span></td><td><span lang="th" class="th">ดูเพิ่มว่า GPU กลุ่มไหนต้องส่งข้อมูลหากันบ่อย</span><span lang="en" class="en">Also consider which GPUs exchange data frequently.</span></td></tr><tr><th scope="row"><span lang="th" class="th">ดูว่าเร็วแค่ไหน</span><span lang="en" class="en">What to measure</span></th><td><span lang="th" class="th">เวลาตอบสนองและจำนวนคำขอต่อวินาที</span><span lang="en" class="en">Response time and requests per second.</span></td><td><span lang="th" class="th">เวลาต่อรอบเทรนและจำนวนตัวอย่างต่อวินาที</span><span lang="en" class="en">Time per training step and samples per second.</span></td></tr></tbody></table></div><p class=""><span lang="th" class="th">ศูนย์ข้อมูลทั่วไปก็มีงานที่ต้องรอกัน เช่น ฐานข้อมูลแบบกระจาย และงาน AI บางงานก็แยกกันรันได้ คำถามที่ผมใช้แยกสองกรณีนี้คือ <strong>งานชิ้นนี้ต้องรอผลจากใครบ้างก่อนจะไปต่อได้?</strong></span><span lang="en" class="en">Conventional data centers also run tightly coupled systems, including distributed databases. Some AI jobs can run independently. The useful question is <strong>whose result does this work depend on before it can continue?</strong></span></p>
+<h3><span lang="th" class="th">ลองเดินจากแล็บไปถึงวันที่เปิดระบบจริง</span><span lang="en" class="en">From the lab to a running facility</span></h3><dl class="dsx"><div><dt><strong lang="en">DSX Sim</strong><span lang="th" class="th">ก่อนของมาถึง</span><span lang="en" class="en">Before delivery</span></dt><dd><span lang="th" class="th">ผมใช้ <strong>DSX Air</strong> ซึ่งเดิมชื่อ NVIDIA Air ลองคอนฟิกเครือข่ายและทดสอบระบบอัตโนมัติในแบบจำลอง ส่วน <strong>Omniverse DSX Blueprint</strong> ช่วยสร้าง Digital Twin หรือแบบจำลองเสมือนของสถานที่จริง เพื่อศึกษาผังตู้ ระบบไฟและการระบายความร้อน</span><span lang="en" class="en">I can use <strong>DSX Air</strong>, formerly NVIDIA Air, to test network configurations and automation in a logical model. The <strong>Omniverse DSX Blueprint</strong> helps teams build a digital twin of the facility to study rack layout, power, and cooling.</span><sup><a href="#r9" aria-label="Ref. 9">[9]</a><a href="#r10" aria-label="Ref. 10">[10]</a><a href="#r11" aria-label="Ref. 11">[11]</a></sup></dd></div><div><dt><strong lang="en">DSX OS</strong><span lang="th" class="th">เมื่อต้องเปิดให้ใช้</span><span lang="en" class="en">When service starts</span></dt><dd><span lang="th" class="th">ทีมต้องเตรียมเครื่อง จัดงานลง GPU และตรวจสุขภาพของคลัสเตอร์ Topograph กับ KAI Scheduler ที่เพิ่งคุยกันเป็นตัวอย่างของซอฟต์แวร์ในกลุ่มนี้</span><span lang="en" class="en">Teams provision servers, schedule jobs on GPUs, and monitor cluster health. Topograph and KAI Scheduler are examples of software in this group.</span><sup><a href="#r9" aria-label="Ref. 9">[9]</a></sup></dd></div><div><dt><strong lang="en">DSX Exchange</strong><span lang="th" class="th">เมื่อระบบอาคารส่งสัญญาณ</span><span lang="en" class="en">When the facility sends an update</span></dt><dd><span lang="th" class="th">ถ้าระบบอาคารรายงานว่าความสามารถในการระบายความร้อนเปลี่ยนไป Exchange เป็นช่องทางส่งข้อมูลนั้นให้ระบบฝั่ง IT นำไปประกอบการตัดสินใจ</span><span lang="en" class="en">If the building reports a change in cooling capacity, Exchange can carry that signal to IT systems that use it to make operating decisions.</span><sup><a href="#r9" aria-label="Ref. 9">[9]</a></sup></dd></div><div><dt><strong lang="en">MaxLPS / Flex</strong><span lang="th" class="th">เมื่อกำลังไฟมีจำกัด</span><span lang="en" class="en">When power is constrained</span></dt><dd><span lang="th" class="th"><strong>DSX MaxLPS</strong> ช่วยบริหารการใช้ไฟภายในกรอบที่มีอยู่ ส่วน <strong>DSX Flex</strong> ช่วยประสานการปรับโหลดตามสัญญาณจากโครงข่ายไฟฟ้า เช่น คำขอให้ลดการใช้ไฟช่วงพีก</span><span lang="en" class="en"><strong>DSX MaxLPS</strong> helps manage power within a facility’s budget. <strong>DSX Flex</strong> helps coordinate changes in load in response to grid signals, such as a request to reduce demand at peak times.</span><sup><a href="#r3" aria-label="Ref. 3">[3]</a><a href="#r9" aria-label="Ref. 9">[9]</a></sup></dd></div></dl><h3><span lang="th" class="th">ไฟ 1 หน่วย ใช้สร้างได้กี่โทเคน?</span><span lang="en" class="en">How many tokens can one kilowatt-hour buy?</span></h3><p class=""><span lang="th" class="th">เวลาเปิดให้คนใช้โมเดลตอบคำถาม หรือที่เรียกว่า <strong>Inference</strong> ผมจะลองนับว่าไฟ 1 หน่วยให้ผลลัพธ์เท่าไร สมมติว่าเราทดสอบสองรอบ แต่ละรอบใช้คำถามชุดเดิมวนซ้ำจนใช้ไฟครบ 10 kWh ใช้โมเดลและตัวแบ่งโทเคนเดียวกัน คุมคุณภาพคำตอบและเวลาตอบให้อยู่ในเกณฑ์เดียวกัน แล้ววัดไฟที่ขอบเขตเดียวกันทั้งสองรอบ</span><span lang="en" class="en">Once the model answers user requests, we’re doing <strong>inference</strong>. I’d ask how much useful output one kilowatt-hour buys. Suppose we repeat the same set of prompts until we reach 10 kWh in each run. We hold the model, tokenizer, quality threshold, response-time target, and energy measurement boundary constant.</span></p>
+<div class="energy"><div><span><span lang="th" class="th">รอบแรก</span><span lang="en" class="en">Run A</span></span><b>1,000,000 ÷ 10 kWh</b><strong>100,000 tokens/kWh</strong></div><div><span><span lang="th" class="th">รอบสอง</span><span lang="en" class="en">Run B</span></span><b>1,200,000 ÷ 10 kWh</b><strong>120,000 tokens/kWh</strong></div></div><p class=""><span lang="th" class="th">รอบสองได้โทเคนขาออกต่อหน่วยไฟเพิ่ม <strong>20%</strong> โทเคนคือชิ้นข้อความที่โมเดลสร้างขึ้น อาจเป็นส่วนหนึ่งของคำก็ได้ ตัวเลขนี้สมมติขึ้นเพื่อให้เห็นวิธีคิด ถ้าจะตอบว่าต้นทุนต่อโทเคนลดลงเท่าไร ยังต้องรวมค่าเครื่องและค่าเดินระบบด้วย<sup><a href="#r3" aria-label="Ref. 3">[3]</a><a href="#r12" aria-label="Ref. 12">[12]</a></sup></span><span lang="en" class="en">Run B produces <strong>20% more output tokens per kWh</strong>. A token is a chunk of text and can be part of a word. This is illustrative arithmetic. To calculate total cost per token, I’d also need hardware and operating costs.<sup><a href="#r3" aria-label="Ref. 3">[3]</a><a href="#r12" aria-label="Ref. 12">[12]</a></sup></span></p>
+</section><section id="proof"><h2><span class="num" aria-hidden="true">06</span><span lang="th" class="th">ถ้าพรุ่งนี้มีคนบอกว่าเทรนช้า</span><span lang="en" class="en">If someone tells me training is slow</span></h2>
+<p class=""><span lang="th" class="th">ผมคงเริ่มด้วยการขอเวลาส่งงาน เวลาเริ่มรัน ชื่อเครื่องที่ได้ และเวลาที่ใช้ต่อรอบ ถ้าแจ้งมาว่า “งานเมื่อวานเสร็จใน 50 นาที วันนี้ใช้ 54 นาที” ผมจะถามก่อนเลยว่า 54 นาทีนั้นรวมเวลารอคิวด้วยหรือเปล่า</span><span lang="en" class="en">I’d ask for the submission time, actual start time, assigned hosts, and time per step. If someone said, “Yesterday it took 50 minutes and today it took 54,” my first question would be whether those 54 minutes included time in the queue.</span></p>
+<ol class="check"><li><strong><span lang="th" class="th">ดูเวลารอคิว</span><span lang="en" class="en">Check queue time</span></strong><p class=""><span lang="th" class="th">เทียบตอนส่งงานกับตอนเริ่มรัน ถ้ารอ 12 นาทีแล้วรัน 42 นาที แปลว่าช่วงรันเร็วกว่าเมื่อวาน 8 นาที แม้คนส่งจะได้ผลงานช้าลง 4 นาที</span><span lang="en" class="en">Compare submission and start timestamps. If the job waited 12 minutes and ran for 42, execution was actually eight minutes faster even though the user got the result four minutes later.</span></p>
+</li><li><strong><span lang="th" class="th">ดูว่าใครคุยกับใคร</span><span lang="en" class="en">Map the actual participants</span></strong><p class=""><span lang="th" class="th">เอารายชื่อเครื่องไปเทียบกับพอร์ตจริง ดูเส้นทางทั้งไปและกลับ ตรวจ BGP และลอง ping จากคู่เครื่องที่ได้งาน จากนั้นดูตัวนับทราฟฟิก ข้อผิดพลาด และแพ็กเก็ตที่ถูกทิ้งช่วงเวลาเดียวกับที่งานช้า</span><span lang="en" class="en">Map the assigned hosts to physical ports. Check both directions, inspect BGP, and ping between the selected hosts. Line up traffic, error, and drop counters with the slowdown.</span></p>
+</li><li><strong><span lang="th" class="th">วัดตอน GPU แลกข้อมูล</span><span lang="en" class="en">Measure the exchange</span></strong><p class=""><span lang="th" class="th">บนเครื่องจริง ผมจะเทียบ <code>all_reduce_perf</code> จาก NCCL Tests ระหว่างสองคู่ โดยคุมรุ่นและจำนวน GPU ขนาดข้อความ และซอฟต์แวร์ให้เหมือนกัน ลองหลายรอบแล้วเทียบกับเวลาแต่ละรอบเทรนของงานจริง<sup><a href="#r13" aria-label="Ref. 13">[13]</a></sup></span><span lang="en" class="en">On real hardware I’d run <code>all_reduce_perf</code> from NCCL Tests on both pairs with the same GPU type and count, message sizes, and software. Repeat the tests and compare the results with step times from the actual training run.<sup><a href="#r13" aria-label="Ref. 13">[13]</a></sup></span></p>
+</li><li><strong><span lang="th" class="th">ถ้าเครือข่ายดูปกติ</span><span lang="en" class="en">Follow the remaining delay</span></strong><p class=""><span lang="th" class="th">ตรวจว่าเครื่องใดอ่านข้อมูลช้า หรือต้องคำนวณข้อมูลที่ยาวกว่าเครื่องอื่น ถ้าสาขา D ยังนับยอดไม่เสร็จ ต่อให้เพิ่มความเร็วอินเทอร์เน็ตอีกเท่าตัว ยอดรวมก็ยังต้องรออยู่ดี<sup><a href="#r5" aria-label="Ref. 5">[5]</a><a href="#r14" aria-label="Ref. 14">[14]</a></sup></span><span lang="en" class="en">Check whether a worker is slow to read data or has longer inputs to process. If shop D is still counting cups, doubling its Internet speed won’t get us the total any sooner.<sup><a href="#r5" aria-label="Ref. 5">[5]</a><a href="#r14" aria-label="Ref. 14">[14]</a></sup></span></p>
+</li></ol><aside class="note"><span lang="th" class="th">ภาพหน้าจอทั้งสองภาพมาจากแล็บ BGP ของผม ส่วนตัวอย่างเซิร์ฟเวอร์ เวลา และพลังงานเป็นโจทย์สมมติ การลองคอนฟิกใน DSX Air ช่วยตรวจตรรกะของเครือข่าย การยืนยันประสิทธิภาพ GPU ต้องวัดกับเครื่องและงานที่ใช้จริง<sup><a href="#r10" aria-label="Ref. 10">[10]</a><a href="#r13" aria-label="Ref. 13">[13]</a></sup></span><span lang="en" class="en">Both console captures come from my BGP lab. The server layout, timings, and energy figures are hypothetical. DSX Air helps validate configurations. I’d measure GPU performance on the target hardware and workload.<sup><a href="#r10" aria-label="Ref. 10">[10]</a><a href="#r13" aria-label="Ref. 13">[13]</a></sup></span></aside><p class=""><span lang="th" class="th">สิบห้าปีก่อน ถ้ามีคนยื่นแผนผังให้ผม ผมจะเริ่มด้วยการเอานิ้วไล่จากต้นทางไปหาปลายทาง วันนี้ผมก็ยังทำเหมือนเดิมครับ เพียงแต่ก่อนวางนิ้วลงบนเครื่องที่สอง ผมคงถามอีกนิดว่า</span><span lang="en" class="en">Fifteen years ago, if you handed me a network diagram, I’d put my finger on the source and trace the path to the destination. I still do that. These days, before I put my finger on that second server, I have one more question.</span></p>
+<blockquote><span lang="th" class="th">“เครื่องข้าง ๆ ว่างเมื่อไหร่ครับ?”</span><span lang="en" class="en">“When will the server next door be free?”</span></blockquote><div class="sign"><span lang="th" class="th">เสือเฒ่ากลับมาแล้วครับ</span><span lang="en" class="en">The old tiger is back.</span><span>Sanon Seetiensuk · CCIE #30052</span></div></section><section id="sources"><h2><span class="num" aria-hidden="true">07</span><span lang="th" class="th">แหล่งอ้างอิงและแล็บต้นเรื่อง</span><span lang="en" class="en">Sources and original labs</span></h2>
+<ol class="listrefs" lang="en"><li id="r1"><b>[1]</b><div><small>Sanon Seetiensuk</small><a href="https://sanonccie.github.io/AI-Learning-Journey/NVIDIA-Cumulus-Linux-Lab-3-BGP-VRF.html#s4" rel="noopener noreferrer" target="_blank">NVIDIA Cumulus Linux Lab 3 · BGP Unnumbered &amp; VRF ↗</a></div></li>
+<li id="r2"><b>[2]</b><div><small>IETF · RFC 792</small><a href="https://www.rfc-editor.org/rfc/rfc792.html" rel="noopener noreferrer" target="_blank">Internet Control Message Protocol · Echo and Echo Reply ↗</a></div></li>
+<li id="r3"><b>[3]</b><div><small>NVIDIA</small><a href="https://www.nvidia.com/en-us/data-center/products/dsx/" rel="noopener noreferrer" target="_blank">DSX AI Factory Platform ↗</a></div></li>
+<li id="r4"><b>[4]</b><div><small>NVIDIA NCCL</small><a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html" rel="noopener noreferrer" target="_blank">Collective Operations · AllReduce ↗</a></div></li>
+<li id="r5"><b>[5]</b><div><small>PyTorch</small><a href="https://docs.pytorch.org/docs/main/notes/ddp.html" rel="noopener noreferrer" target="_blank">Distributed Data Parallel · Gradient synchronization ↗</a></div></li>
+<li id="r6"><b>[6]</b><div><small>IETF · RFC 7938</small><a href="https://www.rfc-editor.org/rfc/rfc7938.html" rel="noopener noreferrer" target="_blank">Use of BGP for Routing in Large-Scale Data Centers ↗</a></div></li>
+<li id="r7"><b>[7]</b><div><small>NVIDIA Technical Blog</small><a href="https://developer.nvidia.com/blog/topology-aware-workload-scheduling-with-nvidia-topograph/" rel="noopener noreferrer" target="_blank">Topology-Aware Workload Scheduling with NVIDIA Topograph ↗</a></div></li>
+<li id="r8"><b>[8]</b><div><small>NVIDIA Technical Blog</small><a href="https://developer.nvidia.com/blog/running-ai-workloads-on-rack-scale-supercomputers-from-hardware-to-topology-aware-scheduling/" rel="noopener noreferrer" target="_blank">Running AI Workloads on Rack-Scale Supercomputers ↗</a></div></li>
+<li id="r9"><b>[9]</b><div><small>NVIDIA</small><a href="https://docs.nvidia.com/dsx" rel="noopener noreferrer" target="_blank">DSX Documentation · Sim, OS, MaxLPS, Exchange &amp; Flex ↗</a></div></li>
+<li id="r10"><b>[10]</b><div><small>NVIDIA</small><a href="https://docs.nvidia.com/dsx-air/" rel="noopener noreferrer" target="_blank">DSX Air User Guide ↗</a></div></li>
+<li id="r11"><b>[11]</b><div><small>NVIDIA GTC 2026 · 00:14–00:25</small><a href="https://www.nvidia.com/en-us/on-demand/session/gtc26-s82176/" rel="noopener noreferrer" target="_blank">Infrastructure and Ecosystems Readiness · Session S82176 ↗</a></div></li>
+<li id="r12"><b>[12]</b><div><small>NVIDIA DSX</small><a href="https://docs.nvidia.com/dsx/ncp/inference-ra/home" rel="noopener noreferrer" target="_blank">NVIDIA Inference Reference Architecture ↗</a></div></li>
+<li id="r13"><b>[13]</b><div><small>NVIDIA · GitHub</small><a href="https://github.com/NVIDIA/nccl-tests" rel="noopener noreferrer" target="_blank">NCCL Tests · Collective performance and correctness ↗</a></div></li>
+<li id="r14"><b>[14]</b><div><small>PyTorch</small><a href="https://docs.pytorch.org/tutorials/recipes/recipes/tuning_guide.html" rel="noopener noreferrer" target="_blank">Performance Tuning Guide · Load balancing in distributed training ↗</a></div></li>
+</ol></section></article></main><footer><div class="bar"><a href="https://sanonccie.github.io/AI-Learning-Journey/">← Back to My AI Learning Journey</a><a href="#top"><span lang="th" class="th">ขึ้นด้านบน</span><span lang="en" class="en">Top</span> ↑</a></div></footer>
+<dialog id="zoomview" aria-label="Lab 3"><form method="dialog"><button type="submit" id="close"><span lang="th" class="th">ปิดภาพ</span><span lang="en" class="en">Close</span> ×</button></form><div class="imagewindow"><img alt="Lab 3"></div></dialog>
+<script>(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const menu = $('toc');
+  const titles = {
+    th: 'Ping ผ่านแล้ว ทำไม GPU ยังต้องรอ?',
+    en: 'Ping works. Why are the GPUs still waiting?'
+  };
+  const setLanguage = lang => {
+    root.lang = lang;
+    for(const l of ['th','en']) $(l).setAttribute('aria-pressed', String(lang === l));
+    document.title = titles[lang] + ' | NVIDIA DSX · CCIE #30052';
+    menu.open = false;
+    $('wait').setAttribute('aria-label',lang === 'th' ? 'เวลารอ A2 หน่วยนาที' : 'Minutes until A2 is free');
+  };
+  for(const lang of ['th','en']) $(lang).addEventListener('click', () => {
+    const sections = Array.from(document.querySelectorAll('article > section'));
+    const at = sections.find(x => x.getBoundingClientRect().bottom > 78 && x.getBoundingClientRect().top <= 78);
+    const offset = at ? (78 - at.getBoundingClientRect().top) / at.getBoundingClientRect().height : 0;
+    setLanguage(lang);
+    if(at) window.scrollBy(0, at.getBoundingClientRect().top + at.getBoundingClientRect().height * offset - 78);
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang',lang);
+      history.replaceState(null,'',url);
+    } catch(error) { /* Some local document viewers restrict history changes. */ }
+  });
+  let language = new URLSearchParams(location.search).get('lang');
+  if (!language) {
+    try { language = sessionStorage.getItem('ntai.index.language'); } catch (_) {}
+  }
+  setLanguage(language === 'en' ? 'en' : 'th');
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if(event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  const w = $('wait');
+  function updateWait(){
+    const n = Number(w.value), total = n + 42, diff = Math.abs(total - 50);
+    const en = diff === 1 ? 'minute' : 'minutes';
+    $('minutes').firstChild.nodeValue = n + ' ';
+    $('total').textContent = total;
+    $('delay').style.width = 100*n/62 + '%';
+    $('delay').textContent = n >= 6 ? n : '';
+    $('resTh').textContent = 'รอ ' + n + ' + รัน 42 = ' + total + ' นาที ' + (diff === 0 ? 'ทั้งสองแบบเสร็จพร้อมกัน' : (total > 50 ? 'เริ่มด้วย B1' : 'เลือก A2') + ' จะเสร็จก่อน ' + diff + ' นาที');
+    $('resEn').textContent = n + ' + 42 = ' + total + ' minutes. ' + (diff === 0 ? 'Both choices finish at the same time.' : (total > 50 ? 'Starting with B1' : 'Choosing A2') + ' finishes ' + diff + ' ' + en + ' earlier.');
+  }
+  w.addEventListener('input',updateWait);
+  w.addEventListener('change',updateWait);
+  updateWait();
+  const modal = $('zoomview');
+  document.querySelectorAll('.enlarge').forEach(button => button.addEventListener('click', () => {
+    const image=button.querySelector('img');
+    if(!modal.showModal) {button.parentElement.classList.toggle('expanded');return;}
+    const picture=modal.querySelector('img');
+    picture.src = image.src;
+    picture.alt = image.alt;
+    modal.showModal();
+    modal.querySelector('.imagewindow').scrollLeft = 0;
+  }));
+  modal.addEventListener('click',e => {if(e.target===modal) modal.close();});
+  root.classList.add("live");
+})();
+</script>
+</body></html>
